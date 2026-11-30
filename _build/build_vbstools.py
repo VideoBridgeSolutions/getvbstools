@@ -53,6 +53,9 @@ PRODUCTS = [
          plat='Windows 10 / 11 · macOS (Apple silicon & Intel)', shot=None,
          download='https://github.com/VideoBridgeSolutions/VBS-Timeline/releases', buy=''),
 ]
+# site root for absolute links (404 page): '/' on getvbstools.com, '/getvbstools/' on videobridgesolutions.github.io
+BASE = os.environ.get('VBS_BASE', '/')
+DOMAIN = os.environ.get('VBS_DOMAIN', 'getvbstools.com')
 STATUS = {'available': ('Available', 'Disponible'), 'beta': ('Beta', 'Bêta'), 'soon': ('Coming soon', 'Bientôt')}
 E = html.escape
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
@@ -199,6 +202,7 @@ open(f'{OUT}/index.html', 'w').write(home())
 for p in PRODUCTS:
     os.makedirs(f'{OUT}/{p["id"]}', exist_ok=True)
     open(f'{OUT}/{p["id"]}/index.html', 'w').write(p2p_page() if p['id'] == 'pixel2pixel' else product(p))
-open(f'{OUT}/CNAME', 'w').write('getvbstools.com\n')
-open(f'{OUT}/404.html', 'w').write(head('Page not found — VBS Tools', '/', 'VBS Tools') + nav('/', links=False) + '<main class="band"><div class="in"><h2 data-fr="Page introuvable">Page not found</h2><p class="lead" style="margin-top:14px"><a href="/" data-fr="Retour à l’accueil VBS Tools">Back to VBS Tools</a></p></div></main>' + footer('/'))
+if DOMAIN: open(f'{OUT}/CNAME', 'w').write(DOMAIN + '\n')
+elif os.path.exists(f'{OUT}/CNAME'): os.remove(f'{OUT}/CNAME')
+open(f'{OUT}/404.html', 'w').write(head('Page not found — VBS Tools', BASE, 'VBS Tools') + nav(BASE, links=False) + f'<main class="band"><div class="in"><h2 data-fr="Page introuvable">Page not found</h2><p class="lead" style="margin-top:14px"><a href="{BASE}" data-fr="Retour à l’accueil VBS Tools">Back to VBS Tools</a></p></div></main>' + footer(BASE))
 print('built', sorted(os.listdir(OUT)))
