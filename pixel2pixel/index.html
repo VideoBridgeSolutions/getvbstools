@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel2Pixel — VBS Tools</title>
+<meta name="description" content="Pixel2Pixel: LED pixel maps, wiring, power, 3D stage and projectors for live events. Mac and Windows. By Video Bridge Solutions.">
+<link rel="icon" href="../assets/icons/pixel2pixel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  product site for LED / live-event technicians: confident, precise, no fluff
+   IDEA   the page behaves like a calibrated LED wall: the test pattern, cabinets and the red « 2 » of the brand
+   PICTURE a curved LED wall drawn cabinet by cabinet in the icon's magenta → blue → turquoise, under the title
+   COLOUR night navy ground (fixed, the app's own world), white ink, icon gradient, brand red #D23845, link blue #4F8BFF
+   TYPE   Geist 700 display + Geist text
+   LAYOUT nav · title across the top, wall full width beneath · real screenshot band · features grid · new · pricing · downloads · FAQ · footer; stacks below 600px */
+:root{color-scheme:dark;--bg:#0b1020;--bg2:#111833;--card:#151d3a;--line:#26305a;--ink:#f3f5fb;--mut:#aab3d1;--red:#D23845;--blue:#4F8BFF;--teal:#2EE6C1;--mag:#E62CF0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.two{color:var(--red)}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:700}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:62ch}
+.mut{color:var(--mut)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+.links a{color:var(--mut);font-size:15px}
+.links a:hover{color:var(--ink);text-decoration:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:13px;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer}
+.btn:hover{text-decoration:none;border-color:var(--blue)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#e04654}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,.lang button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+/* hero */
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ver{margin-top:14px;font-size:14px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;font-size:15px;color:var(--mut)}
+.facts b{display:block;color:var(--ink);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+.wall{position:relative;height:clamp(220px,30vw,400px);margin-top:clamp(28px,4vw,52px)}
+.wall svg{position:absolute;inset:0;width:100%;height:100%}
+/* screenshot */
+.shot{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%);padding-top:clamp(24px,3vw,40px)}
+.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.cap p{font-size:15px;color:var(--mut)}
+.cap b{color:var(--ink)}
+/* features */
+.feat{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--mut);font-size:15.5px}
+.ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.ico svg{width:22px;height:22px}
+.pro{font-size:12px;font-weight:600;color:var(--teal);border:1px solid color-mix(in srgb,var(--teal) 50%,transparent);border-radius:999px;padding:1px 8px;align-self:flex-start}
+/* new */
+.new .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.new .row.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.new .row.rev .txt{order:2}
+.new .txt{display:flex;flex-direction:column;gap:14px}
+.new ul{margin:0;padding-left:20px;color:var(--mut)}
+.new li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;border:1px solid var(--line);background:#0e1430}
+.chips svg{width:30px;height:30px}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+/* pricing */
+.price .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px;max-width:920px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.hi{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.amt{font-size:clamp(38px,4vw,52px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.amt small{font-size:16px;font-weight:500;color:var(--mut);letter-spacing:0}
+.plan ul{margin:0;padding-left:20px;color:var(--mut)}
+.plan li{margin:5px 0}
+.note{font-size:14px;color:var(--mut);margin-top:18px}
+/* downloads */
+.dl{background:var(--bg2)}
+.dlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.dlg .card{justify-content:space-between}
+.dlg .btn{align-self:flex-start}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--mut);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;max-width:75ch}
+.faq .in{max-width:880px}
+/* footer */
+footer{border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.end{background:radial-gradient(120% 140% at 50% 0,#1c2a66 0,var(--bg) 60%);text-align:center}
+.end .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:900px){.grid,.dlg,.cap{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid,.dlg,.cap,.price .cols,.new .row,.new .row.rev{grid-template-columns:minmax(0,1fr)}.new .row.rev .txt{order:0}.links{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall .scan{display:none}}
+.mark{display:inline-flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);line-height:1}.mark b{font-size:20px;font-weight:800}.mark i{display:block;width:100%;height:2px;background:linear-gradient(90deg,#E62CF0,#4F6BFF 50%,#2EE6C1)}.mark small{font-size:9px;letter-spacing:.32em;font-weight:600;padding-left:.32em}.mark:hover{text-decoration:none}.sep{color:var(--line);font-size:22px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="mark" href="../" aria-label="VBS Tools"><b>VBS</b><i></i><small>TOOLS</small></a><span class="sep" aria-hidden="true">/</span><a class="brand" href="#top" aria-label="Pixel2Pixel"><img src="../assets/icons/pixel2pixel.png" alt=""><span>Pixel<span class="two">2</span>Pixel</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#features" data-i="n1">Features</a><a href="#new" data-i="n2">What's new</a><a href="#pricing" data-i="n3">Pricing</a><a href="#download" data-i="n4">Download</a><a href="#faq" data-i="n5">FAQ</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-fr" aria-pressed="false">FR</button></div>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div class="top">
+    <div>
+      <h1>Pixel<span class="two">2</span>Pixel</h1>
+      <p class="lead" style="margin-top:16px" data-i="h1">LED pixel maps, wiring and power plans, a 3D stage with projectors and media server links, in one app built by people who run shows.</p>
+      <div class="cta">
+        <a class="btn red" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i="b1">Download for Mac &amp; Windows</span></a>
+        <a class="btn" href="#pricing" data-i="b2">Get Pro</a>
+      </div>
+      <p class="ver"><span data-i="v1">Free version available · latest build</span> <b class="vnum">1.50.234</b></p>
+    </div>
+    <div class="facts">
+      <div><b>1 px</b><span data-i="f1">pixel-accurate maps, any pitch</span></div>
+      <div><b>Main + Backup</b><span data-i="f2">data wiring, port by port</span></div>
+      <div><b>1 ⁄ 3 ph</b><span data-i="f3">circuits, distros, kVA</span></div>
+      <div><b>0 €/month</b><span data-i="f4">a licence, not a subscription</span></div>
+    </div>
+  </div>
+  <div class="wall" aria-hidden="true"><svg id="wall" role="img"></svg></div>
+</div></section>
+
+<section class="band shot"><div class="in">
+  <div class="frame"><img src="../assets/p2p/wiring.jpg" alt="Pixel2Pixel composition with three LED screens, data wiring and power figures" width="1400" height="818" loading="lazy"></div>
+  <div class="cap">
+    <p><b data-i="c1t">Composition and outputs.</b> <span data-i="c1">Place every screen, slice it into outputs, export the pixel map and the Resolume Advanced Output XML.</span></p>
+    <p><b data-i="c2t">Wiring that adds up.</b> <span data-i="c2">Ports, port load, processors and circuits are computed while you draw, with the load of every line on screen.</span></p>
+    <p><b data-i="c3t">Ready for the crew.</b> <span data-i="c3">A technical file and a read-only Viewer for iPhone, iPad and Android carry the same plans to site.</span></p>
+  </div>
+</div></section>
+
+<section class="band feat" id="features"><div class="in">
+  <h2 data-i="ft">Everything between the LED wall and the media server</h2>
+  <p class="lead" style="margin-top:14px" data-i="fl">The steps you used to spread over After Effects, spreadsheets and processor software, in one project file.</p>
+  <div class="grid" id="fgrid"></div>
+</div></section>
+
+<section class="band new" id="new"><div class="in">
+  <h2 data-i="nt">New in this version</h2>
+  <div class="row">
+    <div class="txt">
+      <span class="tag" data-i="nt1">Custom cabinets</span>
+      <h3 style="font-size:clamp(22px,2.4vw,30px)" data-i="nh1">Mix cabinet shapes in one screen</h3>
+      <p class="mut" data-i="np1">Half and quarter cabinets, triangles, sharp triangles and radius corners on any tile, by drag and drop or with the brush.</p>
+      <div class="chips" id="chips"></div>
+      <ul>
+        <li data-i="nl1">Outside the shape the pixels stay black: each cabinet keeps its resolution on the output, like your processor expects.</li>
+        <li data-i="nl2">Power, weight, phases and distros follow the real area of every cabinet.</li>
+        <li data-i="nl3">When the cabinet model declares its range, only those shapes are offered.</li>
+      </ul>
+    </div>
+    <div class="frame"><img src="../assets/p2p/shapes.jpg" alt="LED screen with radius corners, half, quarter and triangle cabinets" loading="lazy"></div>
+  </div>
+  <div class="row rev">
+    <div class="txt">
+      <span class="tag" data-i="nt2">Size by diagonal</span>
+      <h3 style="font-size:clamp(22px,2.4vw,30px)" data-i="nh2">From “a 150-inch 16:9” to whole cabinets</h3>
+      <p class="mut" data-i="np2">Type a diagonal in inches or metres and an aspect ratio. Pixel2Pixel lists the five closest sizes in whole cabinets, with real size, diagonal, ratio, resolution and cabinet count. One click applies.</p>
+      <ul>
+        <li data-i="nl4">The diagonal of every screen is shown next to its size.</li>
+        <li data-i="nl5">An eyedropper on every colour field picks a colour anywhere on screen.</li>
+      </ul>
+    </div>
+    <div class="frame"><img src="../assets/p2p/diag.jpg" alt="Size by diagonal dialog listing five cabinet layouts" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band price" id="pricing"><div class="in">
+  <h2 data-i="pt">Buy it once</h2>
+  <p class="lead" style="margin-top:14px" data-i="pl">No subscription. The licence is yours for life, with a year of updates included and two computers per licence.</p>
+  <div class="cols">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="amt">0 €</div>
+      <ul>
+        <li data-i="fr1">Screens, cabinet library, test patterns and looks</li>
+        <li data-i="fr2">Outputs and composition</li>
+        <li data-i="fr3">Export of the outputs (PNG)</li>
+        <li data-i="fr4">Mac and Windows, English and French</li>
+      </ul>
+      <a class="btn" href="#download" data-i="fb">Download</a>
+    </div>
+    <div class="plan hi">
+      <h3>Pro</h3>
+      <div class="amt">149 € <small data-i="pp">launch price, then 199 €</small></div>
+      <ul>
+        <li data-i="pr1">Everything in Free</li>
+        <li data-i="pr2">Data wiring and power, processors, Main / Backup</li>
+        <li data-i="pr3">3D stage, projectors, blending and lens library</li>
+        <li data-i="pr4">Resolume XML import / export, MEDIA SERVER LINK, MVR</li>
+        <li data-i="pr5">Technical file (PDF), video export, Viewer sharing</li>
+        <li data-i="pr6">1 year of updates, then 59 € a year if you want them</li>
+      </ul>
+      <a class="btn red" id="buy" href="https://www.videobridgesolutions.com/pixel2pixel" data-i="pb">Buy Pixel2Pixel Pro</a>
+    </div>
+  </div>
+  <p class="note" data-i="pn">Prices include no subscription: without the update renewal, your version keeps working for ever.</p>
+</div></section>
+
+<section class="band dl" id="download"><div class="in">
+  <h2 data-i="dt">Download</h2>
+  <p class="lead" style="margin-top:14px" data-i="dlt">Installers are published on GitHub with every release. The app tells you when a new version is out and asks before installing it.</p>
+  <div class="dlg">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><h3>macOS</h3><p class="mut" data-i="d1">Universal (Apple silicon and Intel), signed by Video Bridge Solutions.</p><a class="btn red rel" href="https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases/latest" data-i="d1b">Download .dmg</a></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></div><h3>Windows</h3><p class="mut" data-i="d2">Windows 10 and 11, 64-bit installer.</p><a class="btn red rel" href="https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases/latest" data-i="d2b">Download .exe</a></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div><h3 data-i="d3t">Manual and release notes</h3><p class="mut" data-i="d3">The user manual (English and French) and the notes of every version sit with each release.</p><a class="btn rel" href="https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases" data-i="d3b">All releases</a></div>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+  <h2 data-i="qt">Questions</h2>
+  <div style="margin-top:24px" id="faqs"></div>
+</div></section>
+
+<section class="band end"><div class="in">
+  <h2 data-i="et">Your next show, pixel to pixel</h2>
+  <p class="lead" style="margin:14px auto 0" data-i="el">Start free, move to Pro when the wiring and the 3D matter.</p>
+  <div class="cta"><a class="btn red" href="#download" data-i="b1b">Download for Mac &amp; Windows</a><a class="btn" href="#pricing" data-i="b2b">Get Pro</a></div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="in">
+  <a class="brand" href="#top"><img src="../assets/icons/pixel2pixel.png" alt=""><span>Pixel<span class="two">2</span>Pixel</span></a>
+  <span><span data-i="ft1">Made in France by</span> <a href="https://www.videobridgesolutions.com">Video Bridge Solutions</a></span>
+  <span><a href="../">VBS Tools</a> · <a href="https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases">GitHub</a> · <a href="https://www.instagram.com/vbs.tools/">Instagram</a> · <a href="https://www.facebook.com/vbs.tools">Facebook</a></span>
+</div></footer>
+
+<script>
+{
+const ICON = {
+  grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  out: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  wand: '<path d="m15 4-11 11 5 5 11-11z"/><path d="M14 5l5 5"/><path d="M5 3v4M3 5h4M19 15v4M17 17h4"/>',
+  data: '<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/>',
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  lib: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  cube: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  proj: '<circle cx="9" cy="13" r="3"/><path d="M12 12h8a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+  off: '<path d="M12 2v10"/><path d="M5.6 6.6a8 8 0 1 0 12.8 0"/>'
+};
+const F = [
+  ['grid', 'Pixel maps and test patterns', 'Cartes pixel et mires', 'Checker, circles, labels, logos and gradients on every cabinet, pixel-accurate at any pitch, with presets and an eyedropper.', 'Damier, cercles, labels, logos et dégradés sur chaque dalle, au pixel près quel que soit le pitch, avec presets et pipette.', 0],
+  ['out', 'Outputs and Resolume', 'Outputs et Resolume', 'Composition, slices and outputs named like Resolume, with Advanced Output XML import and export.', 'Composition, slices et outputs nommés comme dans Resolume, import et export du XML Advanced Output.', 1],
+  ['wand', 'Output optimiser', 'Optimiseur d’outputs', 'Packs your screens into the fewest outputs, at standard or custom resolutions, with or without cutting screens.', 'Range vos écrans dans le moins d’outputs possible, en résolutions standard ou custom, en coupant ou non les écrans.', 0],
+  ['data', 'Data wiring', 'Câblage data', 'Ports and processors computed per screen, serpentine or custom paths, Main and Backup, load of every port.', 'Ports et processeurs calculés par écran, serpentin ou chemins libres, Main et Backup, charge de chaque port.', 1],
+  ['bolt', 'Power planning', 'Alimentation', 'Circuits per cabinet line, single or three phase L1 / L2 / L3, distros, earth leakage, kW and kVA.', 'Circuits par ligne de dalles, mono ou triphasé L1 / L2 / L3, distris, courant de fuite, kW et kVA.', 1],
+  ['lib', 'Cabinet library', 'Bibliothèque de dalles', 'Brands and models with size, pixels, weight and power, updated online and usable offline, plus your own models.', 'Marques et modèles avec taille, pixels, poids et conso, mise à jour en ligne et utilisable hors ligne, plus vos modèles.', 0],
+  ['cube', '3D stage', 'Scène 3D', 'Flat, curved and folded screens, decks, a crowd and a 1.80 m figure, with the screens lighting the scene.', 'Écrans plats, courbes et pliés, praticables, public et silhouette 1,80 m, avec la lumière des écrans sur la scène.', 1],
+  ['proj', 'Projectors and blending', 'Vidéoprojecteurs et blending', 'Barco, Panasonic, Epson and Christie bodies and lenses, throw and lens finder, edge blending, shadows on stage.', 'Corps et objectifs Barco, Panasonic, Epson et Christie, calcul de distance, choix d’objectif, blending, ombres sur scène.', 1],
+  ['link', 'MEDIA SERVER LINK', 'MEDIA SERVER LINK', 'Send the screens and the stage to Disguise and Depence, exchange MVR files with your lighting and CAD software.', 'Envoi des écrans et de la scène vers Disguise et Depence, échange de fichiers MVR avec vos logiciels lumière et CAO.', 1],
+  ['file', 'Technical file', 'Dossier technique', 'A PDF your crew can work from: front views, wiring, power, cabinet counts, title blocks in your own style.', 'Un PDF exploitable par l’équipe : vues de face, câblage, alim, nombre de dalles, cartouches à votre style.', 1],
+  ['phone', 'Viewer for the crew', 'Viewer pour l’équipe', 'Read-only plans and 3D on iPhone, iPad and Android, updated when you publish the project.', 'Plans et 3D en lecture seule sur iPhone, iPad et Android, mis à jour quand vous publiez le projet.', 1],
+  ['off', 'Works offline', 'Fonctionne hors ligne', 'Mac and Windows, English and French, no account and no connection needed on site.', 'Mac et Windows, anglais et français, sans compte ni connexion sur site.', 0]
+];
+const Q = [
+  ['Is there a subscription?', 'Y a-t-il un abonnement ?', 'No. You buy a licence once and keep it. A year of updates is included; renewing updates afterwards is optional.', 'Non. Vous achetez une licence une fois et la gardez. Un an de mises à jour est inclus ; les renouveler ensuite est facultatif.'],
+  ['On how many computers can I use it?', 'Sur combien d’ordinateurs ?', 'Two computers per licence, Mac or Windows. You can move the licence from one machine to another.', 'Deux ordinateurs par licence, Mac ou Windows. Vous pouvez déplacer la licence d’une machine à l’autre.'],
+  ['What can the free version do?', 'Que fait la version gratuite ?', 'Build screens and outputs with the cabinet library, test patterns and looks, and export the outputs. Wiring, power, 3D, projectors and the other exports are Pro.', 'Créer écrans et outputs avec la bibliothèque de dalles, les mires et les looks, et exporter les outputs. Câblage, alim, 3D, vidéoprojecteurs et les autres exports sont en Pro.'],
+  ['Which processors and media servers?', 'Quels processeurs et serveurs média ?', 'Wiring follows the port capacity of the main LED processors. Pixel maps and outputs go to Resolume (XML), Disguise, Depence and any server that reads a pixel map; MVR files go to lighting and CAD software.', 'Le câblage suit la capacité des ports des principaux processeurs LED. Pixel maps et outputs vont vers Resolume (XML), Disguise, Depence et tout serveur qui lit une pixel map ; les fichiers MVR vers les logiciels lumière et CAO.'],
+  ['My cabinet is not in the library.', 'Ma dalle n’est pas dans la base.', 'Create it in a minute from its data sheet (size, pixels, weight, power, available shapes). It stays in your library and in your projects.', 'Créez-la en une minute depuis sa fiche technique (taille, pixels, poids, conso, formes disponibles). Elle reste dans votre bibliothèque et vos projets.'],
+  ['Do I need an internet connection?', 'Faut-il une connexion internet ?', 'Only to activate the licence and to receive library and app updates. Everything else works offline.', 'Seulement pour activer la licence et recevoir les mises à jour de la base et de l’app. Tout le reste fonctionne hors ligne.']
+];
+const T = {
+  n1: ['Features', 'Fonctions'], n2: ["What's new", 'Nouveautés'], n3: ['Pricing', 'Tarifs'], n4: ['Download', 'Télécharger'], n5: ['FAQ', 'FAQ'],
+  h1: ['LED pixel maps, wiring and power plans, a 3D stage with projectors and media server links, in one app built by people who run shows.', 'Pixel maps LED, plans de câblage et d’alimentation, scène 3D avec vidéoprojecteurs et liens vers les serveurs média, dans une seule app faite par des gens qui font des shows.'],
+  b1: ['Download for Mac & Windows', 'Télécharger pour Mac et Windows'], b2: ['Get Pro', 'Passer en Pro'], b1b: ['Download for Mac & Windows', 'Télécharger pour Mac et Windows'], b2b: ['Get Pro', 'Passer en Pro'],
+  v1: ['Free version available · latest build', 'Version gratuite disponible · dernière version'],
+  f1: ['pixel-accurate maps, any pitch', 'cartes au pixel près, tout pitch'], f2: ['data wiring, port by port', 'câblage data, port par port'], f3: ['circuits, distros, kVA', 'circuits, distris, kVA'], f4: ['a licence, not a subscription', 'une licence, pas un abonnement'],
+  c1t: ['Composition and outputs.', 'Composition et outputs.'], c1: ['Place every screen, slice it into outputs, export the pixel map and the Resolume Advanced Output XML.', 'Placez chaque écran, découpez-le en outputs, exportez la pixel map et le XML Advanced Output de Resolume.'],
+  c2t: ['Wiring that adds up.', 'Un câblage qui tombe juste.'], c2: ['Ports, port load, processors and circuits are computed while you draw, with the load of every line on screen.', 'Ports, charge des ports, processeurs et circuits sont calculés pendant que vous dessinez, avec la charge de chaque ligne à l’écran.'],
+  c3t: ['Ready for the crew.', 'Prêt pour l’équipe.'], c3: ['A technical file and a read-only Viewer for iPhone, iPad and Android carry the same plans to site.', 'Un dossier technique et un Viewer en lecture seule pour iPhone, iPad et Android emportent les mêmes plans sur site.'],
+  ft: ['Everything between the LED wall and the media server', 'Tout ce qu’il y a entre le mur LED et le serveur média'], fl: ['The steps you used to spread over After Effects, spreadsheets and processor software, in one project file.', 'Les étapes réparties entre After Effects, tableurs et logiciels de processeur, dans un seul fichier projet.'],
+  nt: ['New in this version', 'Nouveau dans cette version'], nt1: ['Custom cabinets', 'Cabinets custom'], nh1: ['Mix cabinet shapes in one screen', 'Mélangez les formes de dalles dans un écran'],
+  np1: ['Half and quarter cabinets, triangles, sharp triangles and radius corners on any tile, by drag and drop or with the brush.', 'Demi-dalles, quarts, triangles, triangles pointus et coins arrondis sur n’importe quelle dalle, par glisser-déposer ou au pinceau.'],
+  nl1: ['Outside the shape the pixels stay black: each cabinet keeps its resolution on the output, like your processor expects.', 'Hors de la forme, les pixels restent noirs : chaque dalle garde sa résolution sur l’output, comme l’attend votre processeur.'],
+  nl2: ['Power, weight, phases and distros follow the real area of every cabinet.', 'Conso, poids, phases et distris suivent la surface réelle de chaque dalle.'],
+  nl3: ['When the cabinet model declares its range, only those shapes are offered.', 'Quand le modèle de dalle déclare sa gamme, seules ces formes sont proposées.'],
+  nt2: ['Size by diagonal', 'Taille par diagonale'], nh2: ['From “a 150-inch 16:9” to whole cabinets', 'D’« un 150 pouces 16:9 » à des dalles entières'],
+  np2: ['Type a diagonal in inches or metres and an aspect ratio. Pixel2Pixel lists the five closest sizes in whole cabinets, with real size, diagonal, ratio, resolution and cabinet count. One click applies.', 'Tapez une diagonale en pouces ou en mètres et un format. Pixel2Pixel liste les cinq tailles en dalles entières les plus proches, avec taille réelle, diagonale, format, résolution et nombre de dalles. Un clic applique.'],
+  nl4: ['The diagonal of every screen is shown next to its size.', 'La diagonale de chaque écran s’affiche à côté de sa taille.'], nl5: ['An eyedropper on every colour field picks a colour anywhere on screen.', 'Une pipette sur chaque champ couleur prend une couleur n’importe où à l’écran.'],
+  pt: ['Buy it once', 'Achetez-le une fois'], pl: ['No subscription. The licence is yours for life, with a year of updates included and two computers per licence.', 'Pas d’abonnement. La licence est à vous à vie, avec un an de mises à jour inclus et deux ordinateurs par licence.'],
+  fr1: ['Screens, cabinet library, test patterns and looks', 'Écrans, bibliothèque de dalles, mires et looks'], fr2: ['Outputs and composition', 'Outputs et composition'], fr3: ['Export of the outputs (PNG)', 'Export des outputs (PNG)'], fr4: ['Mac and Windows, English and French', 'Mac et Windows, anglais et français'], fb: ['Download', 'Télécharger'],
+  pp: ['launch price, then 199 €', 'prix de lancement, puis 199 €'],
+  pr1: ['Everything in Free', 'Tout le gratuit'], pr2: ['Data wiring and power, processors, Main / Backup', 'Câblage data et alimentation, processeurs, Main / Backup'], pr3: ['3D stage, projectors, blending and lens library', 'Scène 3D, vidéoprojecteurs, blending et bibliothèque d’objectifs'],
+  pr4: ['Resolume XML import / export, MEDIA SERVER LINK, MVR', 'Import / export XML Resolume, MEDIA SERVER LINK, MVR'], pr5: ['Technical file (PDF), video export, Viewer sharing', 'Dossier technique (PDF), export vidéo, partage Viewer'], pr6: ['1 year of updates, then 59 € a year if you want them', '1 an de mises à jour, puis 59 € par an si vous le souhaitez'],
+  pb: ['Buy Pixel2Pixel Pro', 'Acheter Pixel2Pixel Pro'], pn: ['Prices include no subscription: without the update renewal, your version keeps working for ever.', 'Aucun abonnement : sans renouvellement des mises à jour, votre version continue de fonctionner.'],
+  dt: ['Download', 'Télécharger'], dlt: ['Installers are published on GitHub with every release. The app tells you when a new version is out and asks before installing it.', 'Les installeurs sont publiés sur GitHub à chaque version. L’app vous prévient quand une nouvelle version sort et demande avant de l’installer.'],
+  d1: ['Universal (Apple silicon and Intel), signed by Video Bridge Solutions.', 'Universel (Apple silicon et Intel), signé par Video Bridge Solutions.'], d1b: ['Download .dmg', 'Télécharger le .dmg'],
+  d2: ['Windows 10 and 11, 64-bit installer.', 'Windows 10 et 11, installeur 64 bits.'], d2b: ['Download .exe', 'Télécharger le .exe'],
+  d3t: ['Manual and release notes', 'Manuel et notes de version'], d3: ['The user manual (English and French) and the notes of every version sit with each release.', 'Le manuel utilisateur (anglais et français) et les notes de chaque version accompagnent chaque release.'], d3b: ['All releases', 'Toutes les versions'],
+  qt: ['Questions', 'Questions'], et: ['Your next show, pixel to pixel', 'Votre prochain show, pixel par pixel'], el: ['Start free, move to Pro when the wiring and the 3D matter.', 'Commencez gratuitement, passez en Pro quand le câblage et la 3D comptent.'],
+  ft1: ['Made in France by', 'Conçu en France par']
+};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const svgI = (k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
+let lang = 'en';
+const render = () => {
+  const L = lang === 'fr' ? 1 : 0;
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-i]')) { const v = T[el.dataset.i]; if (v) el.textContent = v[L]; }
+  document.getElementById('fgrid').innerHTML = F.map((f) => '<div class="card"><div class="ico">' + svgI(f[0]) + '</div><h3>' + esc(f[1 + L]) + '</h3><p>' + esc(f[3 + L]) + '</p>' + (f[5] ? '<span class="pro">Pro</span>' : '') + '</div>').join('');
+  document.getElementById('faqs').innerHTML = Q.map((q) => '<details><summary>' + esc(q[L]) + '</summary><p>' + esc(q[2 + L]) + '</p></details>').join('');
+  document.getElementById('l-en').setAttribute('aria-pressed', String(!L)); document.getElementById('l-fr').setAttribute('aria-pressed', String(!!L));
+};
+const setLang = (l) => { lang = l; try { localStorage.setItem('vbs-lang', l); } catch (_) {} render(); };
+document.getElementById('l-en').addEventListener('click', () => setLang('en'));
+document.getElementById('l-fr').addEventListener('click', () => setLang('fr'));
+try { const s = (localStorage.getItem('vbs-lang') || localStorage.getItem('p2p-lang')); if (s === 'fr' || s === 'en') lang = s; else if ((navigator.language || '').startsWith('fr')) lang = 'fr'; } catch (_) {}
+render();
+
+// shape chips (same polygons as the app)
+const SH = [['M2 2h7v16H2z'], ['M2 2h16v7H2z'], ['M2 2h7v7H2z'], ['M2 2h16L2 18z'], ['M2 2h8L2 18z'], ['M18 18A16 16 0 0 1 2 2V18z']];
+const pathArc = 'M18 18L2 18A16 16 0 0 1 18 2z';
+SH[5] = [pathArc];
+document.getElementById('chips').innerHTML = SH.map((p) => '<span><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="1.5" fill="none" stroke="#5a6699"/><path d="' + p[0] + '" fill="#dfe9f2"/></svg></span>').join('');
+
+// hero: curved LED wall, cabinet by cabinet, in the icon's colours
+const s = document.getElementById('wall');
+const lerp = (a, b, t) => a + (b - a) * t;
+const stops = [[230, 44, 240], [123, 47, 247], [44, 60, 245], [52, 130, 246], [48, 200, 240], [46, 230, 193]];
+const col = (t, d) => { const x = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i; const c = stops[i].map((v, k) => Math.round(lerp(v, stops[i + 1][k], f) * d)); return 'rgb(' + c.join(',') + ')'; };
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const cols = W < 520 ? 14 : 24, rows = 6, pad = W * 0.04, top = H * 0.08, bot = H * 0.82, sag = H * 0.11;
+  const yT = (u) => top + sag * Math.sin(Math.PI * u), yB = (u) => bot - sag * 0.55 * Math.sin(Math.PI * u);
+  const X = (u) => pad + (W - 2 * pad) * u;
+  let g = '';
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+    const u0 = c / cols, u1 = (c + 1) / cols, v0 = r / rows, v1 = (r + 1) / rows;
+    const p = [[X(u0), lerp(yT(u0), yB(u0), v0)], [X(u1), lerp(yT(u1), yB(u1), v0)], [X(u1), lerp(yT(u1), yB(u1), v1)], [X(u0), lerp(yT(u0), yB(u0), v1)]];
+    const d = (c + r) % 2 ? 0.78 : 1;
+    g += '<polygon points="' + p.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '" fill="' + col((c + 0.5) / cols, d) + '" stroke="#0b1020" stroke-width="1.2"/>';
+    // reflection
+    const rp = p.map((q) => [q[0], 2 * yB(q[0] === X(u0) ? u0 : u1) - q[1]]);
+    if (r >= rows - 2) g += '<polygon points="' + rp.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') + '" fill="' + col((c + 0.5) / cols, 0.55) + '" opacity="' + (r === rows - 1 ? 0.22 : 0.1) + '"/>';
+  }
+  // outline, centre circle, diagonals, corner handles
+  const N = 48, edge = (f) => Array.from({ length: N + 1 }, (_, i) => { const u = i / N; return [X(u), f(u)]; });
+  const tp = edge(yT), bp = edge(yB).reverse();
+  g += '<path d="M' + tp.concat(bp).map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') + 'Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>';
+  const cx = W / 2, cy = lerp(yT(0.5), yB(0.5), 0.5), rr = (yB(0.5) - yT(0.5)) * 0.42;
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr + '" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>';
+  g += '<path d="M' + X(0) + ' ' + yT(0) + ' L' + X(1) + ' ' + yB(1) + ' M' + X(1) + ' ' + yT(1) + ' L' + X(0) + ' ' + yB(0) + '" stroke="#fff" stroke-dasharray="7 7" stroke-width="1.5" opacity=".5"/>';
+  g += '<path d="M' + X(0) + ' ' + cy + ' L' + X(1) + ' ' + cy + ' M' + cx + ' ' + yT(0.5) + ' L' + cx + ' ' + yB(0.5) + '" stroke="#fff" stroke-width="1.5" opacity=".55"/>';
+  for (const [x, y] of [[X(0), yT(0)], [X(1), yT(1)], [X(0), yB(0)], [X(1), yB(1)]]) g += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#46f2cf" stroke="#0b1020" stroke-width="3"/>';
+  g += '<rect class="scan" x="' + X(0) + '" y="0" width="' + Math.max(18, W * 0.03) + '" height="' + H + '" fill="url(#sg)"><animate attributeName="x" from="' + X(0) + '" to="' + X(1) + '" dur="4.5s" repeatCount="indefinite"/></rect>';
+  s.innerHTML = '<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="cl"><path d="M' + tp.concat(bp).map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') + 'Z"/></clipPath></defs><g>' + g + '</g>';
+  const sc = s.querySelector('.scan'); if (sc) sc.setAttribute('clip-path', 'url(#cl)');
+};
+const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>
