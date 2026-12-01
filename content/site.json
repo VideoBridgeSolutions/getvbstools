@@ -347,8 +347,8 @@
    "buy": [
     {
      "label": {
-      "en": "Buy Pro - 149€",
-      "fr": "Acheter Pro - 149€"
+      "en": "Buy Pro",
+      "fr": "Acheter Pro"
      },
      "url": "https://vbstools.gumroad.com/l/pixel2pixel-pro"
     }
@@ -1185,15 +1185,15 @@
    "buy": [
     {
      "label": {
-      "en": "Buy Solo · 1 computer - 59€",
-      "fr": "Acheter Solo · 1 poste - 59€"
+      "en": "Buy Solo · 1 computer",
+      "fr": "Acheter Solo · 1 poste"
      },
      "url": "https://vbstools.gumroad.com/l/powercue"
     },
     {
      "label": {
-      "en": "Buy Duo · Main + Backup - 89€",
-      "fr": "Acheter Duo · Main + Backup - 89€"
+      "en": "Buy Duo · Main + Backup",
+      "fr": "Acheter Duo · Main + Backup"
      },
      "url": "https://vbstools.gumroad.com/l/powercue-duo"
     }
@@ -1436,8 +1436,8 @@
    "buy": [
     {
      "label": {
-      "en": "Buy - FREE",
-      "fr": "Acheter - GRATUIT"
+      "en": "Buy",
+      "fr": "Acheter"
      },
      "url": "https://vbstools.gumroad.com/l/vbs-timer"
     }
@@ -1659,8 +1659,8 @@
    "buy": [
     {
      "label": {
-      "en": "Buy - 59€",
-      "fr": "Acheter - 59€"
+      "en": "Buy",
+      "fr": "Acheter"
      },
      "url": "https://vbstools.gumroad.com/l/vbstimeline"
     }
@@ -1893,8 +1893,8 @@
     }
    ],
    "plat": "Windows 10 / 11 · macOS (Apple silicon & Intel)",
-   "download": "#contact",
-   "access_url": "#contact",
+   "download": "",
+   "access_url": "",
    "buy": [],
    "page": {
     "title": "VBS Player — Live playback for the control room · VBS Tools",

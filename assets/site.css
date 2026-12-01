@@ -780,3 +780,6 @@ h2.big{font-size:clamp(32px,4.2vw,56px);font-weight:800;letter-spacing:-.035em}
 .ytm button{position:absolute;top:18px;right:22px;all:unset;cursor:pointer;color:#fff;font-size:30px;line-height:1;position:absolute}
 @media(max-width:1000px){.yts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.yts{grid-template-columns:minmax(0,1fr)}}
+/* footer logo = header logo (the footer column titles style must not reach it) */
+.fcol .mark b{font:900 30px/1 Geist,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--ink);margin:0}
+.fcol .mark small{font:700 12px/1 Geist,-apple-system,"Segoe UI",sans-serif;letter-spacing:.34em;color:var(--ink)}

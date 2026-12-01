@@ -19,7 +19,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:#05070d}
 .brand{font-weight:800;letter-spacing:-.01em;margin-right:6px}
 .brand small{font-weight:500;color:var(--mut)}
-select,input[type=text],input[type=url],textarea{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:6px 9px;width:100%}
+select,input[type=text],input[type=url],input[type=password],textarea{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:6px 9px;width:100%}
 header select{width:auto}
 textarea{resize:vertical;min-height:58px;line-height:1.4}
 :focus-visible{outline:2px solid var(--blue);outline-offset:1px}
@@ -27,6 +27,7 @@ textarea{resize:vertical;min-height:58px;line-height:1.4}
 .seg button{all:unset;cursor:pointer;padding:5px 10px;color:var(--mut);font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:#05070e}
 .ib{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:7px;border:1px solid var(--line2);color:var(--ink);font-weight:600}
+.ib{box-sizing:border-box}
 .ib:hover{border-color:var(--ink)}
 .ib:disabled{opacity:.35;cursor:default}
 .ib.pri{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -84,9 +85,18 @@ dialog code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.
 .toast{position:fixed;left:14px;bottom:14px;max-width:420px;background:#101b36;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:none}
 @media(max-width:1000px){main{grid-template-columns:1fr;grid-template-rows:55vh 1fr}aside{border-left:0;border-top:1px solid var(--line)}}
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(60% 60% at 50% 30%,#121a35,#05070d 70%);display:grid;place-items:center;padding:20px;overflow:auto}
+#gate[hidden]{display:none}
+.gbox{width:min(460px,100%);background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:26px}
+.gbox h2{margin:14px 0 6px;font-size:22px}
+.gbox details{margin:12px 0;color:#c9cfe8}.gbox summary{cursor:pointer;font-weight:600}
+.gbox ol{padding-left:18px;line-height:1.65}.gbox code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+.glogo{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1}.glogo b{font-size:22px;font-weight:900}.glogo i{display:block;width:100%;height:2px;background:linear-gradient(90deg,#E62CF0,#4F6BFF,#2EE6C1)}.glogo small{font-size:9px;letter-spacing:.34em;font-weight:700}
+.gerr{color:#ffb3b5;min-height:1.2em;margin:6px 0}
+body.locked header,body.locked main{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
 <header>
   <span class="brand">VBS Tools <small>· éditeur</small></span>
   <select id="page" aria-label="Page à modifier"></select>
@@ -111,6 +121,24 @@ dialog code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.
     <section class="pane" id="p-site"></section>
   </aside>
 </main>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gbox">
+    <div class="glogo"><b>VBS</b><i></i><small>TOOLS</small></div>
+    <h2 id="gt">Éditeur du site</h2>
+    <p class="hint">Accès réservé : connectez-vous avec une clé GitHub qui a le droit d’écrire dans le dépôt du site.</p>
+    <details><summary>Créer la clé (une seule fois)</summary><ol>
+      <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a>.</li>
+      <li><b>Resource owner</b> : VideoBridgeSolutions. Nom : <code>Éditeur getvbstools</code>.</li>
+      <li><b>Repository access</b> : <b>Only select repositories</b> → <code>getvbstools</code>.</li>
+      <li><b>Permissions → Repository permissions</b> : <b>Contents → Read and write</b>, <b>Actions → Read-only</b> (Metadata se met tout seul).</li>
+      <li><b>Generate token</b>, copiez-le et collez-le ci-dessous.</li></ol></details>
+    <div class="f"><label for="gtok">Clé GitHub</label><input type="password" id="gtok" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+    <div class="f"><label for="grepo">Dépôt</label><input type="text" id="grepo" spellcheck="false"></div>
+    <p class="gerr" id="gerr"></p>
+    <button class="ib pri" id="gok" style="width:100%;height:40px">Se connecter</button>
+    <p class="hint" style="font-size:12px;margin-top:12px">La clé reste uniquement dans ce navigateur. « Déconnecter » (bouton GitHub en haut de l’éditeur) l’efface.</p>
+  </div>
+</div>
 <dialog id="ghdlg">
   <h3 style="margin-top:0">Connexion GitHub</h3>
   <p class="hint">Pour publier, l’éditeur a besoin d’une clé d’accès GitHub limitée au dépôt du site. Elle reste uniquement dans ce navigateur.</p>
@@ -577,14 +605,27 @@ const gh = async (path, init = {}) => {
 const b64 = (str) => { const bytes = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
 $('#gh').onclick = () => { $('#tok').value = token() ? '••••••••••••' : ''; $('#repo').value = repo(); $('#ghdlg').showModal(); };
 $('#ghcancel').onclick = () => $('#ghdlg').close();
-$('#ghout').onclick = () => { localStorage.removeItem(LS.tok); $('#ghdlg').close(); ghBadge(); toast('Déconnecté de GitHub'); };
+$('#ghout').onclick = () => { localStorage.removeItem(LS.tok); $('#ghdlg').close(); ghBadge(); lock(); };
 $('#ghsave').onclick = async () => {
   const t = $('#tok').value.trim(); if (t && !t.startsWith('•')) localStorage.setItem(LS.tok, t);
   localStorage.setItem(LS.repo, $('#repo').value.trim() || 'VideoBridgeSolutions/getvbstools');
-  try { await gh(''); toast('Connecté à GitHub ✓'); $('#ghdlg').close(); } catch (e) { toast('Connexion refusée par GitHub : ' + e.message, 5000); }
+  try { await checkAccess(); toast('Connecté à GitHub ✓'); $('#ghdlg').close(); } catch (e) { toast(ghHelp(e.message), 9000); }
   ghBadge();
 };
 const ghBadge = () => { $('#gh').textContent = token() ? 'GitHub ✓' : 'GitHub'; };
+// the editor opens only for a token that can write to the site repository
+async function checkAccess() {
+  const r = await gh('');                       // the repository exists and the key can see it
+  // write test that changes nothing on the site: an unreferenced git blob (no commit, no publication)
+  await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: 'vbs-editor-access-check', encoding: 'utf-8' }) });
+  return r;
+}
+function ghHelp(msg) {
+  if (/403/.test(msg) && /personal access token/i.test(msg)) return 'GitHub refuse : la clé n’a pas le droit d’écrire dans le dépôt. Sur github.com → Settings → Developer settings → Fine-grained tokens, ouvrez la clé → Edit : Repository access doit inclure getvbstools, et Repository permissions → Contents doit être sur « Read and write ». Enregistrez (Update), puis réessayez — la clé ne change pas.';
+  if (/401/.test(msg)) return 'GitHub refuse la clé (401) : elle est mal copiée, expirée ou supprimée. Créez-en une nouvelle.';
+  if (/404/.test(msg)) return 'GitHub ne trouve pas le dépôt ' + repo() + ' avec cette clé (404) : vérifiez le nom du dépôt et que la clé y a accès.';
+  return 'GitHub : ' + msg;
+}
 $('#publish').onclick = async () => {
   if (!dirty()) return toast('Rien à publier : le site est déjà à jour.');
   if (!token()) { $('#gh').click(); return; }
@@ -612,7 +653,7 @@ $('#publish').onclick = async () => {
     published = clone(draft); pubText = JSON.stringify(published); save();
     status('Mise en ligne…', 'warn'); toast('Publié — le site se met à jour (1 à 2 minutes)', 4000);
     watchDeploy(res.commit.sha);
-  } catch (e) { status('Échec de la publication', 'err'); if (e.message !== 'annulé') toast('Publication impossible : ' + e.message, 6000); }
+  } catch (e) { status('Échec de la publication', 'err'); if (e.message !== 'annulé') toast('Publication impossible. ' + ghHelp(e.message), 14000); }
   $('#publish').disabled = false;
 };
 async function watchDeploy(sha) {
@@ -628,8 +669,23 @@ async function watchDeploy(sha) {
 }
 $('#discard').onclick = () => { if (!dirty()) return toast('Aucune modification à annuler.'); if (!confirm('Revenir à la version en ligne ? Vos modifications non publiées seront perdues.')) return; snapshot(); draft = clone(published); Object.keys(blobs).forEach(dropUpload); save(); render(); refreshPanels(); };
 
-/* ---------- start ---------- */
+/* ---------- start: GitHub gate, then the editor ---------- */
+let started = false;
+function lock() { document.body.classList.add('locked'); $('#gate').hidden = false; $('#gtok').value = ''; $('#grepo').value = repo(); $('#gerr').textContent = ''; setTimeout(() => $('#gtok').focus(), 50); }
+async function unlock() { document.body.classList.remove('locked'); $('#gate').hidden = true; if (!started) { started = true; await startEditor(); } }
+$('#gok').onclick = async () => {
+  const t = $('#gtok').value.trim(); if (!t) { $('#gerr').textContent = 'Collez votre clé GitHub.'; return; }
+  localStorage.setItem(LS.repo, $('#grepo').value.trim() || 'VideoBridgeSolutions/getvbstools');
+  localStorage.setItem(LS.tok, t); $('#gok').disabled = true; $('#gerr').textContent = 'Vérification…';
+  try { await checkAccess(); ghBadge(); await unlock(); } catch (e) { localStorage.removeItem(LS.tok); $('#gerr').textContent = ghHelp(e.message); }
+  $('#gok').disabled = false;
+};
+$('#gtok').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#gok').click(); });
 (async () => {
+  if (token()) { try { await checkAccess(); ghBadge(); await unlock(); return; } catch (e) { lock(); $('#gerr').textContent = ghHelp(e.message); return; } }
+  lock();
+})();
+async function startEditor() {
   try { published = await (await fetch('../content/site.json', { cache: 'no-cache' })).json(); } catch (e) { status('Impossible de lire content/site.json', 'err'); return; }
   pubText = JSON.stringify(published);
   let d = null, base = null;
@@ -639,7 +695,7 @@ $('#discard').onclick = () => { if (!dirty()) return toast('Aucune modification 
   if (d && base !== pubText && JSON.stringify(d) !== pubText) { if (confirm('Un brouillon existe, mais le site a changé depuis. Reprendre le brouillon ? (Annuler = partir de la version en ligne)')) draft = d; }
   if (d && base !== pubText && draft !== d) Object.keys(blobs).forEach(dropUpload);
   setLang(lang, false); ghBadge(); btnHist(); status(); render();
-})();
+}
 </script>
 </body>
 </html>
