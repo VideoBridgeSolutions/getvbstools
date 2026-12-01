@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Textes du site — VBS Tools</title>
+<link rel="icon" href="../assets/icons/vbs-tools.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;700&display=swap">
+<style>
+/* Text editor for getvbstools.com: pick a text in the page, change EN / FR, download textes.json, upload it to content/ on GitHub. */
+:root{color-scheme:dark;--bg:#05070e;--card:#0b0f1d;--line:rgba(160,180,255,.14);--line2:rgba(160,180,255,.26);--ink:#f5f7ff;--mut:#98a2c4;--blue:#4F8BFF;--red:#D23845;--ok:#2EE6C1;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Geist,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr}
+button,select,input,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:15px;margin:0 8px 0 0;font-weight:700}
+header h1 small{color:var(--mut);font-weight:500}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;color:var(--mut);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
+.sp{flex:1}
+.btn{cursor:pointer;border:1px solid var(--line2);background:transparent;border-radius:8px;padding:7px 14px;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.warn{color:#ffb4b4}
+.badge{font:600 12px/1 var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.badge.on{color:#FFB020;border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+iframe{width:100%;height:100%;border:0;background:#05070e}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.pane{flex:1;overflow:auto;padding:16px;display:none}
+.pane.on{display:block}
+.empty{color:var(--mut);padding:24px 4px;line-height:1.6}
+label{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--mut);margin:16px 0 6px}
+textarea{width:100%;min-height:84px;resize:vertical;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:10px;line-height:1.45}
+textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.orig{font-size:12.5px;color:var(--mut);background:rgba(255,255,255,.03);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
+.orig b{color:#c3cae4;font-weight:600}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chip{font:500 11.5px/1 var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 8px}
+.chip.mod{color:#FFB020;border-color:rgba(255,176,32,.45)}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.search{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.item{display:block;width:100%;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;color:#c9cfe8}
+.item:hover{background:rgba(79,139,255,.08)}
+.item small{display:block;color:var(--mut);font-size:12px}
+.item.mod{border-left:3px solid #FFB020;padding-left:8px}
+.help ol{padding-left:18px;line-height:1.7;color:#c9cfe8}
+.help code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+.help p{color:var(--mut)}
+.toast{position:fixed;bottom:16px;left:16px;background:#12203f;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:55vh 1fr}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>VBS Tools <small>· textes du site</small></h1>
+  <select id="page" aria-label="Page">
+    <option value="../">Accueil</option><option value="../pixel2pixel/">Pixel2Pixel</option><option value="../powercue/">PowerCue</option><option value="../vbs-timer/">VBS Timer</option><option value="../vbs-timeline/">VBS Timeline</option><option value="../404.html">Page 404</option>
+  </select>
+  <div class="seg" role="group" aria-label="Langue de l’aperçu"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <span class="sp"></span>
+  <span class="badge" id="count">0 modification</span>
+  <button class="btn" id="import">Importer…</button><input type="file" id="file" accept=".json,application/json" hidden>
+  <button class="btn warn" id="reset">Annuler mes modifs</button>
+  <button class="btn pri" id="dl">Télécharger textes.json</button>
+</header>
+<main>
+  <iframe id="view" title="Aperçu du site"></iframe>
+  <aside>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="edit">Modifier</button><button role="tab" aria-selected="false" data-t="list">Tous les textes</button><button role="tab" aria-selected="false" data-t="help">Publier</button></div>
+    <section class="pane on" id="p-edit"><p class="empty" id="none">Cliquez sur n’importe quel texte de la page pour le modifier.<br><br>Les liens et boutons ne s’ouvrent pas dans cet aperçu.</p>
+      <div id="form" hidden>
+        <div class="meta"><span class="chip" id="occ"></span><span class="chip" id="state"></span></div>
+        <label for="fr">FRANÇAIS</label><textarea id="fr"></textarea><div class="orig">Original : <b id="ofr"></b></div>
+        <label for="en">ENGLISH</label><textarea id="en"></textarea><div class="orig">Original: <b id="oen"></b></div>
+        <div class="row"><button class="btn" id="revert">Rétablir l’original</button></div>
+      </div></section>
+    <section class="pane" id="p-list"><input class="search" id="q" placeholder="Rechercher un texte…" aria-label="Rechercher"><div id="items"></div></section>
+    <section class="pane help" id="p-help">
+      <p>Vos modifications sont gardées dans ce navigateur tant que vous ne les publiez pas. Pour les mettre en ligne :</p>
+      <ol>
+        <li>Cliquez <b>Télécharger textes.json</b>.</li>
+        <li>Sur GitHub, ouvrez le dépôt <code>getvbstools</code> puis le dossier <code>content</code>.</li>
+        <li><b>Add file → Upload files</b>, déposez <code>textes.json</code> (il remplace l’ancien), puis <b>Commit changes</b>.</li>
+        <li>Le site est à jour en 1 à 2 minutes.</li>
+      </ol>
+      <p>Un même texte utilisé à plusieurs endroits (par exemple « Télécharger ») change partout d’un coup : le compteur « × N sur cette page » l’indique.</p>
+      <p>Pour revenir au texte d’origine, choisissez <b>Rétablir l’original</b> puis republiez le fichier.</p>
+      <p>Cette page ne publie rien toute seule : elle fabrique seulement le fichier.</p>
+    </section>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const view = $('#view'), KEY = 'vbs-textes-draft';
+  let published = {}, draft = {}, cur = null, list = [], lang = 'fr';
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch (_) {} count(); };
+  const same = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
+  const modified = () => [...new Set([...Object.keys(draft), ...Object.keys(published)])].filter((k) => !same(draft[k], published[k]));
+  const count = () => { const n = modified().length; const b = $('#count'); b.textContent = n + (n > 1 ? ' modifications non publiées' : n ? ' modification non publiée' : ' modification'); b.classList.toggle('on', n > 0); };
+  const send = (m) => view.contentWindow && view.contentWindow.postMessage(m, '*');
+  const push = () => send({ type: 'apply', ovr: draft });
+  const load = () => { view.src = $('#page').value + '?edit=1'; };
+
+  fetch('../content/textes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((p) => {
+    published = p || {};
+    let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
+    draft = d || JSON.parse(JSON.stringify(published));
+    count(); load();
+  });
+
+  addEventListener('message', (e) => {
+    if (e.source !== view.contentWindow) return;
+    const m = e.data || {};
+    if (m.type === 'ready') { list = m.list; push(); send({ type: 'lang', l: lang }); renderList(); cur = null; $('#form').hidden = true; $('#none').hidden = false; }
+    if (m.type === 'pick') pick(m);
+  });
+
+  const pick = (m) => {
+    cur = m; tab('edit');
+    const d = draft[m.k] || {};
+    $('#fr').value = d.fr != null ? d.fr : m.ofr; $('#en').value = d.en != null ? d.en : m.oen;
+    $('#ofr').textContent = m.ofr; $('#oen').textContent = m.oen;
+    $('#occ').textContent = '× ' + m.n + ' sur cette page';
+    state(); $('#form').hidden = false; $('#none').hidden = true;
+  };
+  const state = () => { if (!cur) return; const mod = !!draft[cur.k]; const s = $('#state'); s.textContent = mod ? 'modifié' : 'original'; s.classList.toggle('mod', mod); };
+  const edit = () => {
+    if (!cur) return;
+    const fr = $('#fr').value, en = $('#en').value;
+    if (fr === cur.ofr && en === cur.oen) delete draft[cur.k]; else draft[cur.k] = { fr, en, src: cur.oen };
+    save(); push(); state(); renderList();
+  };
+  $('#fr').addEventListener('input', edit); $('#en').addEventListener('input', edit);
+  $('#revert').addEventListener('click', () => { if (!cur) return; delete draft[cur.k]; save(); push(); pick(cur); renderList(); });
+
+  const renderList = () => {
+    const q = $('#q').value.trim().toLowerCase();
+    $('#items').innerHTML = '';
+    for (const it of list) {
+      const d = draft[it.k] || {}, fr = d.fr != null ? d.fr : it.ofr, en = d.en != null ? d.en : it.oen;
+      if (q && !(fr + ' ' + en).toLowerCase().includes(q)) continue;
+      const b = document.createElement('button'); b.className = 'item' + (draft[it.k] ? ' mod' : '');
+      b.textContent = fr; const s = document.createElement('small'); s.textContent = en; b.appendChild(s);
+      b.addEventListener('click', () => send({ type: 'reveal', k: it.k }));
+      $('#items').appendChild(b);
+    }
+  };
+  $('#q').addEventListener('input', renderList);
+
+  const tab = (t) => { document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t))); document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'p-' + t)); };
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.t)));
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.l; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); send({ type: 'lang', l: lang }); }));
+  $('#page').addEventListener('change', load);
+
+  $('#dl').addEventListener('click', () => {
+    const out = {}; Object.keys(draft).sort().forEach((k) => { out[k] = draft[k]; });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' }));
+    a.download = 'textes.json'; a.click(); URL.revokeObjectURL(a.href);
+    toast('textes.json téléchargé — déposez-le dans content/ sur GitHub');
+  });
+  $('#import').addEventListener('click', () => $('#file').click());
+  $('#file').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { draft = JSON.parse(await f.text()); save(); push(); renderList(); toast('Fichier importé'); } catch (_) { toast('Ce fichier n’est pas un textes.json valide'); }
+    e.target.value = '';
+  });
+  $('#reset').addEventListener('click', () => {
+    if (!modified().length) return toast('Aucune modification à annuler');
+    draft = JSON.parse(JSON.stringify(published)); save(); push(); renderList(); if (cur) pick(cur); toast('Modifications annulées');
+  });
+})();
+</script>
+</body>
+</html>
