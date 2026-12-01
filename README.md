@@ -14,6 +14,8 @@ Open **getvbstools.com/admin/** (protected by Cloudflare Access):
 - hover a section to move, hide, duplicate, delete it or add a new one after it;
 - **Logiciels** tab: add, reorder, hide or delete a software, its colours, icon, status, preview, download and buy links;
 - **Site** tab: social links, common texts (buttons, menu, footer, 404) and the Google title / description of the page;
+- click any picture to replace it with a screenshot, an animated GIF or a short MP4 clip (plays muted in a loop); add a **Galerie de captures** section for several at once;
+- **Didacticiels (vidéos YouTube)**: paste YouTube links, the page shows clickable thumbnails (played in a window, privacy-enhanced mode). Each software page already has one, hidden until you show it;
 - **Publier** sends the changes to GitHub (images into `assets/uploads/`); the site is live 1–2 minutes later.
 
 The first time, **GitHub** asks for a fine-grained token limited to this repository (Contents: read and write, Actions: read-only). It is kept only in that browser.

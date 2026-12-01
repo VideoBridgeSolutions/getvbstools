@@ -422,20 +422,9 @@
       },
       "items": [
        "Resolume Arena",
-       "Pixelhue",
        "Disguise",
        "Depence",
-       "grandMA",
-       "Art-Net",
-       "LTC",
-       "NDI®",
-       "OSC",
-       "Stream Deck",
-       "Companion",
-       "MVR",
-       "PowerPoint",
-       "Keynote",
-       "DMX"
+       "MVR"
       ]
      },
      {
@@ -1005,6 +994,49 @@
       ]
      },
      {
+      "type": "videos",
+      "hidden": true,
+      "anchor": "tutorials",
+      "eyebrow": {
+       "en": "Tutorials",
+       "fr": "Didacticiels"
+      },
+      "title": {
+       "en": "Get started with Pixel2Pixel",
+       "fr": "Prise en main de Pixel2Pixel"
+      },
+      "lead": {
+       "en": "",
+       "fr": ""
+      },
+      "items": [
+       {
+        "url": "",
+        "title": {
+         "en": "Getting started",
+         "fr": "Premiers pas"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Preparing a show",
+         "fr": "Préparer un show"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Going live",
+         "fr": "Passer en direct"
+        },
+        "duration": ""
+       }
+      ]
+     },
+     {
       "type": "others",
       "eyebrow": {
        "en": "In the same control room",
@@ -1182,21 +1214,11 @@
        "fr": "Compatible avec"
       },
       "items": [
-       "Resolume Arena",
-       "Pixelhue",
-       "Disguise",
-       "Depence",
-       "grandMA",
-       "Art-Net",
-       "LTC",
-       "NDI®",
-       "OSC",
-       "Stream Deck",
-       "Companion",
-       "MVR",
        "PowerPoint",
        "Keynote",
-       "DMX"
+       "Stream Deck",
+       "Bitfocus Companion",
+       "HTTP API"
       ]
      },
      {
@@ -1229,6 +1251,49 @@
        "en": "Tech rider",
        "fr": "Fiche technique"
       }
+     },
+     {
+      "type": "videos",
+      "hidden": true,
+      "anchor": "tutorials",
+      "eyebrow": {
+       "en": "Tutorials",
+       "fr": "Didacticiels"
+      },
+      "title": {
+       "en": "Get started with PowerCue",
+       "fr": "Prise en main de PowerCue"
+      },
+      "lead": {
+       "en": "",
+       "fr": ""
+      },
+      "items": [
+       {
+        "url": "",
+        "title": {
+         "en": "Getting started",
+         "fr": "Premiers pas"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Preparing a show",
+         "fr": "Préparer un show"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Going live",
+         "fr": "Passer en direct"
+        },
+        "duration": ""
+       }
+      ]
      },
      {
       "type": "others",
@@ -1393,21 +1458,11 @@
        "fr": "Compatible avec"
       },
       "items": [
-       "Resolume Arena",
-       "Pixelhue",
-       "Disguise",
-       "Depence",
-       "grandMA",
-       "Art-Net",
-       "LTC",
        "NDI®",
-       "OSC",
        "Stream Deck",
-       "Companion",
-       "MVR",
-       "PowerPoint",
-       "Keynote",
-       "DMX"
+       "Bitfocus Companion",
+       "OSC",
+       "HTTP API"
       ]
      },
      {
@@ -1427,6 +1482,49 @@
        "en": "Tech rider",
        "fr": "Fiche technique"
       }
+     },
+     {
+      "type": "videos",
+      "hidden": true,
+      "anchor": "tutorials",
+      "eyebrow": {
+       "en": "Tutorials",
+       "fr": "Didacticiels"
+      },
+      "title": {
+       "en": "Get started with VBS Timer",
+       "fr": "Prise en main de VBS Timer"
+      },
+      "lead": {
+       "en": "",
+       "fr": ""
+      },
+      "items": [
+       {
+        "url": "",
+        "title": {
+         "en": "Getting started",
+         "fr": "Premiers pas"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Preparing a show",
+         "fr": "Préparer un show"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Going live",
+         "fr": "Passer en direct"
+        },
+        "duration": ""
+       }
+      ]
      },
      {
       "type": "others",
@@ -1585,19 +1683,13 @@
       "items": [
        "Resolume Arena",
        "Pixelhue",
-       "Disguise",
-       "Depence",
        "grandMA",
-       "Art-Net",
+       "DMX",
        "LTC",
+       "Art-Net Timecode",
        "NDI®",
-       "OSC",
-       "Stream Deck",
-       "Companion",
-       "MVR",
-       "PowerPoint",
-       "Keynote",
-       "DMX"
+       "Bitfocus Companion",
+       "OSC"
       ]
      },
      {
@@ -1617,6 +1709,49 @@
        "en": "Tech rider",
        "fr": "Fiche technique"
       }
+     },
+     {
+      "type": "videos",
+      "hidden": true,
+      "anchor": "tutorials",
+      "eyebrow": {
+       "en": "Tutorials",
+       "fr": "Didacticiels"
+      },
+      "title": {
+       "en": "Get started with VBS Timeline",
+       "fr": "Prise en main de VBS Timeline"
+      },
+      "lead": {
+       "en": "",
+       "fr": ""
+      },
+      "items": [
+       {
+        "url": "",
+        "title": {
+         "en": "Getting started",
+         "fr": "Premiers pas"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Preparing a show",
+         "fr": "Préparer un show"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Going live",
+         "fr": "Passer en direct"
+        },
+        "duration": ""
+       }
+      ]
      },
      {
       "type": "others",
@@ -1777,21 +1912,13 @@
        "fr": "Compatible avec"
       },
       "items": [
-       "Resolume Arena",
-       "Pixelhue",
-       "Disguise",
-       "Depence",
-       "grandMA",
-       "Art-Net",
-       "LTC",
-       "NDI®",
+       "Bitfocus Companion",
+       "VBS Timeline",
+       "VBS Timer",
        "OSC",
-       "Stream Deck",
-       "Companion",
-       "MVR",
-       "PowerPoint",
-       "Keynote",
-       "DMX"
+       "HTTP API",
+       "NDI®",
+       "DeckLink SDI"
       ]
      },
      {
@@ -1824,6 +1951,49 @@
        "en": "Tech rider",
        "fr": "Fiche technique"
       }
+     },
+     {
+      "type": "videos",
+      "hidden": true,
+      "anchor": "tutorials",
+      "eyebrow": {
+       "en": "Tutorials",
+       "fr": "Didacticiels"
+      },
+      "title": {
+       "en": "Get started with VBS Player",
+       "fr": "Prise en main de VBS Player"
+      },
+      "lead": {
+       "en": "",
+       "fr": ""
+      },
+      "items": [
+       {
+        "url": "",
+        "title": {
+         "en": "Getting started",
+         "fr": "Premiers pas"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Preparing a show",
+         "fr": "Préparer un show"
+        },
+        "duration": ""
+       },
+       {
+        "url": "",
+        "title": {
+         "en": "Going live",
+         "fr": "Passer en direct"
+        },
+        "duration": ""
+       }
+      ]
      },
      {
       "type": "others",

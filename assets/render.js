@@ -32,7 +32,9 @@ const T = (en, fr) => ({ en, fr: fr == null ? en : fr });
 const LINK = (en, fr, url = '#', style = 'pri', icon = '') => ({ label: T(en, fr), url, style, icon });
 export const SECTION_TYPES = {
   text: { name: 'Titre et texte', make: () => ({ type: 'text', eyebrow: T('Section', 'Section'), title: T('A new section', 'Une nouvelle section'), lead: T('Write something here.', 'Écrivez quelque chose ici.'), buttons: [] }) },
-  image: { name: 'Image', make: () => ({ type: 'shot', image: 'assets/p2p/wiring.jpg', alt: T('Image', 'Image'), caption: T('Caption', 'Légende'), captions: [] }) },
+  videos: { name: 'Didacticiels (vidéos YouTube)', make: () => ({ type: 'videos', eyebrow: T('Tutorials', 'Didacticiels'), title: T('Learn it in a few minutes', 'Prise en main en quelques minutes'), lead: T('', ''), items: [T('Getting started', 'Premiers pas'), T('Preparing a show', 'Préparer un show'), T('Going live', 'Passer en direct')].map((title) => ({ url: '', title, duration: '' })) }) },
+  gallery: { name: 'Galerie de captures', make: () => ({ type: 'gallery', eyebrow: T('Screenshots', 'Captures'), title: T('See it in action', 'En situation'), lead: T('', ''), cols: 3, items: [1, 2, 3].map(() => ({ image: 'assets/p2p/wiring.jpg', caption: T('Caption', 'Légende') })) }) },
+  image: { name: 'Image ou capture animée', make: () => ({ type: 'shot', image: 'assets/p2p/wiring.jpg', alt: T('Image', 'Image'), caption: T('Caption', 'Légende'), captions: [] }) },
   features: { name: 'Cartes de fonctions', make: () => ({ type: 'features', eyebrow: T('Features', 'Fonctions'), title1: T('A title', 'Un titre'), title2: T('in colour.', 'en couleur.'), lead: T('', ''), items: [{ icon: 'star', title: T('Feature', 'Fonction'), text: T('Describe it.', 'Décrivez-la.'), pro: false }, { icon: 'check', title: T('Feature', 'Fonction'), text: T('Describe it.', 'Décrivez-la.'), pro: false }, { icon: 'bolt', title: T('Feature', 'Fonction'), text: T('Describe it.', 'Décrivez-la.'), pro: false }] }) },
   rows: { name: 'Texte + image en alternance', make: () => ({ type: 'rows', eyebrow: T('New', 'Nouveau'), title: T('What’s new', 'Nouveautés'), rows: [{ tag: T('Tag', 'Étiquette'), title: T('A title', 'Un titre'), text: T('Some text.', 'Du texte.'), shapes: false, ticks: [T('A point', 'Un point')], image: 'assets/p2p/shapes.jpg', alt: T('Image', 'Image') }] }) },
   pricing: { name: 'Tarifs', make: () => ({ type: 'pricing', eyebrow: T('Pricing', 'Tarifs'), title1: T('Buy it once.', 'Achetez-le une fois.'), title2: T('Keep it.', 'Gardez-le.'), lead: T('', ''), plans: [{ name: T('Licence'), amount: T('0 €'), small: null, ribbon: null, highlight: true, ticks: [T('A point', 'Un point')], button: LINK('Buy', 'Acheter', '#', 'red') }], note: null, note_link: null }) },
@@ -73,7 +75,11 @@ export function renderPage(site, pageId, opts = {}) {
   };
   const buttons = (arr, path) => (arr || []).map((l, i) => link(l, `${path}.${i}`)).join('');
   const chip = (p, i) => t(LB['status_' + p.status] || LB.status_soon, ED ? `labels.status_${p.status}` : '', 'span', 'st ' + E(p.status));
-  const img = (path, value, alt, altPath, attrs = '') => `<img src="${src(value)}" alt="${E(alt ? alt.en : '')}"${attrs}${P(path)}${K('image')}>`;
+  // a picture, an animated GIF or a video clip (.mp4 / .webm: plays muted, in a loop, like an animated capture)
+  const isVid = (v) => /\.(mp4|webm|mov)(\?|$)/i.test(String(v || ''));
+  const img = (path, value, alt, altPath, attrs = '') => isVid(value)
+    ? `<video src="${src(value)}" autoplay muted loop playsinline preload="metadata" aria-label="${E(alt ? alt.en : '')}"${P(path)}${K('image')}></video>`
+    : `<img src="${src(value)}" alt="${E(alt ? alt.en : '')}"${attrs}${P(path)}${K('image')}>`;
   const mock = (p, i, size = '') => (p.mock === 'image' || !p.mock)
     ? `<div class="mock ${size} mock-img" style="${accent(p)}">${img(`products.${i}.image`, p.image, null)}</div>`
     : `<div class="mock ${size}" data-mock="${E(p.mock)}" style="${accent(p)}" aria-hidden="true"></div>`;
@@ -89,8 +95,9 @@ export function renderPage(site, pageId, opts = {}) {
   };
   const secHd = (s, sp, big = true) => `<div class="sec-hd rv">${t(s.eyebrow, sp + '.eyebrow', 'p', 'eyebrow')}${s.title1 || s.title2
     ? `<h2${big ? ' class="big"' : ''}>${t(s.title1, sp + '.title1')} ${t(s.title2, sp + '.title2', 'span', 'grad')}</h2>`
-    : t(s.title, sp + '.title', 'h2', big ? 'big' : '')}${s.lead && (s.lead.en || s.lead.fr) ? t(s.lead, sp + '.lead', 'p', 'lead') : ''}</div>`;
+    : t(s.title, sp + '.title', 'h2', big ? 'big' : '')}${s.lead && (s.lead.en || s.lead.fr || ED) ? t(s.lead, sp + '.lead', 'p', 'lead') : ''}${paras(s, sp)}</div>`;
   const anchor = (s) => (s.anchor ? ` id="${E(s.anchor)}"` : '');
+  const paras = (s, sp) => (s.paras || []).map((x, j) => t(x, `${sp}.paras.${j}`, 'p', 'lead para')).join('');
 
   // ---- sections ----
   const R = {
@@ -100,23 +107,23 @@ export function renderPage(site, pageId, opts = {}) {
       return `<section class="hero2 split"${anchor(s)}>${s.cover ? '<canvas class="cover" id="stage" aria-hidden="true"></canvas><div class="cover-shade" aria-hidden="true"></div>' : ''}<div class="hero-bg" aria-hidden="true"></div><div class="in">
   <div class="h2-txt">${t(s.eyebrow, sp + '.eyebrow', 'p', 'eyebrow')}
   <h1>${t(s.title1, sp + '.title1')} ${t(s.title2, sp + '.title2', 'span', 'grad')}</h1>
-  ${t(s.lead, sp + '.lead', 'p', 'lead')}
+  ${t(s.lead, sp + '.lead', 'p', 'lead')}${paras(s, sp)}
   <div class="cta"${P(sp + '.buttons')}${K('buttons')}>${buttons(s.buttons, sp + '.buttons')}</div></div>
   ${reel}
 </div></section>`;
     },
     tiles(s, sp) {
-      return `<section class="band first"${anchor(s)}><div class="in">${s.eyebrow || s.title ? secHd(s, sp, false) : ''}<div class="tiles">${prods.map(({ p, i }, n) => `<a class="tile rv${p.hidden ? ' is-hidden' : ''}" href="${root}${E(p.id)}/" style="${accent(p)};--d:${n * 70}ms">
+      return `<section class="band first"${anchor(s)}><div class="in">${s.eyebrow || s.title || (s.paras || []).length ? secHd(s, sp, false) : ''}<div class="tiles">${prods.map(({ p, i }, n) => `<a class="tile rv${p.hidden ? ' is-hidden' : ''}" href="${root}${E(p.id)}/" style="${accent(p)};--d:${n * 70}ms">
   <div class="tile-mock">${mock(p, i, 'mini')}</div>
   <div class="tile-bd"><div class="tile-hd">${icon(p, i)}<div>${plain(p.name, `products.${i}.name`, 'h3')}${t(p.kick, `products.${i}.kick`, 'span', 'kick')}</div>${chip(p, i)}</div>
   ${t(p.tag, `products.${i}.tag`, 'p', 'tile-p')}<span class="more">${t(LB.learn_more, 'labels.learn_more')}${ARR}</span></div></a>`).join('')}</div></div></section>`;
     },
     works(s, sp) {
-      const items = (s.items || []).map((m, j) => plain(m, `${sp}.items.${j}`)).join(' <i aria-hidden="true">·</i> ');
-      return `<div class="works"${anchor(s)}><div class="in">${t(s.label, sp + '.label', 'b')}<p>${items}</p></div></div>`;
+      const items = (s.items || []).map((m, j) => plain(m, `${sp}.items.${j}`)).join('');
+      return `<div class="works"${anchor(s)}><div class="in">${t(s.label, sp + '.label', 'b')}<p>${items}</p>${paras(s, sp)}</div></div>`;
     },
-    scenes() {
-      return prods.map(({ p, i }, n) => `<section class="scene${n % 2 ? ' rev' : ''}${p.hidden ? ' is-hidden' : ''}" style="${accent(p)}" id="s-${E(p.id)}"><div class="in">
+    scenes(s, sp) {
+      return ((s.paras || []).length ? `<section class="band"><div class="in"><div class="sec-hd">${paras(s, sp)}</div></div></section>` : '') + prods.map(({ p, i }, n) => `<section class="scene${n % 2 ? ' rev' : ''}${p.hidden ? ' is-hidden' : ''}" style="${accent(p)}" id="s-${E(p.id)}"><div class="in">
   <div class="sc-txt rv">
     <div class="sc-id">${icon(p, i, p.name + ' icon')}<div>${plain(p.name, `products.${i}.name`, 'h2')}${t(p.tag, `products.${i}.tag`, 'p', 'mut')}</div></div>
     ${t(p.desc, `products.${i}.desc`, 'p', 'sc-desc')}
@@ -139,7 +146,7 @@ export function renderPage(site, pageId, opts = {}) {
       let btns = buttons(s.buttons, sp + '.buttons');
       if (s.product_actions && ctx.p) btns = actions(ctx.p, ctx.i, false) + btns;
       return `<section class="endband"${anchor(s)}><div class="in rv"><div class="eb-box">
-  <div>${t(s.title, sp + '.title', 'h2')}${t(s.text, sp + '.text', 'p', 'lead')}</div>
+  <div>${t(s.title, sp + '.title', 'h2')}${t(s.text, sp + '.text', 'p', 'lead')}${paras(s, sp)}</div>
   <div class="cta"${P(sp + '.buttons')}${K('buttons')}>${btns}</div>
 </div></div></section>`;
     },
@@ -150,7 +157,7 @@ export function renderPage(site, pageId, opts = {}) {
     <div class="ph-id">${icon(p, i, p.name + ' icon')}${t(p.kick, `products.${i}.kick`, 'span', 'kick')}${chip(p, i)}</div>
     ${plain(p.name, `products.${i}.name`, 'h1', 'mega')}
     ${t(p.punch, `products.${i}.punch`, 'p', 'ph-punch')}
-    ${t(p.desc, `products.${i}.desc`, 'p', 'lead')}
+    ${t(p.desc, `products.${i}.desc`, 'p', 'lead')}${paras(s, sp)}
     <div class="cta">${actions(p, i, false)}</div>
     ${note}
     ${plain(p.plat, `products.${i}.plat`, 'p', 'plat')}
@@ -161,7 +168,7 @@ export function renderPage(site, pageId, opts = {}) {
     },
     shot(s, sp, ctx) {
       const caps = (s.captions || []).length ? `<div class="caps">${s.captions.map((c, j) => `<p class="rv" style="--d:${j * 80}ms">${t(c.title, `${sp}.captions.${j}.title`, 'b')} ${t(c.text, `${sp}.captions.${j}.text`)}</p>`).join('')}</div>` : '';
-      return `<section class="band shotband" style="${ctx.p ? accent(ctx.p) : ''}"${anchor(s)}><div class="in"><figure class="frame glow rv">${img(sp + '.image', s.image, s.alt, '', ' loading="lazy"')}${s.caption ? t(s.caption, sp + '.caption', 'figcaption') : ''}</figure>${caps}</div></section>`;
+      return `<section class="band shotband" style="${ctx.p ? accent(ctx.p) : ''}"${anchor(s)}><div class="in"><figure class="frame glow rv">${img(sp + '.image', s.image, s.alt, '', ' loading="lazy"')}${s.caption ? t(s.caption, sp + '.caption', 'figcaption') : ''}</figure>${caps}${(s.paras || []).length ? `<div class="sec-hd" style="margin:28px 0 0">${paras(s, sp)}</div>` : ''}</div></section>`;
     },
     cues(s, sp, { p, i }) {
       return `<section class="band" style="${accent(p)}"${anchor(s)}><div class="in">${secHd(s, sp)}
@@ -169,7 +176,7 @@ export function renderPage(site, pageId, opts = {}) {
 </div></section>`;
     },
     rider(s, sp, { p, i }) {
-      return `<section class="band rider" style="${accent(p)}"${anchor(s)}><div class="in rv"><div class="rider-box"><div>${t(s.eyebrow, sp + '.eyebrow', 'p', 'eyebrow')}${plain(p.name, `products.${i}.name`, 'h2')}${t(p.tag, `products.${i}.tag`, 'p', 'mut')}</div>
+      return `<section class="band rider" style="${accent(p)}"${anchor(s)}><div class="in rv"><div class="rider-box"><div>${t(s.eyebrow, sp + '.eyebrow', 'p', 'eyebrow')}${plain(p.name, `products.${i}.name`, 'h2')}${t(p.tag, `products.${i}.tag`, 'p', 'mut')}${paras(s, sp)}</div>
 <dl><div>${t(LB.rider_platform, 'labels.rider_platform', 'dt')}<dd>${plain(p.plat, `products.${i}.plat`)}</dd></div><div>${t(LB.rider_status, 'labels.rider_status', 'dt')}<dd>${chip(p, i)}</dd></div></dl>
 <div class="cta">${actions(p, i, false)}</div></div></div></section>`;
     },
@@ -202,6 +209,20 @@ ${(s.rows || []).map((r, j) => `<div class="row${j % 2 ? ' rev' : ''}">
     downloads(s, sp, ctx) {
       return `<section class="band dl" style="${ctx.p ? accent(ctx.p) : ''}"${anchor(s)}><div class="in">${secHd(s, sp)}
   <div class="dlg">${(s.cards || []).map((c, j) => `<div class="fcard rv" style="--d:${j * 80}ms"><div class="ico"${P(`${sp}.cards.${j}.icon`)}${K('icon')}>${SVG(ICONS[c.icon] || ICONS.file)}</div>${t(c.title, `${sp}.cards.${j}.title`, 'h3')}${t(c.text, `${sp}.cards.${j}.text`, 'p')}${link(c.button, `${sp}.cards.${j}.button`)}</div>`).join('')}</div>
+</div></section>`;
+    },
+    gallery(s, sp, ctx) {
+      const cols = Math.max(1, Math.min(4, +s.cols || 3));
+      return `<section class="band" style="${ctx.p ? accent(ctx.p) : ''}"${anchor(s)}><div class="in">${s.eyebrow || s.title ? secHd(s, sp) : ''}
+  <div class="gal" style="--cols:${cols}">${(s.items || []).map((it, j) => `<figure class="frame glow rv" style="--d:${(j % cols) * 70}ms">${img(`${sp}.items.${j}.image`, it.image, it.caption, '', ' loading="lazy"')}${it.caption && (it.caption.en || it.caption.fr || ED) ? t(it.caption, `${sp}.items.${j}.caption`, 'figcaption') : ''}</figure>`).join('')}</div>
+</div></section>`;
+    },
+    videos(s, sp, ctx) {
+      // YouTube links → clickable thumbnails (played in a window on the page); no link yet → « coming soon » card
+      const ytId = (u) => { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return m ? m[1] : ''; };
+      return `<section class="band" style="${ctx.p ? accent(ctx.p) : ''}"${anchor(s)}><div class="in">${secHd(s, sp)}
+  <div class="yts">${(s.items || []).map((it, j) => { const id = ytId(it.url); const ip = `${sp}.items.${j}`;
+        return `<${id ? `a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" data-yt="${id}"` : 'div'} class="yt rv${id ? '' : ' soon'}" style="--d:${(j % 3) * 70}ms"><span class="yt-th"${P(ip)}${K('video')}${id ? ` style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"` : ''}>${id ? '<i class="yt-play" aria-hidden="true"></i>' : t(LB.status_soon, 'labels.status_soon', 'em')}${it.duration ? `<b class="yt-d">${E(it.duration)}</b>` : ''}</span>${t(it.title, `${ip}.title`, 'span', 'yt-t')}</${id ? 'a' : 'div'}>`; }).join('')}</div>
 </div></section>`;
     },
     faq(s, sp) {
@@ -251,7 +272,7 @@ ${opts.baseHref ? `<base href="${E(opts.baseHref)}">\n` : ''}<title>${E(title)}<
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="${root}assets/site.css">
+<link rel="stylesheet" href="${root}assets/site.css${opts.ver ? '?v=' + opts.ver : ''}">
 </head>
 <body class="${pageId === 'home' ? 'home' : 'prod'}">
 <header class="nav" id="nav"><div class="in">
@@ -266,7 +287,7 @@ ${body}
   <div class="fcol">${t(LB.footer_follow, 'labels.footer_follow', 'b')}<a href="${url(S.instagram)}"${P('settings.instagram')}${K('url')}>${E(S.instagram_label)}</a><a href="${url(S.facebook)}"${P('settings.facebook')}${K('url')}>Facebook</a><a href="${url(S.github)}"${P('settings.github')}${K('url')}>GitHub</a></div>
   <div class="fcol"><b>Video Bridge Solutions</b><a href="${url(S.vbs_url)}"${P('settings.vbs_url')}${K('url')}>${E(S.vbs_label)}</a>${t(LB.footer_vbs_line, 'labels.footer_vbs_line', 'span', 'mut')}</div>
 </div><div class="in fbase">${plain(S.copyright, 'settings.copyright')}<span>${E(S.domain)}</span></div></footer>
-<script src="${root}assets/site.js"></script>
+<script src="${root}assets/site.js${opts.ver ? '?v=' + opts.ver : ''}"></script>
 </body>
 </html>
 `;

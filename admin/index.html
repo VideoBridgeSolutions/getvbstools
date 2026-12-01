@@ -131,10 +131,20 @@ import { renderPage, SECTION_TYPES, SECTION_NAMES, ICONS, newProduct } from '../
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const SITE_ROOT = new URL('../', location.href).href;
+const VER = Date.now().toString(36);
 const LS = { draft: 'vbs-ed-draft', base: 'vbs-ed-base', tok: 'vbs-ed-token', repo: 'vbs-ed-repo', uploads: 'vbs-ed-uploads' };
 const view = $('#view');
 let published = null, pubText = '', draft = null, pageId = 'home', lang = 'fr', sel = null, selSec = null, selProd = 0;
-let hist = [], fut = [], uploads = {}, typingTimer = null, scrollKeep = 0;
+let hist = [], fut = [], uploads = {}, blobs = {}, typingTimer = null, scrollKeep = 0;
+// pictures and clips waiting to be published live in IndexedDB (localStorage is far too small for videos)
+const idb = () => new Promise((ok, ko) => { const r = indexedDB.open('vbs-ed', 1); r.onupgradeneeded = () => r.result.createObjectStore('up'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const idbDo = async (mode, fn) => { const db = await idb(); return new Promise((ok, ko) => { const tx = db.transaction('up', mode); const st = tx.objectStore('up'); const res = fn(st); tx.oncomplete = () => ok(res && res.result); tx.onerror = () => ko(tx.error); }); };
+const upPut = (path, blob) => idbDo('readwrite', (st) => st.put(blob, path));
+const upDel = (path) => idbDo('readwrite', (st) => st.delete(path));
+const upClear = () => idbDo('readwrite', (st) => st.clear());
+async function upLoadAll() { const db = await idb(); return new Promise((ok) => { const out = {}; const tx = db.transaction('up'); const cur = tx.objectStore('up').openCursor(); cur.onsuccess = () => { const c = cur.result; if (c) { out[c.key] = c.value; c.continue(); } else ok(out); }; cur.onerror = () => ok(out); }); }
+const addUpload = (path, blob) => { blobs[path] = blob; uploads[path] = URL.createObjectURL(blob); return upPut(path, blob).catch(() => toast('Le navigateur refuse de garder ce fichier en brouillon — publiez sans fermer la page.', 5000)); };
+const dropUpload = (path) => { if (uploads[path]) URL.revokeObjectURL(uploads[path]); delete uploads[path]; delete blobs[path]; upDel(path).catch(() => {}); };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const toast = (m, ms = 2600) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); };
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -151,7 +161,7 @@ const isLink = (v) => v && typeof v === 'object' && 'url' in v && 'label' in v;
 /* ---------- history and saving ---------- */
 const snapshot = () => { hist.push(JSON.stringify(draft)); if (hist.length > 120) hist.shift(); fut = []; btnHist(); };
 const btnHist = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !fut.length; };
-const save = () => { try { localStorage.setItem(LS.draft, JSON.stringify(draft)); localStorage.setItem(LS.base, pubText); localStorage.setItem(LS.uploads, JSON.stringify(uploads)); } catch (e) { toast('Le navigateur n’a plus de place pour garder le brouillon (images trop lourdes ?)'); } status(); };
+const save = () => { try { localStorage.setItem(LS.draft, JSON.stringify(draft)); localStorage.setItem(LS.base, pubText); localStorage.removeItem(LS.uploads); } catch (e) { toast('Le navigateur n’a plus de place pour garder le brouillon.'); } status(); };
 const dirty = () => JSON.stringify(draft) !== pubText || Object.keys(uploads).length > 0;
 const status = (txt, cls) => { const b = $('#state'); if (txt) { b.textContent = txt; b.className = 'badge ' + (cls || ''); return; } const d = dirty(); b.textContent = d ? 'Modifications non publiées' : 'À jour avec le site'; b.className = 'badge ' + (d ? 'warn' : 'ok'); };
 const commit = (fn, rerender = true) => { snapshot(); fn(); save(); if (rerender) render(); refreshPanels(); };
@@ -166,14 +176,14 @@ const fillPages = () => { $('#page').innerHTML = pages().map(([id, n]) => `<opti
 function render(keep = true) {
   if (!pages().some(([id]) => id === pageId)) pageId = 'home';
   if (keep) { try { scrollKeep = view.contentWindow ? view.contentWindow.scrollY : 0; } catch (_) {} } else scrollKeep = 0;
-  view.srcdoc = renderPage(draft, pageId, { edit: true, root: '', baseHref: SITE_ROOT, asset });
+  view.srcdoc = renderPage(draft, pageId, { edit: true, root: '', baseHref: SITE_ROOT, asset, ver: VER });
   fillPages();
 }
 view.addEventListener('load', () => {
   const d = view.contentDocument, w = view.contentWindow; if (!d || !d.body) return;
   w.scrollTo(0, scrollKeep);
   const st = d.createElement('style');
-  st.textContent = `[data-p]{cursor:text}[data-kind=image],[data-kind=link],[data-kind=prodbtn],[data-kind=url],[data-kind=icon]{cursor:pointer}
+  st.textContent = `[data-p]{cursor:text}[data-kind=image],[data-kind=link],[data-kind=prodbtn],[data-kind=url],[data-kind=icon],[data-kind=video]{cursor:pointer}
   [data-p]:hover{outline:1px dashed rgba(79,139,255,.9);outline-offset:3px}
   .ed-pick{outline:2px solid #4F8BFF!important;outline-offset:3px;background:rgba(79,139,255,.1)}
   [contenteditable]{outline:2px solid #2EE6C1!important;outline-offset:3px;cursor:text}
@@ -184,6 +194,7 @@ view.addEventListener('load', () => {
   .ed-bar span{padding:0 8px;white-space:nowrap}
   .ed-bar button{all:unset;cursor:pointer;min-width:26px;height:26px;display:grid;place-items:center;border-radius:6px;padding:0 6px}
   .ed-bar button:hover{background:#1b2a4d}
+  [data-p]:empty::before{content:'(texte vide — cliquez pour écrire)';opacity:.45;font-style:italic;font-size:.8em}
   .rv{opacity:1!important;transform:none!important}
   .nav{position:absolute!important}`;
   d.head.appendChild(st);
@@ -268,7 +279,7 @@ function secAction(sp, a) {
 const pagePath = () => (pageId === 'home' ? 'home' : `products.${draft.products.findIndex((p) => p.id === pageId)}.page`);
 
 /* ---------- generic form for any value of site.json ---------- */
-const NAMES = { instagram: 'Lien Instagram', instagram_label: 'Texte Instagram', facebook: 'Lien Facebook', github: 'Lien GitHub', vbs_url: 'Lien du site Video Bridge Solutions', vbs_label: 'Texte du site Video Bridge Solutions', copyright: 'Copyright', en: 'EN', fr: 'FR', label: 'Texte', url: 'Lien', style: 'Style du bouton', icon: 'Icône', title: 'Titre', title1: 'Titre', title2: 'Titre (en couleur)', lead: 'Introduction', eyebrow: 'Sur-titre', text: 'Texte', items: 'Éléments', buttons: 'Boutons', image: 'Image', alt: 'Description de l’image', caption: 'Légende', captions: 'Légendes', tag: 'Étiquette', ticks: 'Points', rows: 'Lignes', shapes: 'Afficher les formes de dalles', plans: 'Formules', name: 'Nom', amount: 'Prix', small: 'Petit texte', ribbon: 'Bandeau', highlight: 'Mise en avant', button: 'Bouton', note: 'Note', note_link: 'Lien de la note', cards: 'Cartes', q: 'Question', a: 'Réponse', num: 'Numéro', pro: 'Badge Pro', anchor: 'Ancre (#lien)', hidden: 'Masqué', cover: 'Mur LED animé en fond', reel: 'Écran qui fait défiler les logiciels', value: 'Valeur', kick: 'Catégorie', punch: 'Accroche', desc: 'Description', pts: 'Points clés', stats: 'Chiffres clés', v: 'Chiffre', l: 'Libellé', plat: 'Plateformes', download: 'Lien de téléchargement (vide = bouton « Demander l’accès »)', access_url: 'Lien du bouton « Demander l’accès » (vide = lien par défaut du site)', buy: 'Boutons d’achat', status: 'Statut', mock: 'Aperçu animé', ac: 'Couleur 1', ac2: 'Couleur 2', id: 'Adresse de la page', product_actions: 'Boutons du logiciel (télécharger / acheter)', label_: '' };
+const NAMES = { duration: 'Durée', cols: 'Colonnes (1 à 4)', paras: 'Paragraphes ajoutés', instagram: 'Lien Instagram', instagram_label: 'Texte Instagram', facebook: 'Lien Facebook', github: 'Lien GitHub', vbs_url: 'Lien du site Video Bridge Solutions', vbs_label: 'Texte du site Video Bridge Solutions', copyright: 'Copyright', en: 'EN', fr: 'FR', label: 'Texte', url: 'Lien', style: 'Style du bouton', icon: 'Icône', title: 'Titre', title1: 'Titre', title2: 'Titre (en couleur)', lead: 'Introduction', eyebrow: 'Sur-titre', text: 'Texte', items: 'Éléments', buttons: 'Boutons', image: 'Image', alt: 'Description de l’image', caption: 'Légende', captions: 'Légendes', tag: 'Étiquette', ticks: 'Points', rows: 'Lignes', shapes: 'Afficher les formes de dalles', plans: 'Formules', name: 'Nom', amount: 'Prix', small: 'Petit texte', ribbon: 'Bandeau', highlight: 'Mise en avant', button: 'Bouton', note: 'Note', note_link: 'Lien de la note', cards: 'Cartes', q: 'Question', a: 'Réponse', num: 'Numéro', pro: 'Badge Pro', anchor: 'Ancre (#lien)', hidden: 'Masqué', cover: 'Mur LED animé en fond', reel: 'Écran qui fait défiler les logiciels', value: 'Valeur', kick: 'Catégorie', punch: 'Accroche', desc: 'Description', pts: 'Points clés', stats: 'Chiffres clés', v: 'Chiffre', l: 'Libellé', plat: 'Plateformes', download: 'Lien de téléchargement (vide = bouton « Demander l’accès »)', access_url: 'Lien du bouton « Demander l’accès » (vide = lien par défaut du site)', buy: 'Boutons d’achat', status: 'Statut', mock: 'Aperçu animé', ac: 'Couleur 1', ac2: 'Couleur 2', id: 'Adresse de la page', product_actions: 'Boutons du logiciel (télécharger / acheter)', label_: '' };
 const SELECTS = {
   style: [['pri', 'Blanc (principal)'], ['ghost', 'Contour'], ['red', 'Rouge (achat)'], ['link', 'Lien texte']],
   status: [['available', 'Disponible'], ['beta', 'Bêta'], ['alpha', 'Alpha'], ['soon', 'Bientôt']],
@@ -285,9 +296,9 @@ function field(path, key, opts = {}) {
   const head = lab ? `<label>${esc(lab)}</label>` : '';
   const parentIsLink = isLink(get(parentOf(path).path));
   if (v === null || v === undefined) {
-    if (!DEFAULTS[key]) return null;
+    if (key === 'type' || key === 'src') return null;
     wrap.innerHTML = `${head}<button class="ib">＋ Ajouter</button>`;
-    wrap.querySelector('button').onclick = () => commit(() => set(path, DEFAULTS[key]()));
+    wrap.querySelector('button').onclick = () => commit(() => set(path, DEFAULTS[key] ? DEFAULTS[key]() : { en: 'New text', fr: 'Nouveau texte' }));
     return wrap;
   }
   if (isBi(v)) {
@@ -298,7 +309,7 @@ function field(path, key, opts = {}) {
       ta.oninput = () => { const o = get(path); o[ta.dataset.l] = ta.value; autoGrow(ta); liveText(path); clearTimeout(typingTimer); typingTimer = setTimeout(save, 400); };
       ta.onchange = () => save();
     }
-    if (opts.optional) addRemove(wrap, path);
+    if (opts.optional && !/\.\d+$/.test(path)) addRemove(wrap, path);
     return wrap;
   }
   if (typeof v === 'boolean') {
@@ -380,19 +391,25 @@ function syncFields(path) { for (const ta of $$(`#p-el [data-path="${CSS.escape(
 /* ---------- images ---------- */
 function imagePicker(path) {
   const v = get(path), box = document.createElement('div'); box.className = 'thumb';
-  box.innerHTML = `<img alt=""><div class="row" style="flex:1"><button class="ib">Remplacer…</button><input type="file" accept="image/*" hidden><span class="hint" style="font-size:11.5px;word-break:break-all"></span></div>`;
-  const im = box.querySelector('img'); im.src = uploads[v] || (/^(https?:|data:)/.test(v) ? v : SITE_ROOT + v);
-  box.querySelector('.hint').textContent = v;
+  const url = uploads[v] || (/^(https?:|data:)/.test(v) ? v : SITE_ROOT + v);
+  const vid = /\.(mp4|webm|mov)$/i.test(v);
+  box.innerHTML = `${vid ? '<video muted loop autoplay playsinline style="width:84px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line2);background:#000"></video>' : '<img alt="">'}<div class="row" style="flex:1"><button class="ib">Remplacer…</button><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden><span class="hint" style="font-size:11.5px;word-break:break-all"></span></div>`;
+  box.querySelector(vid ? 'video' : 'img').src = url;
+  box.querySelector('.hint').textContent = v + (uploads[v] ? ' · à publier' : '');
   const fi = box.querySelector('input'); box.querySelector('button').onclick = () => fi.click();
   fi.onchange = async () => {
     const f = fi.files[0]; if (!f) return;
-    const icon = /\.icon$/.test(path);
-    const data = await shrink(f, icon ? 512 : 2200, icon || /png|svg/i.test(f.type) ? 'image/png' : 'image/jpeg');
-    const ext = data.startsWith('data:image/png') ? 'png' : 'jpg';
+    const icon = /\.icon$/.test(path), MB = f.size / 1048576;
+    const keep = /gif|video/.test(f.type);           // animated captures keep their original file
+    if (keep && MB > 45) return toast(`Fichier trop lourd (${MB.toFixed(0)} Mo) : GitHub n’accepte pas plus de 45 Mo par fichier depuis l’éditeur. Exportez une version plus légère (MP4 H.264, 1280 px, 20 s).`, 8000);
+    if (keep && MB > 12) toast(`Fichier lourd (${MB.toFixed(0)} Mo) : la page sera lente à charger. Un MP4 de quelques Mo suffit en général.`, 6000);
+    let blob = f, ext = (f.name.split('.').pop() || '').toLowerCase();
+    if (ext === 'mov') toast('Les .mov ne se lisent pas dans tous les navigateurs : préférez un MP4 (H.264).', 6000);
+    if (!keep) { const data = await shrink(f, icon ? 512 : 2200, icon || /png/i.test(f.type) ? 'image/png' : 'image/jpeg'); blob = await (await fetch(data)).blob(); ext = data.startsWith('data:image/png') ? 'png' : 'jpg'; }
     const name = 'assets/uploads/' + Date.now().toString(36) + '-' + f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '.' + ext;
-    uploads[name] = data;
+    await addUpload(name, blob);
     commit(() => set(path, name));
-    toast('Image prête — elle sera envoyée à la publication');
+    toast(keep ? 'Capture animée prête — elle sera envoyée à la publication' : 'Image prête — elle sera envoyée à la publication');
   };
   return box;
 }
@@ -414,7 +431,10 @@ function pick(path, kind, el) {
   const val = get(target), key = String(parentOf(target).key);
   const where = target.startsWith('labels.') ? 'Texte commun à tout le site' : target.startsWith('settings.') ? 'Réglage commun à tout le site' : /^products\.\d+\./.test(target) && !/\.page\./.test(target) ? `Logiciel ${draft.products[+target.split('.')[1]].name} — partout sur le site` : 'Cette section';
   p.insertAdjacentHTML('beforeend', `<h4>${esc(isLink(val) ? 'Bouton / lien' : kind === 'image' ? 'Image' : kind === 'url' ? (NAMES[key] || 'Lien') : NAMES[key] || 'Texte')} <small>· ${esc(where)}</small></h4>`);
-  if (kind === 'prodbtn') {
+  if (kind === 'video') {
+    p.innerHTML = '<h4>Vidéo YouTube <small>· didacticiel</small></h4><p class="hint">Collez le lien de la vidéo (youtube.com/watch?v=… ou youtu.be/…). Sans lien, la carte affiche « Bientôt ».</p>';
+    for (const k of ['url', 'title', 'duration']) { const f = field(`${target}.${k}`, k, { label: { url: 'Lien YouTube', title: 'Titre', duration: 'Durée affichée (ex. 4:32)' }[k] }); if (f) p.appendChild(f); }
+  } else if (kind === 'prodbtn') {
     const i = +target.split('.')[1], q = draft.products[i];
     p.innerHTML = `<h4>Bouton principal <small>· ${esc(q.name)}</small></h4><p class="hint">Avec un lien de téléchargement, le bouton affiche « Télécharger ». Sans lien, il affiche « Demander l’accès » et mène au lien choisi ci-dessous.</p>`;
     for (const k of ['download', 'access_url']) { const f = field(`products.${i}.${k}`, k); if (f) p.appendChild(f); }
@@ -438,9 +458,25 @@ function pick(path, kind, el) {
     row.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; commit(() => { const a = get(lp); if (b.dataset.a === 'up') [a[i - 1], a[i]] = [a[i], a[i - 1]]; if (b.dataset.a === 'down') [a[i + 1], a[i]] = [a[i], a[i + 1]]; if (b.dataset.a === 'dup') a.splice(i + 1, 0, clone(a[i])); if (b.dataset.a === 'del') { a.splice(i, 1); sel = null; } }); if (sel) pick(sel, kind); };
     p.appendChild(row);
   }
+  // add or remove text
+  if (kind === 'text' || kind === 'plain') {
+    const secEl = el && el.closest ? el.closest('.ed-sec') : null, secP = secEl ? secEl.dataset.sec : selSec;
+    const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '12px';
+    if (secP) { const b = document.createElement('button'); b.className = 'ib'; b.textContent = '＋ Ajouter un paragraphe'; b.onclick = () => addPara(secP); row.appendChild(b); }
+    if (!listPath) { const b = document.createElement('button'); b.className = 'ib danger'; b.textContent = '✕ Supprimer ce texte'; b.onclick = () => { if (target.startsWith('labels.') && !confirm('Ce texte est commun à tout le site : il disparaîtra partout. Continuer ?')) return; commit(() => set(target, kind === 'plain' ? '' : null)); sel = null; tab('el'); $('#p-el').innerHTML = '<p class="hint">Texte supprimé. ↶ pour annuler. Pour le remettre : onglet Sections → la section → ＋ Ajouter.</p>'; }; row.appendChild(b); }
+    else { const b = document.createElement('button'); b.className = 'ib'; b.textContent = '＋ Nouvel élément après'; b.onclick = () => { const [lp, i] = listPath; commit(() => { const a = get(lp); const c = clone(a[i]); const blank = (o) => { if (isBi(o)) return { en: 'New text', fr: 'Nouveau texte' }; if (o && typeof o === 'object' && !Array.isArray(o)) { for (const k of Object.keys(o)) if (isBi(o[k])) o[k] = blank(o[k]); } return typeof o === 'string' ? 'Nouveau' : o; }; a.splice(i + 1, 0, blank(c)); }); }; row.appendChild(b); }
+    p.appendChild(row);
+  }
   const prodM = target.match(/^products\.(\d+)\./);
   if (prodM && !/\.page\./.test(target)) { const b = document.createElement('button'); b.className = 'ib'; b.style.marginTop = '12px'; b.textContent = 'Tous les réglages de ce logiciel →'; b.onclick = () => { selProd = +prodM[1]; tab('prod'); paneProducts(); }; p.appendChild(b); }
   if (selSec || el) { const b = document.createElement('button'); b.className = 'ib'; b.style.cssText = 'margin:12px 0 0 6px'; b.textContent = 'Réglages de la section →'; b.onclick = () => { tab('sec'); paneSections(); }; if ((el && el.closest('.ed-sec')) || selSec) p.appendChild(b); }
+}
+function addPara(secP) {
+  const pth = secP + '.paras';
+  commit(() => { const s = get(secP); if (!Array.isArray(s.paras)) s.paras = []; s.paras.push({ en: 'New paragraph', fr: 'Nouveau paragraphe' }); });
+  const np = `${pth}.${get(pth).length - 1}`;
+  setTimeout(() => { const d = view.contentDocument; const el = d && d.querySelector(`[data-p="${np}"]`); if (el) { el.scrollIntoView({ block: 'center' }); startInline(el); const r = d.createRange(); r.selectNodeContents(el); const sl = d.getSelection(); sl.removeAllRanges(); sl.addRange(r); pick(np, 'text', el); } }, 500);
+  toast('Paragraphe ajouté — tapez votre texte');
 }
 function paneSections(addAt) {
   const p = $('#p-sec'); p.innerHTML = '';
@@ -451,7 +487,7 @@ function paneSections(addAt) {
     const sp = `${pp}.sections.${i}`, g = document.createElement('div'); g.className = 'group' + (selSec === sp ? ' open' : '');
     g.innerHTML = `<div class="gh"><b>${s.hidden ? '◌ ' : ''}${esc(SECTION_NAMES[s.type] || s.type)}</b><button class="ib" data-a="up" title="Monter"${i ? '' : ' disabled'}>↑</button><button class="ib" data-a="down" title="Descendre"${i < secs.length - 1 ? '' : ' disabled'}>↓</button><button class="ib" data-a="hide" title="${s.hidden ? 'Afficher' : 'Masquer'}">${s.hidden ? '◌' : '◉'}</button><button class="ib" data-a="dup" title="Dupliquer">⧉</button><button class="ib danger" data-a="del" title="Supprimer">✕</button></div><div class="gb"></div>`;
     const body = g.querySelector('.gb');
-    const fill = () => { body.innerHTML = ''; const keys = Object.keys(s).filter((k) => k !== 'type'); if (!keys.length) body.innerHTML = '<p class="hint">Cette section se remplit toute seule avec les logiciels (onglet Logiciels).</p>'; for (const k of keys) { const f = field(`${sp}.${k}`, k, { optional: true }); if (f) body.appendChild(f); } if (s.type === 'product_hero' || s.type === 'cues' || s.type === 'rider') body.insertAdjacentHTML('beforeend', '<p class="hint">Le contenu vient de la fiche du logiciel (onglet Logiciels).</p>'); };
+    const fill = () => { body.innerHTML = ''; const ap = document.createElement('button'); ap.className = 'ib'; ap.textContent = '＋ Ajouter un paragraphe'; ap.onclick = () => addPara(sp); const keys = Object.keys(s).filter((k) => k !== 'type'); if (!keys.length) body.innerHTML = '<p class="hint">Cette section se remplit toute seule avec les logiciels (onglet Logiciels).</p>'; for (const k of keys) { const f = field(`${sp}.${k}`, k, { optional: true }); if (f) body.appendChild(f); } if (s.type === 'product_hero' || s.type === 'cues' || s.type === 'rider') body.insertAdjacentHTML('beforeend', '<p class="hint">Le contenu vient de la fiche du logiciel (onglet Logiciels).</p>'); body.appendChild(ap); };
     if (selSec === sp) fill();
     g.querySelector('.gh').onclick = (e) => {
       const b = e.target.closest('button'); if (b) { e.stopPropagation(); return secAction(sp, b.dataset.a); }
@@ -557,10 +593,15 @@ $('#publish').onclick = async () => {
   $('#publish').disabled = true;
   try {
     status('Envoi des images…');
-    for (const [path, data] of Object.entries(uploads)) {
-      if (!JSON.stringify(draft).includes(path)) { delete uploads[path]; continue; }
-      await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: 'Image depuis l’éditeur : ' + path, content: data.split(',')[1] }) });
-      delete uploads[path]; save();
+    const toB64 = (blob) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); });
+    const used = JSON.stringify(draft), list = Object.entries(blobs);
+    let n = 0;
+    for (const [path, blob] of list) {
+      n++;
+      if (!used.includes(path)) { dropUpload(path); continue; }
+      status(`Envoi des fichiers ${n} / ${list.length}…`);
+      await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: 'Fichier depuis l’éditeur : ' + path, content: await toB64(blob) }) });
+      dropUpload(path); save();
     }
     status('Publication…');
     const cur = await gh('/contents/content/site.json?ref=main');
@@ -585,17 +626,18 @@ async function watchDeploy(sha) {
     } catch (_) { return status(); }
   }
 }
-$('#discard').onclick = () => { if (!dirty()) return toast('Aucune modification à annuler.'); if (!confirm('Revenir à la version en ligne ? Vos modifications non publiées seront perdues.')) return; snapshot(); draft = clone(published); uploads = {}; save(); render(); refreshPanels(); };
+$('#discard').onclick = () => { if (!dirty()) return toast('Aucune modification à annuler.'); if (!confirm('Revenir à la version en ligne ? Vos modifications non publiées seront perdues.')) return; snapshot(); draft = clone(published); Object.keys(blobs).forEach(dropUpload); save(); render(); refreshPanels(); };
 
 /* ---------- start ---------- */
 (async () => {
   try { published = await (await fetch('../content/site.json', { cache: 'no-cache' })).json(); } catch (e) { status('Impossible de lire content/site.json', 'err'); return; }
   pubText = JSON.stringify(published);
   let d = null, base = null;
-  try { d = JSON.parse(localStorage.getItem(LS.draft) || 'null'); base = localStorage.getItem(LS.base); uploads = JSON.parse(localStorage.getItem(LS.uploads) || '{}'); } catch (_) {}
+  try { d = JSON.parse(localStorage.getItem(LS.draft) || 'null'); base = localStorage.getItem(LS.base); } catch (_) {}
+  try { const all = await upLoadAll(); for (const [k, b] of Object.entries(all)) { blobs[k] = b; uploads[k] = URL.createObjectURL(b); } } catch (_) {}
   draft = d && base === pubText ? d : clone(published);
   if (d && base !== pubText && JSON.stringify(d) !== pubText) { if (confirm('Un brouillon existe, mais le site a changé depuis. Reprendre le brouillon ? (Annuler = partir de la version en ligne)')) draft = d; }
-  if (d && base !== pubText && draft !== d) uploads = {};
+  if (d && base !== pubText && draft !== d) Object.keys(blobs).forEach(dropUpload);
   setLang(lang, false); ghBadge(); btnHist(); status(); render();
 })();
 </script>

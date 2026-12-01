@@ -155,6 +155,29 @@
     addAnim(stage, (t) => draw(t));
   }
 
+  /* ---------- 3b. click a capture to see it full size ---------- */
+  if (!/[?&]edit=1/.test(location.search) && !document.querySelector('base')) document.addEventListener('click', (e) => {
+    const m = e.target.closest('.frame img, .frame video'); if (!m) return;
+    const box = document.createElement('div'); box.className = 'lbx';
+    const c = m.cloneNode(); if (c.tagName === 'VIDEO') { c.muted = true; c.loop = true; c.autoplay = true; c.controls = true; c.playsInline = true; }
+    box.appendChild(c); document.body.appendChild(box); requestAnimationFrame(() => box.classList.add('on'));
+    const close = () => { box.remove(); removeEventListener('keydown', esc); };
+    const esc = (k) => { if (k.key === 'Escape') close(); };
+    box.addEventListener('click', close); addEventListener('keydown', esc);
+  });
+
+  /* ---------- 3c. tutorials: play the YouTube video in a window on the page ---------- */
+  if (!/[?&]edit=1/.test(location.search) && !document.querySelector('base')) document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-yt]'); if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const box = document.createElement('div'); box.className = 'ytm';
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><button aria-label="Close">✕</button>`;
+    document.body.appendChild(box);
+    const close = () => { box.remove(); removeEventListener('keydown', esc); };
+    const esc = (k) => { if (k.key === 'Escape') close(); };
+    box.addEventListener('click', (ev) => { if (ev.target !== box.querySelector('iframe')) close(); }); addEventListener('keydown', esc);
+  });
+
   /* ---------- 4. mock-ups ---------- */
   const h = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstChild; };
 
