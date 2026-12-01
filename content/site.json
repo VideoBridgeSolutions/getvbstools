@@ -1,0 +1,1866 @@
+{
+ "version": 1,
+ "settings": {
+  "domain": "getvbstools.com",
+  "instagram": "https://www.instagram.com/vbs.tools/",
+  "instagram_label": "Instagram @vbs.tools",
+  "facebook": "https://www.facebook.com/vbs.tools",
+  "github": "https://github.com/VideoBridgeSolutions/",
+  "vbs_url": "https://www.videobridgesolutions.com",
+  "vbs_label": "videobridgesolutions.com",
+  "copyright": "© Video Bridge Solutions",
+  "access_url": "/#contact"
+ },
+ "labels": {
+  "download": {
+   "en": "Download",
+   "fr": "Télécharger"
+  },
+  "download_beta": {
+   "en": "Download the beta",
+   "fr": "Télécharger la bêta"
+  },
+  "ask_access": {
+   "en": "Ask for access",
+   "fr": "Demander l’accès"
+  },
+  "discover": {
+   "en": "Discover",
+   "fr": "Découvrir"
+  },
+  "learn_more": {
+   "en": "Learn more",
+   "fr": "En savoir plus"
+  },
+  "status_available": {
+   "en": "Available",
+   "fr": "Disponible"
+  },
+  "status_beta": {
+   "en": "Beta",
+   "fr": "Bêta"
+  },
+  "status_soon": {
+   "en": "Coming soon",
+   "fr": "Bientôt"
+  },
+  "nav_software": {
+   "en": "Software",
+   "fr": "Logiciels"
+  },
+  "nav_about": {
+   "en": "About",
+   "fr": "À propos"
+  },
+  "nav_contact": {
+   "en": "Contact",
+   "fr": "Contact"
+  },
+  "footer_tagline": {
+   "en": "Software for live visuals, made in France by Video Bridge Solutions.",
+   "fr": "Logiciels pour l’image live, conçus en France par Video Bridge Solutions."
+  },
+  "footer_software": {
+   "en": "Software",
+   "fr": "Logiciels"
+  },
+  "footer_follow": {
+   "en": "Follow",
+   "fr": "Suivre"
+  },
+  "footer_vbs_line": {
+   "en": "Video services, live events and television",
+   "fr": "Prestations vidéo, événementiel et télévision"
+  },
+  "rider_platform": {
+   "en": "Platform",
+   "fr": "Plateforme"
+  },
+  "rider_status": {
+   "en": "Status",
+   "fr": "Statut"
+  },
+  "notfound_title": {
+   "en": "Page not found.",
+   "fr": "Page introuvable."
+  },
+  "notfound_text": {
+   "en": "This page does not exist or has moved.",
+   "fr": "Cette page n’existe pas ou a changé d’adresse."
+  },
+  "notfound_back": {
+   "en": "Back to VBS Tools",
+   "fr": "Retour à VBS Tools"
+  },
+  "status_alpha": {
+   "en": "Alpha",
+   "fr": "Alpha"
+  }
+ },
+ "home": {
+  "title": "VBS Tools — Software for live video control rooms",
+  "desc": "VBS Tools by Video Bridge Solutions: Pixel2Pixel, PowerCue, VBS Timer and VBS Timeline, software for live events and broadcast control rooms.",
+  "sections": [
+   {
+    "type": "hero_home",
+    "cover": true,
+    "reel": true,
+    "eyebrow": {
+     "en": "VBS Tools · by Video Bridge Solutions",
+     "fr": "VBS Tools · par Video Bridge Solutions"
+    },
+    "title1": {
+     "en": "Software for the video control room,",
+     "fr": "Des logiciels pour la régie vidéo,"
+    },
+    "title2": {
+     "en": "built by a crew that runs shows.",
+     "fr": "conçus par une équipe qui fait des shows."
+    },
+    "lead": {
+     "en": "LED pixel maps, presentation playback, show timer and show control. Mac and Windows, designed around Resolume, Pixelhue and live-event and broadcast control rooms.",
+     "fr": "Pixel maps LED, régie de présentations, timer de show et show control. Mac et Windows, pensés pour Resolume, Pixelhue et la régie événementielle et télévision."
+    },
+    "buttons": [
+     {
+      "label": {
+       "en": "See the software",
+       "fr": "Voir les logiciels"
+      },
+      "url": "#software",
+      "style": "pri",
+      "icon": "arr"
+     },
+     {
+      "label": {
+       "en": "Contact us",
+       "fr": "Nous contacter"
+      },
+      "url": "#contact",
+      "style": "ghost",
+      "icon": ""
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "anchor": "software"
+   },
+   {
+    "type": "works",
+    "label": {
+     "en": "Works with",
+     "fr": "Compatible avec"
+    },
+    "items": [
+     "Resolume Arena",
+     "Pixelhue",
+     "Disguise",
+     "Depence",
+     "grandMA",
+     "Art-Net",
+     "LTC",
+     "NDI®",
+     "OSC",
+     "Stream Deck",
+     "Companion",
+     "MVR",
+     "PowerPoint",
+     "Keynote",
+     "DMX"
+    ]
+   },
+   {
+    "type": "scenes"
+   },
+   {
+    "type": "pillars",
+    "anchor": "about",
+    "eyebrow": {
+     "en": "About",
+     "fr": "À propos"
+    },
+    "title1": {
+     "en": "Tools born",
+     "fr": "Des outils nés"
+    },
+    "title2": {
+     "en": "on show sites",
+     "fr": "sur le terrain"
+    },
+    "items": [
+     {
+      "num": "01",
+      "title": {
+       "en": "By operators",
+       "fr": "Par des opérateurs"
+      },
+      "text": {
+       "en": "VBS Tools is the software line of Video Bridge Solutions, a video provider for live events and television in France. Every tool first runs on our own jobs.",
+       "fr": "VBS Tools est la gamme logicielle de Video Bridge Solutions, prestataire vidéo pour l’événementiel et la télévision en France. Chaque outil sert d’abord sur nos propres jobs."
+      }
+     },
+     {
+      "num": "02",
+      "title": {
+       "en": "In your workflow",
+       "fr": "Dans votre chaîne"
+      },
+      "text": {
+       "en": "Resolume Arena, Disguise, LED processors and Pixelhue switchers: the tools talk to the systems already in your control room.",
+       "fr": "Resolume Arena, Disguise, processeurs LED et switchers Pixelhue : les outils parlent aux systèmes que vous avez déjà en régie."
+      }
+     },
+     {
+      "num": "03",
+      "title": {
+       "en": "Tested with you",
+       "fr": "Testés avec vous"
+      },
+      "text": {
+       "en": "Every release goes through a group of operator testers first. Write to us to join the next beta.",
+       "fr": "Chaque version passe par un groupe de testeurs opérateurs avant sa sortie. Écrivez-nous pour rejoindre la prochaine bêta."
+      }
+     }
+    ]
+   },
+   {
+    "type": "cta",
+    "anchor": "contact",
+    "title": {
+     "en": "A question, a demo, a beta?",
+     "fr": "Une question, une démo, une bêta ?"
+    },
+    "text": {
+     "en": "The quickest way: a message on Instagram or Facebook @vbs.tools.",
+     "fr": "Le plus rapide : un message sur Instagram ou Facebook @vbs.tools."
+    },
+    "buttons": [
+     {
+      "label": {
+       "en": "Instagram @vbs.tools",
+       "fr": "Instagram @vbs.tools"
+      },
+      "url": "https://www.instagram.com/vbs.tools/",
+      "style": "pri",
+      "icon": ""
+     },
+     {
+      "label": {
+       "en": "Facebook",
+       "fr": "Facebook"
+      },
+      "url": "https://www.facebook.com/vbs.tools",
+      "style": "ghost",
+      "icon": ""
+     }
+    ]
+   }
+  ]
+ },
+ "products": [
+  {
+   "id": "pixel2pixel",
+   "name": "Pixel2Pixel",
+   "icon": "assets/icons/pixel2pixel.png",
+   "status": "available",
+   "mock": "p2p",
+   "image": "",
+   "ac": "#E62CF0",
+   "ac2": "#2EE6C1",
+   "hidden": false,
+   "kick": {
+    "en": "LED pixel maps",
+    "fr": "Pixel maps LED"
+   },
+   "tag": {
+    "en": "LED pixel maps, wiring, power and 3D",
+    "fr": "Pixel maps LED, câblage, alimentation et 3D"
+   },
+   "punch": {
+    "en": "From the LED wall to the media server, pixel to pixel.",
+    "fr": "Du mur LED au serveur média, pixel par pixel."
+   },
+   "desc": {
+    "en": "Pixel maps, data wiring and power plans, a 3D stage with projectors and media server links, in one app built by people who run shows.",
+    "fr": "Pixel maps, plans de câblage data et d’alimentation, scène 3D avec vidéoprojecteurs et liens vers les serveurs média, dans une seule app faite par des gens qui font des shows."
+   },
+   "pts": [
+    {
+     "en": "Pixel-accurate test patterns and outputs, Resolume XML",
+     "fr": "Mires au pixel près et outputs, XML Resolume"
+    },
+    {
+     "en": "Data wiring and power, Main / Backup, single or three phase",
+     "fr": "Câblage data et alimentation, Main / Backup, mono ou triphasé"
+    },
+    {
+     "en": "3D stage, projectors, MEDIA SERVER LINK, technical file",
+     "fr": "Scène 3D, vidéoprojecteurs, MEDIA SERVER LINK, dossier technique"
+    }
+   ],
+   "stats": [
+    {
+     "v": {
+      "en": "1 px",
+      "fr": "1 px"
+     },
+     "l": {
+      "en": "pixel-accurate maps, any pitch",
+      "fr": "cartes au pixel près, tout pitch"
+     }
+    },
+    {
+     "v": {
+      "en": "Main + Backup",
+      "fr": "Main + Backup"
+     },
+     "l": {
+      "en": "data wiring, port by port",
+      "fr": "câblage data, port par port"
+     }
+    },
+    {
+     "v": {
+      "en": "1 ⁄ 3 ph",
+      "fr": "1 ⁄ 3 ph"
+     },
+     "l": {
+      "en": "circuits, distros, kVA",
+      "fr": "circuits, distris, kVA"
+     }
+    },
+    {
+     "v": {
+      "en": "0 €",
+      "fr": "0 €"
+     },
+     "l": {
+      "en": "per month: a licence, not a subscription",
+      "fr": "par mois : une licence, pas un abonnement"
+     }
+    }
+   ],
+   "plat": "macOS · Windows",
+   "download": "https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases/latest",
+   "access_url": "",
+   "buy": [
+    {
+     "label": {
+      "en": "Buy Pro",
+      "fr": "Acheter Pro"
+     },
+     "url": "https://vbstools.gumroad.com/l/pixel2pixel-pro"
+    }
+   ],
+   "page": {
+    "title": "Pixel2Pixel — LED pixel maps, wiring, power and 3D · VBS Tools",
+    "desc": "Pixel2Pixel: LED pixel maps, data wiring and power plans, a 3D stage with projectors and media server links. Mac and Windows, by VBS Tools.",
+    "nav": [
+     {
+      "label": {
+       "en": "Features",
+       "fr": "Fonctions"
+      },
+      "url": "#features",
+      "style": "link",
+      "icon": ""
+     },
+     {
+      "label": {
+       "en": "What's new",
+       "fr": "Nouveautés"
+      },
+      "url": "#new",
+      "style": "link",
+      "icon": ""
+     },
+     {
+      "label": {
+       "en": "Pricing",
+       "fr": "Tarifs"
+      },
+      "url": "#pricing",
+      "style": "link",
+      "icon": ""
+     },
+     {
+      "label": {
+       "en": "Download",
+       "fr": "Télécharger"
+      },
+      "url": "#download",
+      "style": "link",
+      "icon": ""
+     },
+     {
+      "label": {
+       "en": "FAQ",
+       "fr": "FAQ"
+      },
+      "url": "#faq",
+      "style": "link",
+      "icon": ""
+     }
+    ],
+    "sections": [
+     {
+      "type": "product_hero",
+      "note": {
+       "text": {
+        "en": "Free version available · latest build",
+        "fr": "Version gratuite disponible · dernière version"
+       },
+       "value": "1.50.234"
+      }
+     },
+     {
+      "type": "works",
+      "label": {
+       "en": "Works with",
+       "fr": "Compatible avec"
+      },
+      "items": [
+       "Resolume Arena",
+       "Pixelhue",
+       "Disguise",
+       "Depence",
+       "grandMA",
+       "Art-Net",
+       "LTC",
+       "NDI®",
+       "OSC",
+       "Stream Deck",
+       "Companion",
+       "MVR",
+       "PowerPoint",
+       "Keynote",
+       "DMX"
+      ]
+     },
+     {
+      "type": "shot",
+      "image": "assets/p2p/wiring.jpg",
+      "alt": {
+       "en": "Pixel2Pixel composition with three LED screens, data wiring and power figures",
+       "fr": "Composition Pixel2Pixel avec trois écrans LED, câblage data et alimentation"
+      },
+      "caption": null,
+      "captions": [
+       {
+        "title": {
+         "en": "Composition and outputs.",
+         "fr": "Composition et outputs."
+        },
+        "text": {
+         "en": "Place every screen, slice it into outputs, export the pixel map and the Resolume Advanced Output XML.",
+         "fr": "Placez chaque écran, découpez-le en outputs, exportez la pixel map et le XML Advanced Output de Resolume."
+        }
+       },
+       {
+        "title": {
+         "en": "Wiring that adds up.",
+         "fr": "Un câblage qui tombe juste."
+        },
+        "text": {
+         "en": "Ports, port load, processors and circuits are computed while you draw, with the load of every line on screen.",
+         "fr": "Ports, charge des ports, processeurs et circuits sont calculés pendant que vous dessinez, avec la charge de chaque ligne à l’écran."
+        }
+       },
+       {
+        "title": {
+         "en": "Ready for the crew.",
+         "fr": "Prêt pour l’équipe."
+        },
+        "text": {
+         "en": "A technical file and a read-only Viewer for iPhone, iPad and Android carry the same plans to site.",
+         "fr": "Un dossier technique et un Viewer en lecture seule pour iPhone, iPad et Android emportent les mêmes plans sur site."
+        }
+       }
+      ]
+     },
+     {
+      "type": "features",
+      "anchor": "features",
+      "eyebrow": {
+       "en": "Features",
+       "fr": "Fonctions"
+      },
+      "title1": {
+       "en": "Everything between the LED wall",
+       "fr": "Tout ce qu’il y a entre le mur LED"
+      },
+      "title2": {
+       "en": "and the media server.",
+       "fr": "et le serveur média."
+      },
+      "lead": {
+       "en": "The steps you used to spread over After Effects, spreadsheets and processor software, in one project file.",
+       "fr": "Les étapes réparties entre After Effects, tableurs et logiciels de processeur, dans un seul fichier projet."
+      },
+      "items": [
+       {
+        "icon": "grid",
+        "title": {
+         "en": "Pixel maps and test patterns",
+         "fr": "Cartes pixel et mires"
+        },
+        "text": {
+         "en": "Checker, circles, labels, logos and gradients on every cabinet, pixel-accurate at any pitch, with presets and an eyedropper.",
+         "fr": "Damier, cercles, labels, logos et dégradés sur chaque dalle, au pixel près quel que soit le pitch, avec presets et pipette."
+        },
+        "pro": false
+       },
+       {
+        "icon": "out",
+        "title": {
+         "en": "Outputs and Resolume",
+         "fr": "Outputs et Resolume"
+        },
+        "text": {
+         "en": "Composition, slices and outputs named like Resolume, with Advanced Output XML import and export.",
+         "fr": "Composition, slices et outputs nommés comme dans Resolume, import et export du XML Advanced Output."
+        },
+        "pro": true
+       },
+       {
+        "icon": "wand",
+        "title": {
+         "en": "Output optimiser",
+         "fr": "Optimiseur d’outputs"
+        },
+        "text": {
+         "en": "Packs your screens into the fewest outputs, at standard or custom resolutions, with or without cutting screens.",
+         "fr": "Range vos écrans dans le moins d’outputs possible, en résolutions standard ou custom, en coupant ou non les écrans."
+        },
+        "pro": false
+       },
+       {
+        "icon": "data",
+        "title": {
+         "en": "Data wiring",
+         "fr": "Câblage data"
+        },
+        "text": {
+         "en": "Ports and processors computed per screen, serpentine or custom paths, Main and Backup, load of every port.",
+         "fr": "Ports et processeurs calculés par écran, serpentin ou chemins libres, Main et Backup, charge de chaque port."
+        },
+        "pro": true
+       },
+       {
+        "icon": "bolt",
+        "title": {
+         "en": "Power planning",
+         "fr": "Alimentation"
+        },
+        "text": {
+         "en": "Circuits per cabinet line, single or three phase L1 / L2 / L3, distros, earth leakage, kW and kVA.",
+         "fr": "Circuits par ligne de dalles, mono ou triphasé L1 / L2 / L3, distris, courant de fuite, kW et kVA."
+        },
+        "pro": true
+       },
+       {
+        "icon": "lib",
+        "title": {
+         "en": "Cabinet library",
+         "fr": "Bibliothèque de dalles"
+        },
+        "text": {
+         "en": "Brands and models with size, pixels, weight and power, updated online and usable offline, plus your own models.",
+         "fr": "Marques et modèles avec taille, pixels, poids et conso, mise à jour en ligne et utilisable hors ligne, plus vos modèles."
+        },
+        "pro": false
+       },
+       {
+        "icon": "cube",
+        "title": {
+         "en": "3D stage",
+         "fr": "Scène 3D"
+        },
+        "text": {
+         "en": "Flat, curved and folded screens, decks, a crowd and a 1.80 m figure, with the screens lighting the scene.",
+         "fr": "Écrans plats, courbes et pliés, praticables, public et silhouette 1,80 m, avec la lumière des écrans sur la scène."
+        },
+        "pro": true
+       },
+       {
+        "icon": "proj",
+        "title": {
+         "en": "Projectors and blending",
+         "fr": "Vidéoprojecteurs et blending"
+        },
+        "text": {
+         "en": "Barco, Panasonic, Epson and Christie bodies and lenses, throw and lens finder, edge blending, shadows on stage.",
+         "fr": "Corps et objectifs Barco, Panasonic, Epson et Christie, calcul de distance, choix d’objectif, blending, ombres sur scène."
+        },
+        "pro": true
+       },
+       {
+        "icon": "link",
+        "title": {
+         "en": "MEDIA SERVER LINK",
+         "fr": "MEDIA SERVER LINK"
+        },
+        "text": {
+         "en": "Send the screens and the stage to Disguise and Depence, exchange MVR files with your lighting and CAD software.",
+         "fr": "Envoi des écrans et de la scène vers Disguise et Depence, échange de fichiers MVR avec vos logiciels lumière et CAO."
+        },
+        "pro": true
+       },
+       {
+        "icon": "file",
+        "title": {
+         "en": "Technical file",
+         "fr": "Dossier technique"
+        },
+        "text": {
+         "en": "A PDF your crew can work from: front views, wiring, power, cabinet counts, title blocks in your own style.",
+         "fr": "Un PDF exploitable par l’équipe : vues de face, câblage, alim, nombre de dalles, cartouches à votre style."
+        },
+        "pro": true
+       },
+       {
+        "icon": "phone",
+        "title": {
+         "en": "Viewer for the crew",
+         "fr": "Viewer pour l’équipe"
+        },
+        "text": {
+         "en": "Read-only plans and 3D on iPhone, iPad and Android, updated when you publish the project.",
+         "fr": "Plans et 3D en lecture seule sur iPhone, iPad et Android, mis à jour quand vous publiez le projet."
+        },
+        "pro": true
+       },
+       {
+        "icon": "off",
+        "title": {
+         "en": "Works offline",
+         "fr": "Fonctionne hors ligne"
+        },
+        "text": {
+         "en": "Mac and Windows, English and French, no account and no connection needed on site.",
+         "fr": "Mac et Windows, anglais et français, sans compte ni connexion sur site."
+        },
+        "pro": false
+       }
+      ]
+     },
+     {
+      "type": "rows",
+      "anchor": "new",
+      "eyebrow": {
+       "en": "New in this version",
+       "fr": "Nouveau dans cette version"
+      },
+      "title": {
+       "en": "Fresh off the truck",
+       "fr": "Les dernières nouveautés"
+      },
+      "rows": [
+       {
+        "tag": {
+         "en": "Custom cabinets",
+         "fr": "Cabinets custom"
+        },
+        "title": {
+         "en": "Mix cabinet shapes in one screen",
+         "fr": "Mélangez les formes de dalles dans un écran"
+        },
+        "text": {
+         "en": "Half and quarter cabinets, triangles, sharp triangles and radius corners on any tile, by drag and drop or with the brush.",
+         "fr": "Demi-dalles, quarts, triangles, triangles pointus et coins arrondis sur n’importe quelle dalle, par glisser-déposer ou au pinceau."
+        },
+        "shapes": true,
+        "ticks": [
+         {
+          "en": "Outside the shape the pixels stay black: each cabinet keeps its resolution on the output, like your processor expects.",
+          "fr": "Hors de la forme, les pixels restent noirs : chaque dalle garde sa résolution sur l’output, comme l’attend votre processeur."
+         },
+         {
+          "en": "Power, weight, phases and distros follow the real area of every cabinet.",
+          "fr": "Conso, poids, phases et distris suivent la surface réelle de chaque dalle."
+         },
+         {
+          "en": "When the cabinet model declares its range, only those shapes are offered.",
+          "fr": "Quand le modèle de dalle déclare sa gamme, seules ces formes sont proposées."
+         }
+        ],
+        "image": "assets/p2p/shapes.jpg",
+        "alt": {
+         "en": "LED screen with radius corners, half, quarter and triangle cabinets",
+         "fr": "Écran LED avec coins arrondis, demi-dalles, quarts et triangles"
+        }
+       },
+       {
+        "tag": {
+         "en": "Size by diagonal",
+         "fr": "Taille par diagonale"
+        },
+        "title": {
+         "en": "From “a 150-inch 16:9” to whole cabinets",
+         "fr": "D’« un 150 pouces 16:9 » à des dalles entières"
+        },
+        "text": {
+         "en": "Type a diagonal in inches or metres and an aspect ratio. Pixel2Pixel lists the five closest sizes in whole cabinets, with real size, diagonal, ratio, resolution and cabinet count. One click applies.",
+         "fr": "Tapez une diagonale en pouces ou en mètres et un format. Pixel2Pixel liste les cinq tailles en dalles entières les plus proches, avec taille réelle, diagonale, format, résolution et nombre de dalles. Un clic applique."
+        },
+        "shapes": false,
+        "ticks": [
+         {
+          "en": "The diagonal of every screen is shown next to its size.",
+          "fr": "La diagonale de chaque écran s’affiche à côté de sa taille."
+         },
+         {
+          "en": "An eyedropper on every colour field picks a colour anywhere on screen.",
+          "fr": "Une pipette sur chaque champ couleur prend une couleur n’importe où à l’écran."
+         }
+        ],
+        "image": "assets/p2p/diag.jpg",
+        "alt": {
+         "en": "Size by diagonal dialog listing five cabinet layouts",
+         "fr": "Fenêtre Taille par diagonale listant cinq tailles"
+        }
+       }
+      ]
+     },
+     {
+      "type": "pricing",
+      "anchor": "pricing",
+      "eyebrow": {
+       "en": "Pricing",
+       "fr": "Tarifs"
+      },
+      "title1": {
+       "en": "Buy it once.",
+       "fr": "Achetez-le une fois."
+      },
+      "title2": {
+       "en": "Keep it.",
+       "fr": "Gardez-le."
+      },
+      "lead": {
+       "en": "No subscription. The licence is yours for life, with a year of updates included and two computers per licence.",
+       "fr": "Pas d’abonnement. La licence est à vous à vie, avec un an de mises à jour inclus et deux ordinateurs par licence."
+      },
+      "plans": [
+       {
+        "name": {
+         "en": "Free",
+         "fr": "Free"
+        },
+        "amount": {
+         "en": "0 €",
+         "fr": "0 €"
+        },
+        "small": null,
+        "ribbon": null,
+        "highlight": false,
+        "ticks": [
+         {
+          "en": "Screens, cabinet library, test patterns and looks",
+          "fr": "Écrans, bibliothèque de dalles, mires et looks"
+         },
+         {
+          "en": "Outputs and composition",
+          "fr": "Outputs et composition"
+         },
+         {
+          "en": "Export of the outputs (PNG)",
+          "fr": "Export des outputs (PNG)"
+         },
+         {
+          "en": "Mac and Windows, English and French",
+          "fr": "Mac et Windows, anglais et français"
+         }
+        ],
+        "button": {
+         "label": {
+          "en": "Download",
+          "fr": "Télécharger"
+         },
+         "url": "#download",
+         "style": "ghost",
+         "icon": ""
+        }
+       },
+       {
+        "name": {
+         "en": "Pro",
+         "fr": "Pro"
+        },
+        "amount": {
+         "en": "149 €",
+         "fr": "149 €"
+        },
+        "small": {
+         "en": "then 199 €",
+         "fr": "puis 199 €"
+        },
+        "ribbon": {
+         "en": "Launch price",
+         "fr": "Prix de lancement"
+        },
+        "highlight": true,
+        "ticks": [
+         {
+          "en": "Everything in Free",
+          "fr": "Tout le gratuit"
+         },
+         {
+          "en": "Data wiring and power, processors, Main / Backup",
+          "fr": "Câblage data et alimentation, processeurs, Main / Backup"
+         },
+         {
+          "en": "3D stage, projectors, blending and lens library",
+          "fr": "Scène 3D, vidéoprojecteurs, blending et bibliothèque d’objectifs"
+         },
+         {
+          "en": "Resolume XML import / export, MEDIA SERVER LINK, MVR",
+          "fr": "Import / export XML Resolume, MEDIA SERVER LINK, MVR"
+         },
+         {
+          "en": "Technical file (PDF), video export, Viewer sharing",
+          "fr": "Dossier technique (PDF), export vidéo, partage Viewer"
+         },
+         {
+          "en": "1 year of updates, then 59 € a year if you want them",
+          "fr": "1 an de mises à jour, puis 59 € par an si vous le souhaitez"
+         }
+        ],
+        "button": {
+         "label": {
+          "en": "Buy Pixel2Pixel Pro",
+          "fr": "Acheter Pixel2Pixel Pro"
+         },
+         "url": "https://vbstools.gumroad.com/l/pixel2pixel-pro",
+         "style": "red",
+         "icon": ""
+        }
+       }
+      ],
+      "note": {
+       "en": "No subscription: without the update renewal, your version keeps working for ever.",
+       "fr": "Aucun abonnement : sans renouvellement des mises à jour, votre version continue de fonctionner."
+      },
+      "note_link": {
+       "label": {
+        "en": "Renew updates →",
+        "fr": "Renouveler les mises à jour →"
+       },
+       "url": "https://vbstools.gumroad.com/l/pixel2pixel-renewal",
+       "style": "link",
+       "icon": ""
+      }
+     },
+     {
+      "type": "downloads",
+      "anchor": "download",
+      "eyebrow": {
+       "en": "Download",
+       "fr": "Télécharger"
+      },
+      "title": {
+       "en": "Install, patch, map.",
+       "fr": "Installez, branchez, mappez."
+      },
+      "lead": {
+       "en": "Installers are published on GitHub with every release. The app tells you when a new version is out and asks before installing it.",
+       "fr": "Les installeurs sont publiés sur GitHub à chaque version. L’app vous prévient quand une nouvelle version sort et demande avant de l’installer."
+      },
+      "cards": [
+       {
+        "icon": "mac",
+        "title": {
+         "en": "macOS",
+         "fr": "macOS"
+        },
+        "text": {
+         "en": "Universal (Apple silicon and Intel), signed by Video Bridge Solutions.",
+         "fr": "Universel (Apple silicon et Intel), signé par Video Bridge Solutions."
+        },
+        "button": {
+         "label": {
+          "en": "Download .dmg",
+          "fr": "Télécharger le .dmg"
+         },
+         "url": "https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases/latest",
+         "style": "pri",
+         "icon": "dl"
+        }
+       },
+       {
+        "icon": "win",
+        "title": {
+         "en": "Windows",
+         "fr": "Windows"
+        },
+        "text": {
+         "en": "Windows 10 and 11, 64-bit installer.",
+         "fr": "Windows 10 et 11, installeur 64 bits."
+        },
+        "button": {
+         "label": {
+          "en": "Download .exe",
+          "fr": "Télécharger le .exe"
+         },
+         "url": "https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases/latest",
+         "style": "pri",
+         "icon": "dl"
+        }
+       },
+       {
+        "icon": "lib",
+        "title": {
+         "en": "Manual and release notes",
+         "fr": "Manuel et notes de version"
+        },
+        "text": {
+         "en": "The user manual (English and French) and the notes of every version sit with each release.",
+         "fr": "Le manuel utilisateur (anglais et français) et les notes de chaque version accompagnent chaque release."
+        },
+        "button": {
+         "label": {
+          "en": "All releases",
+          "fr": "Toutes les versions"
+         },
+         "url": "https://github.com/VideoBridgeSolutions/VBS-Pixel2Pixel/releases",
+         "style": "ghost",
+         "icon": ""
+        }
+       }
+      ]
+     },
+     {
+      "type": "faq",
+      "anchor": "faq",
+      "eyebrow": {
+       "en": "FAQ",
+       "fr": "FAQ"
+      },
+      "title": {
+       "en": "Questions",
+       "fr": "Questions"
+      },
+      "items": [
+       {
+        "q": {
+         "en": "Is there a subscription?",
+         "fr": "Y a-t-il un abonnement ?"
+        },
+        "a": {
+         "en": "No. You buy a licence once and keep it. A year of updates is included; renewing updates afterwards is optional.",
+         "fr": "Non. Vous achetez une licence une fois et la gardez. Un an de mises à jour est inclus ; les renouveler ensuite est facultatif."
+        }
+       },
+       {
+        "q": {
+         "en": "On how many computers can I use it?",
+         "fr": "Sur combien d’ordinateurs ?"
+        },
+        "a": {
+         "en": "Two computers per licence, Mac or Windows. You can move the licence from one machine to another.",
+         "fr": "Deux ordinateurs par licence, Mac ou Windows. Vous pouvez déplacer la licence d’une machine à l’autre."
+        }
+       },
+       {
+        "q": {
+         "en": "What can the free version do?",
+         "fr": "Que fait la version gratuite ?"
+        },
+        "a": {
+         "en": "Build screens and outputs with the cabinet library, test patterns and looks, and export the outputs. Wiring, power, 3D, projectors and the other exports are Pro.",
+         "fr": "Créer écrans et outputs avec la bibliothèque de dalles, les mires et les looks, et exporter les outputs. Câblage, alim, 3D, vidéoprojecteurs et les autres exports sont en Pro."
+        }
+       },
+       {
+        "q": {
+         "en": "Which processors and media servers?",
+         "fr": "Quels processeurs et serveurs média ?"
+        },
+        "a": {
+         "en": "Wiring follows the port capacity of the main LED processors. Pixel maps and outputs go to Resolume (XML), Disguise, Depence and any server that reads a pixel map; MVR files go to lighting and CAD software.",
+         "fr": "Le câblage suit la capacité des ports des principaux processeurs LED. Pixel maps et outputs vont vers Resolume (XML), Disguise, Depence et tout serveur qui lit une pixel map ; les fichiers MVR vers les logiciels lumière et CAO."
+        }
+       },
+       {
+        "q": {
+         "en": "My cabinet is not in the library.",
+         "fr": "Ma dalle n’est pas dans la base."
+        },
+        "a": {
+         "en": "Create it in a minute from its data sheet (size, pixels, weight, power, available shapes). It stays in your library and in your projects.",
+         "fr": "Créez-la en une minute depuis sa fiche technique (taille, pixels, poids, conso, formes disponibles). Elle reste dans votre bibliothèque et vos projets."
+        }
+       },
+       {
+        "q": {
+         "en": "Do I need an internet connection?",
+         "fr": "Faut-il une connexion internet ?"
+        },
+        "a": {
+         "en": "Only to activate the licence and to receive library and app updates. Everything else works offline.",
+         "fr": "Seulement pour activer la licence et recevoir les mises à jour de la base et de l’app. Tout le reste fonctionne hors ligne."
+        }
+       }
+      ]
+     },
+     {
+      "type": "others",
+      "eyebrow": {
+       "en": "In the same control room",
+       "fr": "Dans la même régie"
+      },
+      "title": {
+       "en": "More VBS Tools",
+       "fr": "Les autres outils VBS"
+      }
+     },
+     {
+      "type": "cta",
+      "title": {
+       "en": "Your next show, pixel to pixel",
+       "fr": "Votre prochain show, pixel par pixel"
+      },
+      "text": {
+       "en": "Start free, move to Pro when the wiring and the 3D matter.",
+       "fr": "Commencez gratuitement, passez en Pro quand le câblage et la 3D comptent."
+      },
+      "buttons": [
+       {
+        "label": {
+         "en": "Download for Mac & Windows",
+         "fr": "Télécharger pour Mac et Windows"
+        },
+        "url": "#download",
+        "style": "pri",
+        "icon": "dl"
+       },
+       {
+        "label": {
+         "en": "Get Pro",
+         "fr": "Passer en Pro"
+        },
+        "url": "#pricing",
+        "style": "red",
+        "icon": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "powercue",
+   "name": "PowerCue",
+   "icon": "assets/icons/powercue.png",
+   "status": "beta",
+   "mock": "powercue",
+   "image": "",
+   "ac": "#34D17A",
+   "ac2": "#B6FF6A",
+   "hidden": false,
+   "kick": {
+    "en": "Presentation playback",
+    "fr": "Régie de présentations"
+   },
+   "tag": {
+    "en": "Live PowerPoint and Keynote playback for events",
+    "fr": "Régie de présentations PowerPoint et Keynote en direct"
+   },
+   "punch": {
+    "en": "One GO. Never the desktop.",
+    "fr": "Un GO. Jamais le bureau."
+   },
+   "desc": {
+    "en": "PowerCue runs presentations back to back during live events without ever showing the desktop to the audience. Build a running order, check every file before the show, start each presentation with one GO, and mirror the playback on a Backup computer.",
+    "fr": "PowerCue enchaîne les présentations pendant un événement sans jamais montrer le bureau au public. Préparez la conduite, contrôlez chaque fichier avant le direct, lancez chaque présentation d’un GO et doublez la régie avec un poste Backup en miroir."
+   },
+   "pts": [
+    {
+     "en": "Running order in sessions, with versions and a local copy of every file and its media",
+     "fr": "Conduite en sessions, avec versions et copie locale de chaque fichier et de ses médias"
+    },
+    {
+     "en": "Pre-show check: missing fonts, linked media, external links; GO stays blocked until fixed or accepted",
+     "fr": "Contrôle avant diffusion : polices manquantes, médias liés, liens externes ; le GO reste bloqué tant que ce n’est pas réglé ou accepté"
+    },
+    {
+     "en": "GO with no visible desktop: standby screen, BLACK, Stop at End or Follow, preload",
+     "fr": "GO sans bureau visible : écran d’attente, NOIR, Stop at End ou Follow, préchargement"
+    },
+    {
+     "en": "Segments for several speakers in one presentation, with a slide countdown per segment",
+     "fr": "Segments pour plusieurs intervenants dans une même présentation, avec décompte de diapos"
+    },
+    {
+     "en": "Presenter mode and confidence screen: next slide, notes, timer, animation counter, live output mirror",
+     "fr": "Mode Présentateur et écran retour : diapo suivante, notes, timer, compteur d’animations, recopie de la sortie"
+    },
+    {
+     "en": "Remotes: USB clicker, global shortcuts, web pages, HTTP API for Companion, direct-USB Stream Deck",
+     "fr": "Télécommandes : cliqueur USB, raccourcis globaux, pages web, API HTTP pour Companion, Stream Deck en USB direct"
+    },
+    {
+     "en": "Main / Backup mirror: the Backup replays every GO, slide and animation; manual takeover only",
+     "fr": "Main / Backup en miroir : le Backup rejoue chaque GO, diapo et animation ; reprise manuelle uniquement"
+    }
+   ],
+   "stats": [
+    {
+     "v": {
+      "en": "1 GO",
+      "fr": "1 GO"
+     },
+     "l": {
+      "en": "per presentation, desktop never shown",
+      "fr": "par présentation, bureau jamais visible"
+     }
+    },
+    {
+     "v": {
+      "en": "Main + Backup",
+      "fr": "Main + Backup"
+     },
+     "l": {
+      "en": "mirrored playback",
+      "fr": "régie en miroir"
+     }
+    },
+    {
+     "v": {
+      "en": "PPT + Keynote",
+      "fr": "PPT + Keynote"
+     },
+     "l": {
+      "en": "in the same running order",
+      "fr": "dans la même conduite"
+     }
+    },
+    {
+     "v": {
+      "en": "Stream Deck",
+      "fr": "Stream Deck"
+     },
+     "l": {
+      "en": "USB, Companion, HTTP",
+      "fr": "USB, Companion, HTTP"
+     }
+    }
+   ],
+   "plat": "Windows · macOS · PowerPoint · Keynote",
+   "download": "https://github.com/VideoBridgeSolutions/VBS-PowerCue/releases",
+   "access_url": "",
+   "buy": [
+    {
+     "label": {
+      "en": "Buy Solo · 1 computer",
+      "fr": "Acheter Solo · 1 poste"
+     },
+     "url": "https://vbstools.gumroad.com/l/powercue"
+    },
+    {
+     "label": {
+      "en": "Buy Duo · Main + Backup",
+      "fr": "Acheter Duo · Main + Backup"
+     },
+     "url": "https://vbstools.gumroad.com/l/powercue-duo"
+    }
+   ],
+   "page": {
+    "title": "PowerCue — Live PowerPoint and Keynote playback for events · VBS Tools",
+    "desc": "PowerCue: Live PowerPoint and Keynote playback for events. PowerCue runs presentations back to back during live events without ever showing the desktop to the audience. Build a running order, check every file before the show, start each presentation with one GO, and mirror the playback on a Backup computer.",
+    "nav": null,
+    "sections": [
+     {
+      "type": "product_hero",
+      "note": null
+     },
+     {
+      "type": "works",
+      "label": {
+       "en": "Works with",
+       "fr": "Compatible avec"
+      },
+      "items": [
+       "Resolume Arena",
+       "Pixelhue",
+       "Disguise",
+       "Depence",
+       "grandMA",
+       "Art-Net",
+       "LTC",
+       "NDI®",
+       "OSC",
+       "Stream Deck",
+       "Companion",
+       "MVR",
+       "PowerPoint",
+       "Keynote",
+       "DMX"
+      ]
+     },
+     {
+      "type": "shot",
+      "image": "assets/shots/powercue-run.jpg",
+      "alt": {
+       "en": "PowerCue running order during a live session",
+       "fr": "La conduite PowerCue pendant une session en direct"
+      },
+      "caption": {
+       "en": "PowerCue running order during a live session",
+       "fr": "La conduite PowerCue pendant une session en direct"
+      },
+      "captions": []
+     },
+     {
+      "type": "cues",
+      "eyebrow": {
+       "en": "The running order",
+       "fr": "La conduite"
+      },
+      "title": {
+       "en": "What it does, cue by cue",
+       "fr": "Ce qu’il fait, cue par cue"
+      }
+     },
+     {
+      "type": "rider",
+      "eyebrow": {
+       "en": "Tech rider",
+       "fr": "Fiche technique"
+      }
+     },
+     {
+      "type": "others",
+      "eyebrow": {
+       "en": "In the same control room",
+       "fr": "Dans la même régie"
+      },
+      "title": {
+       "en": "More VBS Tools",
+       "fr": "Les autres outils VBS"
+      }
+     },
+     {
+      "type": "cta",
+      "title": {
+       "en": "Ready for your next show?",
+       "fr": "Prêt pour votre prochain show ?"
+      },
+      "text": {
+       "en": "Download it, try it on a real job, tell us what is missing.",
+       "fr": "Téléchargez-le, essayez-le sur un vrai job, dites-nous ce qui manque."
+      },
+      "buttons": [
+       {
+        "label": {
+         "en": "Instagram @vbs.tools",
+         "fr": "Instagram @vbs.tools"
+        },
+        "url": "https://www.instagram.com/vbs.tools/",
+        "style": "ghost",
+        "icon": ""
+       }
+      ],
+      "product_actions": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "vbs-timer",
+   "name": "VBS Timer",
+   "icon": "assets/icons/vbs-timer.png",
+   "status": "available",
+   "mock": "timer",
+   "image": "",
+   "ac": "#2EE6C1",
+   "ac2": "#FFB020",
+   "hidden": false,
+   "kick": {
+    "en": "Show timer",
+    "fr": "Timer de show"
+   },
+   "tag": {
+    "en": "Show timer and clock for events and broadcast",
+    "fr": "Timer et horloge de show pour l’événementiel et l’audiovisuel"
+   },
+   "punch": {
+    "en": "Every second, on cue.",
+    "fr": "Chaque seconde, au top."
+   },
+   "desc": {
+    "en": "VBS Timer drives a full-screen timer output while the operator prepares what comes next in a separate preview: nothing reaches the audience without an explicit send.",
+    "fr": "VBS Timer pilote une sortie timer plein écran pendant que l’opérateur prépare la suite dans un aperçu séparé : rien n’arrive au public sans un envoi explicite."
+   },
+   "pts": [
+    {
+     "en": "Countdown, count up, clock and « until a time » modes",
+     "fr": "Modes compte à rebours, chrono, horloge et « jusqu’à une heure »"
+    },
+    {
+     "en": "Independent Preview and LIVE: change and test without touching what is on air",
+     "fr": "Préparation et LIVE indépendants : modifier et tester sans toucher à l’antenne"
+    },
+    {
+     "en": "One-click presets, LIVE outputs BLACK / CLOCK / TIMER with fades",
+     "fr": "Presets en un clic, sorties LIVE NOIR / HORLOGE / TIMER avec fondus"
+    },
+    {
+     "en": "Speaker signals: red digits, FLASH, MESSAGE under the timer, message presets",
+     "fr": "Signaux orateur : chiffres rouges, FLASH, MESSAGE sous le timer, presets de message"
+    },
+    {
+     "en": "Full visual customisation, global or per preset",
+     "fr": "Personnalisation visuelle complète, globale ou par preset"
+    },
+    {
+     "en": "Second-screen output, NDI® output, video background (NDI or capture card)",
+     "fr": "Sortie sur second écran, sortie NDI®, fond vidéo (NDI ou carte de capture)"
+    },
+    {
+     "en": "Stream Deck in native USB, Elgato plugin and Companion module, OSC and local HTTP API",
+     "fr": "Stream Deck en USB natif, plugin Elgato et module Companion, OSC et API HTTP locale"
+    }
+   ],
+   "stats": [
+    {
+     "v": {
+      "en": "Preview / LIVE",
+      "fr": "Preview / LIVE"
+     },
+     "l": {
+      "en": "nothing on air without a send",
+      "fr": "rien à l’antenne sans envoi"
+     }
+    },
+    {
+     "v": {
+      "en": "NDI®",
+      "fr": "NDI®"
+     },
+     "l": {
+      "en": "output and video background",
+      "fr": "sortie et fond vidéo"
+     }
+    },
+    {
+     "v": {
+      "en": "FLASH",
+      "fr": "FLASH"
+     },
+     "l": {
+      "en": "red digits, messages",
+      "fr": "chiffres rouges, messages"
+     }
+    },
+    {
+     "v": {
+      "en": "OSC · HTTP",
+      "fr": "OSC · HTTP"
+     },
+     "l": {
+      "en": "Stream Deck, Companion",
+      "fr": "Stream Deck, Companion"
+     }
+    }
+   ],
+   "plat": "Windows 10 / 11 · macOS (Apple silicon)",
+   "download": "https://github.com/VideoBridgeSolutions/VBS-Timer/releases/latest",
+   "access_url": "",
+   "buy": [
+    {
+     "label": {
+      "en": "Buy",
+      "fr": "Acheter"
+     },
+     "url": "https://vbstools.gumroad.com/l/vbs-timer"
+    }
+   ],
+   "page": {
+    "title": "VBS Timer — Show timer and clock for events and broadcast · VBS Tools",
+    "desc": "VBS Timer: Show timer and clock for events and broadcast. VBS Timer drives a full-screen timer output while the operator prepares what comes next in a separate preview: nothing reaches the audience without an explicit send.",
+    "nav": null,
+    "sections": [
+     {
+      "type": "product_hero",
+      "note": null
+     },
+     {
+      "type": "works",
+      "label": {
+       "en": "Works with",
+       "fr": "Compatible avec"
+      },
+      "items": [
+       "Resolume Arena",
+       "Pixelhue",
+       "Disguise",
+       "Depence",
+       "grandMA",
+       "Art-Net",
+       "LTC",
+       "NDI®",
+       "OSC",
+       "Stream Deck",
+       "Companion",
+       "MVR",
+       "PowerPoint",
+       "Keynote",
+       "DMX"
+      ]
+     },
+     {
+      "type": "cues",
+      "eyebrow": {
+       "en": "The running order",
+       "fr": "La conduite"
+      },
+      "title": {
+       "en": "What it does, cue by cue",
+       "fr": "Ce qu’il fait, cue par cue"
+      }
+     },
+     {
+      "type": "rider",
+      "eyebrow": {
+       "en": "Tech rider",
+       "fr": "Fiche technique"
+      }
+     },
+     {
+      "type": "others",
+      "eyebrow": {
+       "en": "In the same control room",
+       "fr": "Dans la même régie"
+      },
+      "title": {
+       "en": "More VBS Tools",
+       "fr": "Les autres outils VBS"
+      }
+     },
+     {
+      "type": "cta",
+      "title": {
+       "en": "Ready for your next show?",
+       "fr": "Prêt pour votre prochain show ?"
+      },
+      "text": {
+       "en": "Download it, try it on a real job, tell us what is missing.",
+       "fr": "Téléchargez-le, essayez-le sur un vrai job, dites-nous ce qui manque."
+      },
+      "buttons": [
+       {
+        "label": {
+         "en": "Instagram @vbs.tools",
+         "fr": "Instagram @vbs.tools"
+        },
+        "url": "https://www.instagram.com/vbs.tools/",
+        "style": "ghost",
+        "icon": ""
+       }
+      ],
+      "product_actions": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "vbs-timeline",
+   "name": "VBS Timeline",
+   "icon": "assets/icons/vbs-timeline.png",
+   "status": "beta",
+   "mock": "timeline",
+   "image": "",
+   "ac": "#7B8CFF",
+   "ac2": "#C06BFF",
+   "hidden": false,
+   "kick": {
+    "en": "Show control",
+    "fr": "Show control"
+   },
+   "tag": {
+    "en": "Show control for video and live-event control rooms",
+    "fr": "Show control pour la régie vidéo et événementielle"
+   },
+   "punch": {
+    "en": "The whole control room, on one timecode.",
+    "fr": "Toute la régie, sur un seul timecode."
+   },
+   "desc": {
+    "en": "VBS Timeline keeps the machines of a control room in sync: Resolume Arena, Pixelhue, lighting desks (grandMA, DMX), timers, video players and built-in multitrack audio. Full 15-day trial, then a licence for two computers.",
+    "fr": "VBS Timeline synchronise les machines de la régie : Resolume Arena, Pixelhue, console lumière (grandMA, DMX), timers, lecteurs vidéo et audio multipiste intégré. Essai complet de 15 jours, puis une licence pour deux ordinateurs."
+   },
+   "pts": [
+    {
+     "en": "Timeline: tracks and cues as in an editor, locked to LTC, Art-Net Timecode or the internal clock",
+     "fr": "Timeline : pistes et cues comme en montage, calées sur LTC, Art-Net Timecode ou l’horloge interne"
+    },
+    {
+     "en": "Pads: a grid of scenes, one click fires video, sound, light and timer together",
+     "fr": "Pads : une grille de scènes, un clic lance vidéo, son, lumière et timer ensemble"
+    },
+    {
+     "en": "Playlist: a GO / NEXT running order, with a countdown on an external screen or over NDI",
+     "fr": "Playlist : la conduite en GO / NEXT, avec décompte sur écran externe ou en NDI"
+    },
+    {
+     "en": "Remote control: Companion module (Stream Deck), HTTP API, Pilot web page, OSC",
+     "fr": "Pilotage à distance : module Companion (Stream Deck), API HTTP, page web Pilot, OSC"
+    },
+    {
+     "en": "Licence for 2 computers, valid 60 days offline",
+     "fr": "Licence pour 2 ordinateurs, valable 60 jours hors ligne"
+    }
+   ],
+   "stats": [
+    {
+     "v": {
+      "en": "LTC",
+      "fr": "LTC"
+     },
+     "l": {
+      "en": "Art-Net Timecode or internal clock",
+      "fr": "Art-Net Timecode ou horloge interne"
+     }
+    },
+    {
+     "v": {
+      "en": "3 modes",
+      "fr": "3 modes"
+     },
+     "l": {
+      "en": "Timeline, Pads, Playlist",
+      "fr": "Timeline, Pads, Playlist"
+     }
+    },
+    {
+     "v": {
+      "en": "15 days",
+      "fr": "15 jours"
+     },
+     "l": {
+      "en": "full trial",
+      "fr": "d’essai complet"
+     }
+    },
+    {
+     "v": {
+      "en": "2 computers",
+      "fr": "2 ordinateurs"
+     },
+     "l": {
+      "en": "per licence, 60 days offline",
+      "fr": "par licence, 60 jours hors ligne"
+     }
+    }
+   ],
+   "plat": "Windows 10 / 11 · macOS (Apple silicon & Intel)",
+   "download": "https://github.com/VideoBridgeSolutions/VBS-Timeline/releases",
+   "access_url": "",
+   "buy": [
+    {
+     "label": {
+      "en": "Buy",
+      "fr": "Acheter"
+     },
+     "url": "https://vbstools.gumroad.com/l/vbstimeline"
+    }
+   ],
+   "page": {
+    "title": "VBS Timeline — Show control for video and live-event control rooms · VBS Tools",
+    "desc": "VBS Timeline: Show control for video and live-event control rooms. VBS Timeline keeps the machines of a control room in sync: Resolume Arena, Pixelhue, lighting desks (grandMA, DMX), timers, video players and built-in multitrack audio. Full 15-day trial, then a licence for two computers.",
+    "nav": null,
+    "sections": [
+     {
+      "type": "product_hero",
+      "note": null
+     },
+     {
+      "type": "works",
+      "label": {
+       "en": "Works with",
+       "fr": "Compatible avec"
+      },
+      "items": [
+       "Resolume Arena",
+       "Pixelhue",
+       "Disguise",
+       "Depence",
+       "grandMA",
+       "Art-Net",
+       "LTC",
+       "NDI®",
+       "OSC",
+       "Stream Deck",
+       "Companion",
+       "MVR",
+       "PowerPoint",
+       "Keynote",
+       "DMX"
+      ]
+     },
+     {
+      "type": "cues",
+      "eyebrow": {
+       "en": "The running order",
+       "fr": "La conduite"
+      },
+      "title": {
+       "en": "What it does, cue by cue",
+       "fr": "Ce qu’il fait, cue par cue"
+      }
+     },
+     {
+      "type": "rider",
+      "eyebrow": {
+       "en": "Tech rider",
+       "fr": "Fiche technique"
+      }
+     },
+     {
+      "type": "others",
+      "eyebrow": {
+       "en": "In the same control room",
+       "fr": "Dans la même régie"
+      },
+      "title": {
+       "en": "More VBS Tools",
+       "fr": "Les autres outils VBS"
+      }
+     },
+     {
+      "type": "cta",
+      "title": {
+       "en": "Ready for your next show?",
+       "fr": "Prêt pour votre prochain show ?"
+      },
+      "text": {
+       "en": "Download it, try it on a real job, tell us what is missing.",
+       "fr": "Téléchargez-le, essayez-le sur un vrai job, dites-nous ce qui manque."
+      },
+      "buttons": [
+       {
+        "label": {
+         "en": "Instagram @vbs.tools",
+         "fr": "Instagram @vbs.tools"
+        },
+        "url": "https://www.instagram.com/vbs.tools/",
+        "style": "ghost",
+        "icon": ""
+       }
+      ],
+      "product_actions": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "vbs-player",
+   "name": "VBS Player",
+   "icon": "assets/icons/vbs-player.png",
+   "status": "beta",
+   "mock": "player",
+   "image": "",
+   "ac": "#2DD4BF",
+   "ac2": "#22C55E",
+   "hidden": false,
+   "kick": {
+    "en": "Playback",
+    "fr": "Lecteur de régie"
+   },
+   "tag": {
+    "en": "Live playback for the control room: cues, STANDBY and GO",
+    "fr": "Lecteur de régie pour le direct : conduite de cues, STANDBY et GO"
+   },
+   "punch": {
+    "en": "Standby. GO. On air.",
+    "fr": "Standby. GO. À l’antenne."
+   },
+   "desc": {
+    "en": "VBS Player plays videos, images and sound live, on Windows and Mac. Build a running order of cues, put the next one in STANDBY and send it to air with one GO, with or without a fade. One or two programme outputs, a control screen, a confidence counter for the stage, and remote control from a switcher, a controller or another VBS app.",
+    "fr": "VBS Player diffuse des vidéos, des images et des sons en direct, sous Windows et Mac. L’opérateur prépare une conduite de cues, met la suivante en STANDBY et l’envoie à l’antenne d’un GO, avec ou sans fondu. Une ou deux sorties programme, un écran de contrôle, un compteur pour le plateau, et le pilotage par un mélangeur, une télécommande ou une autre application VBS."
+   },
+   "pts": [
+    {
+     "en": "Several playlists: linear running order, instant jingles, holding loops; cue groups, notes, auto-follow",
+     "fr": "Plusieurs playlists : conduite linéaire, jingles instantanés, boucles d’attente ; groupes de cues, notes, enchaînements automatiques"
+    },
+    {
+     "en": "Preloaded STANDBY, GO with MIX or FADE, CUT, four media endings (hold, black, loop, follow), independent PVW",
+     "fr": "STANDBY préchargé, GO avec MIX ou FADE, CUT, quatre fins de média (image, noir, boucle, enchaîne), pré-écoute PVW indépendante"
+    },
+    {
+     "en": "Outputs: PGM, a second programme PGM 2, PVW, multiview, confidence counter, test pattern, DeckLink SDI",
+     "fr": "Sorties : PGM, deuxième programme PGM 2, PVW, multiview, compteur de confiance, mire, sortie SDI DeckLink"
+    },
+    {
+     "en": "Picture: 4-corner or grid keystone, zones, masks and image settings per cue and per output",
+     "fr": "Image : keystone 4 coins ou grille, zones, masques et réglages d’image par cue et par sortie"
+    },
+    {
+     "en": "Graphics over the programme, compositions, slideshows, NDI sources, data-driven texts",
+     "fr": "Habillage au-dessus du programme, compositions, diaporamas, sources NDI, textes alimentés par des données"
+    },
+    {
+     "en": "OSC and HTTP actions at GO, at the end or at a marker; schedules; switcher presets",
+     "fr": "Actions OSC et HTTP au GO, à la fin ou à un marqueur ; horaires ; presets de mélangeur"
+    },
+    {
+     "en": "Control: HTTP API, OSC, Bitfocus Companion, VBS Timeline, VBS Timer",
+     "fr": "Pilotage : API HTTP, OSC, Bitfocus Companion, VBS Timeline, VBS Timer"
+    },
+    {
+     "en": "Safety: MUTE, BLACK, TEST PATTERN, locked LIVE mode, autosave, Backup station",
+     "fr": "Sécurité : MUET, NOIR, MIRE, mode DIRECT verrouillé, enregistrement automatique, poste Backup"
+    }
+   ],
+   "stats": [
+    {
+     "v": {
+      "en": "STANDBY → GO",
+      "fr": "STANDBY → GO"
+     },
+     "l": {
+      "en": "preloaded, never seen by the audience",
+      "fr": "préchargé, jamais vu du public"
+     }
+    },
+    {
+     "v": {
+      "en": "PGM + PGM 2",
+      "fr": "PGM + PGM 2"
+     },
+     "l": {
+      "en": "two programmes, multiview, SDI",
+      "fr": "deux programmes, multiview, SDI"
+     }
+    },
+    {
+     "v": {
+      "en": "MIX · FADE · CUT",
+      "fr": "MIX · FADE · CUT"
+     },
+     "l": {
+      "en": "transitions from 0.1 to 5 s",
+      "fr": "transitions de 0,1 à 5 s"
+     }
+    },
+    {
+     "v": {
+      "en": "OSC · HTTP",
+      "fr": "OSC · HTTP"
+     },
+     "l": {
+      "en": "Companion, Timeline, Timer",
+      "fr": "Companion, Timeline, Timer"
+     }
+    }
+   ],
+   "plat": "Windows 10 / 11 · macOS (Apple silicon & Intel)",
+   "download": "",
+   "access_url": "",
+   "buy": [],
+   "page": {
+    "title": "VBS Player — Live playback for the control room · VBS Tools",
+    "desc": "VBS Player: live playback of video, images and sound with a running order of cues, STANDBY and GO, two programme outputs and remote control. Windows and Mac.",
+    "nav": null,
+    "sections": [
+     {
+      "type": "product_hero",
+      "note": null
+     },
+     {
+      "type": "works",
+      "label": {
+       "en": "Works with",
+       "fr": "Compatible avec"
+      },
+      "items": [
+       "Resolume Arena",
+       "Pixelhue",
+       "Disguise",
+       "Depence",
+       "grandMA",
+       "Art-Net",
+       "LTC",
+       "NDI®",
+       "OSC",
+       "Stream Deck",
+       "Companion",
+       "MVR",
+       "PowerPoint",
+       "Keynote",
+       "DMX"
+      ]
+     },
+     {
+      "type": "shot",
+      "image": "assets/shots/player-main.jpg",
+      "alt": {
+       "en": "VBS Player during a show",
+       "fr": "VBS Player pendant un show"
+      },
+      "caption": {
+       "en": "The running order on air: one cue played, one on air, one in STANDBY.",
+       "fr": "La conduite en direct : une cue jouée, une à l’antenne, une en STANDBY."
+      },
+      "captions": []
+     },
+     {
+      "type": "cues",
+      "eyebrow": {
+       "en": "The running order",
+       "fr": "La conduite"
+      },
+      "title": {
+       "en": "What it does, cue by cue",
+       "fr": "Ce qu’il fait, cue par cue"
+      }
+     },
+     {
+      "type": "rider",
+      "eyebrow": {
+       "en": "Tech rider",
+       "fr": "Fiche technique"
+      }
+     },
+     {
+      "type": "others",
+      "eyebrow": {
+       "en": "In the same control room",
+       "fr": "Dans la même régie"
+      },
+      "title": {
+       "en": "More VBS Tools",
+       "fr": "Les autres outils VBS"
+      }
+     },
+     {
+      "type": "cta",
+      "title": {
+       "en": "Ready for your next show?",
+       "fr": "Prêt pour votre prochain show ?"
+      },
+      "text": {
+       "en": "Download it, try it on a real job, tell us what is missing.",
+       "fr": "Téléchargez-le, essayez-le sur un vrai job, dites-nous ce qui manque."
+      },
+      "buttons": [
+       {
+        "label": {
+         "en": "Instagram @vbs.tools",
+         "fr": "Instagram @vbs.tools"
+        },
+        "url": "https://www.instagram.com/vbs.tools/",
+        "style": "ghost",
+        "icon": ""
+       }
+      ],
+      "product_actions": true
+     }
+    ]
+   }
+  }
+ ]
+}

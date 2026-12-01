@@ -26,40 +26,6 @@
   try { const s = localStorage.getItem('vbs-lang') || localStorage.getItem('p2p-lang'); if (s === 'fr' || s === 'en') lang = s; else if ((navigator.language || '').startsWith('fr')) lang = 'fr'; } catch (_) {}
   setLang(lang);
 
-  /* ---------- 1b. editable texts: content/textes.json (made with /admin/) overrides any [data-k] text ---------- */
-  const BASE = ((document.currentScript && document.currentScript.src) || '').replace(/assets\/site\.js.*$/, '');
-  const keyed = () => document.querySelectorAll('[data-k]');
-  for (const el of keyed()) el._o = { en: el.dataset.oen !== undefined ? el.dataset.oen : el.dataset.en, fr: el.dataset.ofr !== undefined ? el.dataset.ofr : el.dataset.fr };
-  const applyTexts = (ovr) => {
-    for (const el of keyed()) { const o = (ovr || {})[el.dataset.k] || {}; el.dataset.en = o.en != null ? o.en : el._o.en; el.dataset.fr = o.fr != null ? o.fr : el._o.fr; }
-    setLang(doc.lang === 'fr' ? 'fr' : 'en');
-  };
-  const EDIT = /[?&]edit=1/.test(location.search) && window.parent !== window;
-  if (!EDIT) fetch(BASE + 'content/textes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((o) => { if (o) applyTexts(o); }).catch(() => {});
-  else {
-    // edit mode, driven by /admin/: click a text to pick it, links do nothing
-    doc.classList.add('editing');
-    const post = (m) => window.parent.postMessage(m, '*');
-    const info = (el) => ({ k: el.dataset.k, en: el.dataset.en, fr: el.dataset.fr, oen: el._o.en, ofr: el._o.fr, n: document.querySelectorAll('[data-k="' + el.dataset.k + '"]').length });
-    document.addEventListener('click', (e) => {
-      const el = e.target.closest('[data-k]');
-      if (el || e.target.closest('a') || (e.target.closest('button') && !e.target.closest('.lang'))) { e.preventDefault(); e.stopPropagation(); }
-      if (!el) return;
-      document.querySelectorAll('.picked').forEach((x) => x.classList.remove('picked'));
-      document.querySelectorAll('[data-k="' + el.dataset.k + '"]').forEach((x) => x.classList.add('picked'));
-      post({ type: 'pick', ...info(el) });
-    }, true);
-    addEventListener('message', (e) => {
-      const m = e.data || {};
-      if (m.type === 'apply') applyTexts(m.ovr);
-      if (m.type === 'lang') setLang(m.l);
-      if (m.type === 'reveal') { const el = document.querySelector('[data-k="' + m.k + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.click(); } }
-    });
-    const seen = new Set(), list = [];
-    for (const el of keyed()) if (!seen.has(el.dataset.k)) { seen.add(el.dataset.k); list.push(info(el)); }
-    post({ type: 'ready', list });
-  }
-
   /* ---------- 2. nav, reveal, timecode ---------- */
   const nav = document.getElementById('nav');
   const onScroll = () => nav && nav.classList.toggle('solid', scrollY > 24);
@@ -412,7 +378,96 @@
     };
   };
 
-  const MOCKS = { timer: mkTimer, powercue: mkPowerCue, timeline: mkTimeline, p2p: mkP2P };
+  // VBS Player — the real window in DIRECT: transport (GO / CUT, ON AIR, STANDBY), library, running order with a cue group,
+  // inspector locked during the show, PGM / STANDBY / PVW monitors and the waveform. Media pictures come from the manual's demo show.
+  const PL_ASSET = ((document.currentScript && document.currentScript.src) || '').replace(/assets\/site\.js.*$/, '') + 'assets/player/';
+  const mkPlayer = (el) => {
+    const L = (en, fr) => (doc.lang === 'fr' ? fr : en);
+    const MED = [['01_OUVERTURE_GALA_v3.mp4', 'H264 · 1080p25 · 00:45'], ['02_VT_FILM_MARQUE_MASTER.mp4', 'H264 · 1080p25 · 01:35'], ['03_VT_BILAN_2026_v2.mp4', 'H264 · 1080p25 · 02:10'], ['04_STING_NOMINES.mp4', 'H264 · 1080p25 · 00:04'], ['05_LOOP_REMISE_PRIX_HAP.mov', 'HAP · 1080p25 · 00:12'], ['06_FOND_SCENE_PARTENAIRES.png', 'PNG · ∞'], ['07_AFTERMOVIE_2025.mp4', 'H264 · 1080p25 · 00:15'], ['JINGLE_PALMARES.mp4', 'H264 · 1080p25 · 00:04'], ['BUMPER_TRANSITION.mp4', 'H264 · 1080p25 · 00:03'], ['LOOP_ATTENTE_SALLE.mp4', 'H264 · 1080p25 · 00:20'], ['TEASER_SPONSOR_UHD_HEVC.mp4', 'HEVC · ' + L('TO OPTIMISE', 'À OPTIMISER'), 1], ['PUB_PARTENAIRE_2997.mp4', 'H264 · 1080p29.97 · 00:06', 1]];
+    const th = (k) => `background-image:url(${PL_ASSET}thumbs.jpg);background-position:${(k / 11 * 100).toFixed(2)}% 0`;
+    const CUES = [['A01', '01_OUVERTURE_GALA_v3', 'H264', '00:45', 'Image'], ['A02', '02_VT_FILM_MARQUE_MASTER', 'H264', '01:35', 'Image'], ['A03', '03_VT_BILAN_2026_v2', 'H264', '02:10', 'Image'], ['A04', '04_STING_NOMINES', 'H264', '00:04', L('↓ Follow', '↓ Enchaîne'), 1], ['A05', '05_LOOP_REMISE_PRIX_HAP', 'HAP', '00:12', L('↻ Loop', '↻ Boucle'), 1], ['A06', '06_FOND_SCENE_PARTENAIRES', 'PNG', '∞', 'Image'], ['A07', '07_AFTERMOVIE_2025', 'H264', '00:15', 'Image']];
+    const cueRow = (c, j) => `<div class="plq-cue${c[5] ? ' grp' : ''}" data-j="${j}"><span class="plq-n">${c[0]}</span><span class="plq-st"><b></b><small>${c[2] === 'PNG' ? 'PNG · IMAGE' : c[2] + ' · 1080p25'}</small></span><span class="plq-cn"><b>${c[1]}</b>${c[5] ? `<small>↳ ${L('Awards', 'Remise des prix')}</small>` : ''}</span><span class="plq-end">${c[4]}</span><span class="plq-d">${c[3]}</span><span class="plq-left"></span></div>`;
+    const wave = () => { let d = ''; for (let x = 0; x < 400; x++) { const a = 2 + 7 * Math.abs(Math.sin(x * 0.7) * Math.sin(x * 0.045 + 1) * (0.5 + 0.5 * Math.sin(x * 0.013))); d += `<rect x="${x * 2}" y="${12 - a}" width="1" height="${a * 2}"/>`; } return `<svg viewBox="0 0 800 24" preserveAspectRatio="none">${d}</svg>`; };
+    const root = h(`<div class="mk plq">
+      <div class="plq-top"><span class="plq-logo">▶</span><b>VBS<i>.</i><span>PLAYER</span></b><span class="plq-show">Gala Lyon 2026 ▾</span><em>1080p25</em><span class="pcx-sp"></span><span class="plq-g">● TIMELINE</span><span class="plq-g">● API</span><span>▣ Direct</span><span>Zones</span><span>◑</span><span class="plq-ok">● ${L('SYSTEM OK', 'SYSTÈME OK')}</span><span>🔔</span><span>⚙</span><span>${doc.lang === 'fr' ? 'FR' : 'EN'}</span><b class="plq-clk">00:00:00</b></div>
+      <div class="plq-tr">
+        <div class="plq-go"><b>GO</b><small class="plq-gos"></small></div><div class="plq-cut">CUT</div>
+        <div class="plq-air"><div class="plq-l1"><span class="plq-tag r">${L('ON AIR', 'ANTENNE')}</span><span class="plq-id plq-an"></span><b class="plq-at"></b></div><div class="plq-l2"><b class="plq-rem"></b><span class="plq-pos"></span><span>${L('then stop · hold', 'puis stop · image')}</span></div><i class="plq-prog"><i></i></i></div>
+        <div class="plq-pp">⏸ ■</div>
+        <div class="plq-sb"><div class="plq-l1"><span class="plq-tag g">STANDBY</span><span class="plq-id plq-sn"></span><b class="plq-st2"></b></div><div class="plq-l2"><b class="plq-sd"></b><span class="plq-ready">${L('Ready', 'Prête')}</span></div><small class="plq-blk"></small></div>
+        <div class="plq-opts"><small>TRANSITION</small><div class="plq-seg"><span class="on">MIX</span><span>FADE</span></div><span class="plq-k">− 0,5 s +</span><small>${L('OUTPUT SAFETY', 'SÉCURITÉ SORTIE')}</small><div class="plq-btns"><span>${L('MUTE', 'MUET')}</span><span>${L('BLACK', 'NOIR')}</span><span>${L('TEST', 'MIRE')}</span><span class="g">${L('OUTPUT ON', 'SORTIE ON')}</span></div></div>
+        <div class="plq-mode"><span>${L('EDIT', 'ÉDITION')}</span><span class="on">🔒 ${L('LIVE', 'DIRECT')}</span></div></div>
+      <div class="plq-body">
+        <div class="plq-p plq-lib"><div class="plq-tabs"><b>${L('Library', 'Librairie')}</b><span>Playlists</span></div>
+          <div class="plq-row"><small class="plq-cap">${L('MEDIA', 'MÉDIAS')} 12</small><span class="plq-sp"></span><span class="plq-b">+ ${L('Slideshow', 'Diaporama')}</span><span class="plq-b">+ Composition</span></div><div class="plq-row"><span class="plq-sp"></span><span class="plq-b">+ NDI</span><span class="plq-b w">${L('Import…', 'Importer…')}</span></div>
+          <div class="plq-search">${L('Search media…', 'Rechercher un média…')}</div>
+          <div class="plq-f"><span class="on">${L('All', 'Tous')}</span><span>${L('Video', 'Vidéo')}</span><span>Image</span><span>${L('Virtual', 'Virtuels')}</span><span>${L('Unused', 'Inutilisés')}</span></div>
+          <div class="plq-f"><span class="on">${L('All states', 'Tous états')}</span><span>${L('Ready', 'Prêt')}</span><span>${L('To optimise', 'À optimiser')}</span><span>${L('Missing', 'Manquant')}</span></div>
+          <div class="plq-row"><small>12 ${L('media', 'médias')} · 05:42</small><span class="plq-sp"></span><span class="plq-f2"><b>${L('List', 'Liste')}</b><span>${L('Grid', 'Grille')}</span></span></div>
+          ${MED.map((m, k) => `<div class="plq-med"><i style="${th(k)}"></i><div><b>${m[0]}</b><small${m[2] ? ' class="o"' : ''}>${m[1]}</small></div><span>+</span></div>`).join('')}</div>
+        <div class="plq-p plq-run"><div class="plq-tabs"><b>${L('Running order', 'Conduite')}</b></div>
+          <div class="plq-row"><small>${L('Local playlists', 'Playlists locales')} › <b>${L('Running order', 'Conduite')}</b> ▾</small><span class="plq-sp"></span><small>${L('Linear running order · 7 cues · 05:01', 'Conduite linéaire · 7 cues · 05:01')}</small></div>
+          <div class="plq-row plq-pin"><small>${L('PINNED', 'ÉPINGLÉES')}</small><span class="on">${L('Running order', 'Conduite')}</span><span>Jingles</span><span>${L('Holding', 'Attente')}</span><span class="plq-sp"></span><small><i class="r">●</i> ${L('On air', 'Antenne')}</small><small>${L('Auto-follow', 'Enchaînement auto')} <i class="tg"></i></small><small>${L('Follow', 'Suivre')} <i class="tg on"></i></small></div>
+          <div class="plq-th"><span>N°</span><span>${L('STATE', 'ÉTAT')}</span><span>CUE</span><span>${L('END', 'FIN')}</span><span>${L('DURATION', 'DURÉE')}</span><span>${L('LEFT', 'RESTANT')}</span></div>
+          ${CUES.slice(0, 3).map(cueRow).join('')}
+          <div class="plq-group"><span>⌄</span><span>●</span><b>NEXT</b><small>${L('GROUP', 'GROUPE')}</small><span>${L('Awards', 'Remise des prix')}</span><span class="plq-chip">2 cues</span><span class="plq-sp"></span><small>${L('END Auto', 'FIN Auto')} ⌄</small></div>
+          ${CUES.slice(3).map((c, j) => cueRow(c, j + 3)).join('')}</div>
+        <div class="plq-p plq-insp"><div class="plq-tabs"><b>${L('Inspector', 'Inspecteur')}</b><span>Presets</span><span>Graphics</span><span>${L('Schedules', 'Horaires')}</span></div>
+          <div class="plq-tabs sm"><b>${L('Playback', 'Lecture')}</b><span>Audio</span><span>${L('Geometry', 'Géométrie')}</span><span>${L('Overlay', 'Habillage')}</span><span>${L('File', 'Fichier')}</span></div>
+          <div class="plq-lock">● ${L('Editing locked during the show — unlock at the top to change.', 'Édition verrouillée pendant le direct — déverrouille en haut pour modifier.')}</div>
+          <small class="plq-cap">${L('SELECTED CUE', 'CUE SÉLECTIONNÉE')}</small><b class="plq-sel"></b><small class="plq-mono plq-self"></small>
+          <small class="plq-cap">${L('AT THE END OF THE MEDIA', 'À LA FIN DU MÉDIA')}</small><div class="plq-f dim"><span class="on">Image</span><span>${L('Black', 'Noir')}</span><span>${L('Loop', 'Boucle')}</span><span>${L('Follow', 'Enchaîne')}</span></div>
+          <div class="plq-kv"><small>${L('START', 'DÉPART')}</small><span class="plq-in">${L('Media start (IN)', 'Début du média (IN)')}</span></div>
+          <div class="plq-kv"><small>IN</small><span class="plq-in plq-mono">00:00.00</span></div><div class="plq-kv"><small>OUT</small><span class="plq-in plq-mono plq-out">02:10.00</span></div>
+          <small class="plq-cap">NOTES</small><div class="plq-notes">${L('Free text: instructions, cue, stage contact…', 'Texte libre : consignes, top, contact plateau…')}</div><small class="plq-cap">ACTIONS</small></div>
+        <div class="plq-mons">
+          <div class="plq-p plq-pgm"><div class="plq-mh"><span class="plq-tag r">PGM</span><span class="plq-id plq-pn"></span><b class="plq-pt"></b></div><div class="plq-screen"><div class="plq-img a"></div><div class="plq-img b"></div><i class="plq-vu"><i></i><i></i></i></div><div class="plq-row"><small class="plq-mono plq-ppos"></small><span class="plq-sp"></span><small class="plq-pblk"></small></div><i class="plq-prog"><i class="plq-pprog"></i></i></div>
+          <div class="plq-p plq-sbc"><div class="plq-mh"><span class="plq-tag g">STANDBY</span><span class="plq-id plq-sbn"></span><span class="plq-sp"></span><small>${L('Running order', 'Conduite')}</small></div><div class="plq-sbr"><div class="plq-sbi"></div><div><b class="plq-sbt"></b><small class="g">${L('Analysed · preloaded · ready', 'Analysée · préchargée · prête')}</small><small class="plq-sbd"></small></div><span class="plq-b">${L('Clear', 'Vider')}</span></div></div>
+          <div class="plq-p plq-pvw"><div class="plq-mh"><span class="plq-tag w">PVW</span><b>03_VT_BILAN_2026_v2</b><span class="plq-sp"></span><b class="plq-mono">02:10</b></div><div class="plq-screen sm" style="background:url(${PL_ASSET}ocean.jpg) center/cover"></div>
+            <div class="plq-ctl">${['▶', '■', '⇤IN', '-10', '-1', '+1', '+10', 'OUT⇥'].map((x) => `<span>${x}</span>`).join('')}</div><div class="plq-ctl">${['IN ← PVW', 'OUT ← PVW', 'ONCE', L('Clear', 'Vider'), L('PVW SOUND OFF', 'SON PVW COUPÉ'), L('PVW OUT', 'SORTIE PVW')].map((x) => `<span>${x}</span>`).join('')}</div></div>
+        </div>
+        <div class="plq-p plq-wave"><div class="plq-tabs"><b>${L('Waveform', 'Forme d’onde')}</b></div><div class="plq-wv"><span class="plq-f"><span class="on">PVW</span><span>PGM</span></span><div class="plq-wf">${wave()}<span class="plq-mk" style="left:30%">${L('Figures', 'Chiffres')}</span><span class="plq-mk" style="left:74%">Conclusion</span><i class="plq-wph"></i></div><small class="plq-mono plq-wt"></small></div></div>
+      </div></div>`);
+    el.appendChild(root);
+    const q = (s) => root.querySelector(s);
+    const rows = [...root.querySelectorAll('.plq-cue')], ia = q('.plq-img.a'), ib = q('.plq-img.b'), go = q('.plq-go');
+    ia.style.backgroundImage = `url(${PL_ASSET}mountain.jpg)`; ib.style.backgroundImage = `url(${PL_ASSET}ocean.jpg)`;
+    // two states: A02 on air (A03 in STANDBY), then GO → A03 on air (A04 in STANDBY)
+    const ST = [{ air: 1, dur: 95, from: 60 }, { air: 2, dur: 130, from: 130 }];
+    const ON = 7; let cur = -1;
+    const mm = (s) => pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+    return (t) => {
+      const si = Math.floor(t / ON) % 2, k = t % ON, s = ST[si], A = CUES[s.air], S = CUES[s.air + 1];
+      if (si !== cur) {
+        cur = si;
+        ia.classList.toggle('on', si === 0); ib.classList.toggle('on', si === 1);
+        rows.forEach((r, j) => {
+          const stt = j < s.air ? ['played', L('PLAYED', 'JOUÉE')] : j === s.air ? ['air', L('ON AIR', 'ANTENNE')] : j === s.air + 1 ? ['sb', 'STANDBY'] : ['wait', L('WAITING', 'EN ATTENTE')];
+          r.classList.remove('played', 'air', 'sb', 'wait'); r.classList.add(stt[0]); r.querySelector('.plq-st b').textContent = stt[1];
+          r.querySelector('.plq-left').textContent = j === s.air + 1 ? L('READY', 'PRÊTE') : '';
+        });
+        q('.plq-an').textContent = A[0]; q('.plq-at').textContent = A[1]; q('.plq-pn').textContent = A[0]; q('.plq-pt').textContent = A[1];
+        q('.plq-sn').textContent = S[0]; q('.plq-st2').textContent = S[1]; q('.plq-sd').textContent = S[3];
+        q('.plq-sbn').textContent = S[0]; q('.plq-sbt').textContent = S[1]; q('.plq-sbd').textContent = S[3] + ' · ' + S[2] + ' · Stop · image';
+        q('.plq-sbi').style.cssText = si === 0 ? `background:url(${PL_ASSET}ocean.jpg) center/cover` : `background-image:url(${PL_ASSET}thumbs.jpg);background-size:${12 * 100}% 100%;background-position:${3 / 11 * 100}% 0`;
+        q('.plq-gos').textContent = S[0] + ' · MIX 0,5 s';
+        q('.plq-sel').textContent = S[0] + ' · ' + S[1]; q('.plq-self').textContent = S[1] + '.mp4 · ' + S[2] + ' · 1080p25'; q('.plq-out').textContent = S[3] + '.00';
+      }
+      const rem = Math.max(0, s.from - Math.floor(k)), pos = s.dur - rem;
+      q('.plq-rem').textContent = '-' + mm(rem); q('.plq-pos').textContent = mm(pos) + ' / ' + mm(s.dur);
+      q('.plq-prog>i').style.width = q('.plq-pprog').style.width = (pos / s.dur * 100) + '%';
+      q('.plq-blk').textContent = q('.plq-pblk').textContent = L('Block ends in ', 'Fin du bloc dans ') + mm(rem);
+      q('.plq-ppos').textContent = mm(pos) + ' / ' + mm(s.dur);
+      const ar = rows[s.air].querySelector('.plq-left'); ar.textContent = '-' + mm(rem);
+      q('.plq-wph').style.left = (pos / s.dur * 100) + '%'; q('.plq-wt').textContent = mm(pos);
+      go.classList.toggle('hit', k > ON - 0.35);
+      const lv = 0.55 + 0.35 * Math.abs(Math.sin(t * 5.3)), rv = 0.5 + 0.38 * Math.abs(Math.sin(t * 4.1 + 1));
+      const vu = root.querySelectorAll('.plq-vu>i'); vu[0].style.height = lv * 100 + '%'; vu[1].style.height = rv * 100 + '%';
+      const d = new Date(); q('.plq-clk').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    };
+  };
+
+  const MOCKS = { timer: mkTimer, powercue: mkPowerCue, timeline: mkTimeline, p2p: mkP2P, player: mkPlayer };
   const mounted = [];
   for (const el of document.querySelectorAll('.mock[data-mock]')) {
     const mk = MOCKS[el.dataset.mock]; if (!mk) continue;

@@ -4,184 +4,599 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Textes du site — VBS Tools</title>
+<title>Éditeur — VBS Tools</title>
 <link rel="icon" href="../assets/icons/vbs-tools.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;700&display=swap">
 <style>
-/* Text editor for getvbstools.com: pick a text in the page, change EN / FR, download textes.json, upload it to content/ on GitHub. */
-:root{color-scheme:dark;--bg:#05070e;--card:#0b0f1d;--line:rgba(160,180,255,.14);--line2:rgba(160,180,255,.26);--ink:#f5f7ff;--mut:#98a2c4;--blue:#4F8BFF;--red:#D23845;--ok:#2EE6C1;--mono:"Geist Mono",ui-monospace,monospace}
+/* Visual editor for getvbstools.com.
+   The page preview is rendered from a draft of content/site.json with the same renderer as the site (assets/render.js).
+   Click to edit in place, manage sections / software / settings in the side panel, publish to GitHub in one click. */
+:root{color-scheme:dark;--bg:#070a12;--bg2:#0b0f1d;--card:#0f1424;--line:rgba(160,180,255,.13);--line2:rgba(160,180,255,.26);--ink:#f2f4fb;--mut:#949ec0;--blue:#4F8BFF;--red:#e5484d;--ok:#2EE6C1;--warn:#FFB020;--mono:"Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:14px/1.5 Geist,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr}
+body{background:var(--bg);color:var(--ink);font:13.5px/1.45 Geist,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 button,select,input,textarea{font:inherit;color:inherit}
-header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-header h1{font-size:15px;margin:0 8px 0 0;font-weight:700}
-header h1 small{color:var(--mut);font-weight:500}
-.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
-.seg button{all:unset;cursor:pointer;padding:6px 12px;color:var(--mut);font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-select{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:#05070d}
+.brand{font-weight:800;letter-spacing:-.01em;margin-right:6px}
+.brand small{font-weight:500;color:var(--mut)}
+select,input[type=text],input[type=url],textarea{background:var(--card);border:1px solid var(--line2);border-radius:7px;padding:6px 9px;width:100%}
+header select{width:auto}
+textarea{resize:vertical;min-height:58px;line-height:1.4}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;flex:none}
+.seg button{all:unset;cursor:pointer;padding:5px 10px;color:var(--mut);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#05070e}
+.ib{all:unset;cursor:pointer;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:7px;border:1px solid var(--line2);color:var(--ink);font-weight:600}
+.ib:hover{border-color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.ib.danger{color:#ffb3b5}
 .sp{flex:1}
-.btn{cursor:pointer;border:1px solid var(--line2);background:transparent;border-radius:8px;padding:7px 14px;font-weight:600}
-.btn:hover{border-color:var(--ink)}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.warn{color:#ffb4b4}
-.badge{font:600 12px/1 var(--mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
-.badge.on{color:#FFB020;border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
-iframe{width:100%;height:100%;border:0;background:#05070e}
-aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.tabs{display:flex;border-bottom:1px solid var(--line)}
-.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent}
+.badge{font:600 11.5px/1 var(--mono);padding:6px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.badge.warn{color:var(--warn);border-color:rgba(255,176,32,.5)}
+.badge.ok{color:var(--ok);border-color:rgba(46,230,193,.5)}
+.badge.err{color:#ffb3b5;border-color:rgba(229,72,77,.6)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+.stage{position:relative;overflow:auto;background:#020308;display:flex;justify-content:center}
+iframe{border:0;width:100%;height:100%;background:#05070e;transition:width .25s}
+.stage.mobile iframe{width:390px;border-inline:1px solid var(--line2)}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg2)}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none}
+.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 4px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
-.pane{flex:1;overflow:auto;padding:16px;display:none}
+.pane{flex:1;overflow:auto;padding:14px;display:none}
 .pane.on{display:block}
-.empty{color:var(--mut);padding:24px 4px;line-height:1.6}
-label{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--mut);margin:16px 0 6px}
-textarea{width:100%;min-height:84px;resize:vertical;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:10px;line-height:1.45}
-textarea:focus{outline:2px solid var(--blue);border-color:transparent}
-.orig{font-size:12.5px;color:var(--mut);background:rgba(255,255,255,.03);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
-.orig b{color:#c3cae4;font-weight:600}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.chip{font:500 11.5px/1 var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 8px}
-.chip.mod{color:#FFB020;border-color:rgba(255,176,32,.45)}
-.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.search{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;margin-bottom:10px}
-.item{display:block;width:100%;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;color:#c9cfe8}
-.item:hover{background:rgba(79,139,255,.08)}
-.item small{display:block;color:var(--mut);font-size:12px}
-.item.mod{border-left:3px solid #FFB020;padding-left:8px}
-.help ol{padding-left:18px;line-height:1.7;color:#c9cfe8}
-.help code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
-.help p{color:var(--mut)}
-.toast{position:fixed;bottom:16px;left:16px;background:#12203f;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.on{opacity:1}
-@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:55vh 1fr}aside{border-left:0;border-top:1px solid var(--line)}}
+.hint{color:var(--mut);line-height:1.55}
+.hint b{color:var(--ink)}
+h4{margin:2px 0 10px;font-size:14px}
+h4 small{font-weight:500;color:var(--mut)}
+.f{margin:10px 0}
+.f>label,.lab{display:block;font:600 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.bi{display:grid;gap:6px}
+.bi div{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start}
+.bi span{font:700 10.5px/30px var(--mono);color:var(--mut);text-align:center;border:1px solid var(--line);border-radius:6px;height:30px}
+.bi textarea{min-height:34px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer}
+.group{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden}
+.group>.gh{display:flex;align-items:center;gap:6px;padding:7px 9px;background:rgba(255,255,255,.02);cursor:pointer}
+.group>.gh b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.group>.gh .ib{min-width:24px;height:24px;padding:0 5px;font-size:12px}
+.group>.gb{padding:2px 10px 8px;display:none}
+.group.open>.gb{display:block}
+.thumb{display:flex;gap:10px;align-items:center}
+.thumb img{width:84px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line2);background:#000}
+.color{display:flex;gap:6px;align-items:center}
+.color input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--line2);border-radius:6px;background:none}
+.plist .it{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer}
+.plist .it img{width:28px;height:28px;border-radius:7px}
+.plist .it b{flex:1}
+.plist .it.sel{border-color:var(--blue);background:rgba(79,139,255,.08)}
+.plist .it.off{opacity:.5}
+.addmenu{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.addmenu button{all:unset;cursor:pointer;border:1px solid var(--line2);border-radius:8px;padding:8px;text-align:center;font-weight:600}
+.addmenu button:hover{border-color:var(--blue);background:rgba(79,139,255,.08)}
+.sep{height:1px;background:var(--line);margin:14px 0}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:14px;max-width:520px;width:92vw;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog ol{padding-left:18px;line-height:1.65;color:#c9cfe8}
+dialog code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+.toast{position:fixed;left:14px;bottom:14px;max-width:420px;background:#101b36;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+@media(max-width:1000px){main{grid-template-columns:1fr;grid-template-rows:55vh 1fr}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <header>
-  <h1>VBS Tools <small>· textes du site</small></h1>
-  <select id="page" aria-label="Page">
-    <option value="../">Accueil</option><option value="../pixel2pixel/">Pixel2Pixel</option><option value="../powercue/">PowerCue</option><option value="../vbs-timer/">VBS Timer</option><option value="../vbs-timeline/">VBS Timeline</option><option value="../404.html">Page 404</option>
-  </select>
-  <div class="seg" role="group" aria-label="Langue de l’aperçu"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <span class="brand">VBS Tools <small>· éditeur</small></span>
+  <select id="page" aria-label="Page à modifier"></select>
+  <div class="seg" role="group" aria-label="Langue"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <div class="seg" role="group" aria-label="Écran"><button data-d="desk" aria-pressed="true" title="Ordinateur">▭</button><button data-d="mobile" aria-pressed="false" title="Mobile">▯</button></div>
+  <button class="ib" id="undo" title="Annuler (Ctrl+Z)">↶</button><button class="ib" id="redo" title="Rétablir (Ctrl+Maj+Z)">↷</button>
   <span class="sp"></span>
-  <span class="badge" id="count">0 modification</span>
-  <button class="btn" id="import">Importer…</button><input type="file" id="file" accept=".json,application/json" hidden>
-  <button class="btn warn" id="reset">Annuler mes modifs</button>
-  <button class="btn pri" id="dl">Télécharger textes.json</button>
+  <span class="badge" id="state">Chargement…</span>
+  <button class="ib" id="gh" title="Connexion GitHub">GitHub</button>
+  <button class="ib danger" id="discard" title="Revenir à la version en ligne">Tout annuler</button>
+  <button class="ib pri" id="publish">Publier</button>
 </header>
 <main>
-  <iframe id="view" title="Aperçu du site"></iframe>
+  <div class="stage" id="stage"><iframe id="view" title="Aperçu modifiable du site"></iframe></div>
   <aside>
-    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="edit">Modifier</button><button role="tab" aria-selected="false" data-t="list">Tous les textes</button><button role="tab" aria-selected="false" data-t="help">Publier</button></div>
-    <section class="pane on" id="p-edit"><p class="empty" id="none">Cliquez sur n’importe quel texte de la page pour le modifier.<br><br>Les liens et boutons ne s’ouvrent pas dans cet aperçu.</p>
-      <div id="form" hidden>
-        <div class="meta"><span class="chip" id="occ"></span><span class="chip" id="state"></span></div>
-        <label for="fr">FRANÇAIS</label><textarea id="fr"></textarea><div class="orig">Original : <b id="ofr"></b></div>
-        <label for="en">ENGLISH</label><textarea id="en"></textarea><div class="orig">Original: <b id="oen"></b></div>
-        <div class="row"><button class="btn" id="revert">Rétablir l’original</button></div>
-      </div></section>
-    <section class="pane" id="p-list"><input class="search" id="q" placeholder="Rechercher un texte…" aria-label="Rechercher"><div id="items"></div></section>
-    <section class="pane help" id="p-help">
-      <p>Vos modifications sont gardées dans ce navigateur tant que vous ne les publiez pas. Pour les mettre en ligne :</p>
-      <ol>
-        <li>Cliquez <b>Télécharger textes.json</b>.</li>
-        <li>Sur GitHub, ouvrez le dépôt <code>getvbstools</code> puis le dossier <code>content</code>.</li>
-        <li><b>Add file → Upload files</b>, déposez <code>textes.json</code> (il remplace l’ancien), puis <b>Commit changes</b>.</li>
-        <li>Le site est à jour en 1 à 2 minutes.</li>
-      </ol>
-      <p>Un même texte utilisé à plusieurs endroits (par exemple « Télécharger ») change partout d’un coup : le compteur « × N sur cette page » l’indique.</p>
-      <p>Pour revenir au texte d’origine, choisissez <b>Rétablir l’original</b> puis republiez le fichier.</p>
-      <p>Cette page ne publie rien toute seule : elle fabrique seulement le fichier.</p>
-    </section>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="el">Élément</button><button role="tab" aria-selected="false" data-t="sec">Sections</button><button role="tab" aria-selected="false" data-t="prod">Logiciels</button><button role="tab" aria-selected="false" data-t="site">Site</button>
+    </div>
+    <section class="pane on" id="p-el"><p class="hint">Cliquez sur un <b>texte</b> dans l’aperçu pour l’écrire directement (dans la langue choisie en haut), sur une <b>image</b> pour la remplacer, sur un <b>bouton</b> pour changer son lien.<br><br>Survolez une section pour la déplacer, la masquer, la dupliquer ou la supprimer.</p></section>
+    <section class="pane" id="p-sec"></section>
+    <section class="pane" id="p-prod"></section>
+    <section class="pane" id="p-site"></section>
   </aside>
 </main>
+<dialog id="ghdlg">
+  <h3 style="margin-top:0">Connexion GitHub</h3>
+  <p class="hint">Pour publier, l’éditeur a besoin d’une clé d’accès GitHub limitée au dépôt du site. Elle reste uniquement dans ce navigateur.</p>
+  <ol>
+    <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a>.</li>
+    <li>Nom : <code>Éditeur getvbstools</code>, expiration au choix.</li>
+    <li>Repository access : <b>Only select repositories</b> → <code>getvbstools</code>.</li>
+    <li>Permissions → Repository : <b>Contents : Read and write</b> et <b>Actions : Read-only</b>.</li>
+    <li>Generate token, copiez-le et collez-le ci-dessous.</li>
+  </ol>
+  <div class="f"><label for="tok">Clé (token)</label><input type="text" id="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+  <div class="f"><label for="repo">Dépôt</label><input type="text" id="repo" spellcheck="false"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="ib danger" id="ghout">Déconnecter</button><span class="sp"></span><button class="ib" id="ghcancel">Fermer</button><button class="ib pri" id="ghsave">Enregistrer</button></div>
+</dialog>
 <div class="toast" id="toast"></div>
-<script>
-(() => {
-  'use strict';
-  const $ = (s) => document.querySelector(s);
-  const view = $('#view'), KEY = 'vbs-textes-draft';
-  let published = {}, draft = {}, cur = null, list = [], lang = 'fr';
-  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch (_) {} count(); };
-  const same = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
-  const modified = () => [...new Set([...Object.keys(draft), ...Object.keys(published)])].filter((k) => !same(draft[k], published[k]));
-  const count = () => { const n = modified().length; const b = $('#count'); b.textContent = n + (n > 1 ? ' modifications non publiées' : n ? ' modification non publiée' : ' modification'); b.classList.toggle('on', n > 0); };
-  const send = (m) => view.contentWindow && view.contentWindow.postMessage(m, '*');
-  const push = () => send({ type: 'apply', ovr: draft });
-  const load = () => { view.src = $('#page').value + '?edit=1'; };
+<script type="module">
+import { renderPage, SECTION_TYPES, SECTION_NAMES, ICONS, newProduct } from '../assets/render.js';
 
-  fetch('../content/textes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((p) => {
-    published = p || {};
-    let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
-    draft = d || JSON.parse(JSON.stringify(published));
-    count(); load();
-  });
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const SITE_ROOT = new URL('../', location.href).href;
+const LS = { draft: 'vbs-ed-draft', base: 'vbs-ed-base', tok: 'vbs-ed-token', repo: 'vbs-ed-repo', uploads: 'vbs-ed-uploads' };
+const view = $('#view');
+let published = null, pubText = '', draft = null, pageId = 'home', lang = 'fr', sel = null, selSec = null, selProd = 0;
+let hist = [], fut = [], uploads = {}, typingTimer = null, scrollKeep = 0;
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const toast = (m, ms = 2600) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+try { lang = localStorage.getItem('vbs-lang') === 'en' ? 'en' : 'fr'; } catch (_) {}
 
-  addEventListener('message', (e) => {
-    if (e.source !== view.contentWindow) return;
-    const m = e.data || {};
-    if (m.type === 'ready') { list = m.list; push(); send({ type: 'lang', l: lang }); renderList(); cur = null; $('#form').hidden = true; $('#none').hidden = false; }
-    if (m.type === 'pick') pick(m);
-  });
+/* ---------- paths in site.json ---------- */
+const parts = (p) => p.split('.').map((x) => (/^\d+$/.test(x) ? +x : x));
+const get = (p, o = draft) => parts(p).reduce((a, k) => (a == null ? a : a[k]), o);
+const set = (p, v) => { const k = parts(p), last = k.pop(); const par = k.reduce((a, x) => a[x], draft); par[last] = v; };
+const parentOf = (p) => { const k = p.split('.'); const last = k.pop(); return { path: k.join('.'), key: /^\d+$/.test(last) ? +last : last }; };
+const isBi = (v) => v && typeof v === 'object' && !Array.isArray(v) && 'en' in v && Object.keys(v).every((k) => k === 'en' || k === 'fr');
+const isLink = (v) => v && typeof v === 'object' && 'url' in v && 'label' in v;
 
-  const pick = (m) => {
-    cur = m; tab('edit');
-    const d = draft[m.k] || {};
-    $('#fr').value = d.fr != null ? d.fr : m.ofr; $('#en').value = d.en != null ? d.en : m.oen;
-    $('#ofr').textContent = m.ofr; $('#oen').textContent = m.oen;
-    $('#occ').textContent = '× ' + m.n + ' sur cette page';
-    state(); $('#form').hidden = false; $('#none').hidden = true;
+/* ---------- history and saving ---------- */
+const snapshot = () => { hist.push(JSON.stringify(draft)); if (hist.length > 120) hist.shift(); fut = []; btnHist(); };
+const btnHist = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !fut.length; };
+const save = () => { try { localStorage.setItem(LS.draft, JSON.stringify(draft)); localStorage.setItem(LS.base, pubText); localStorage.setItem(LS.uploads, JSON.stringify(uploads)); } catch (e) { toast('Le navigateur n’a plus de place pour garder le brouillon (images trop lourdes ?)'); } status(); };
+const dirty = () => JSON.stringify(draft) !== pubText || Object.keys(uploads).length > 0;
+const status = (txt, cls) => { const b = $('#state'); if (txt) { b.textContent = txt; b.className = 'badge ' + (cls || ''); return; } const d = dirty(); b.textContent = d ? 'Modifications non publiées' : 'À jour avec le site'; b.className = 'badge ' + (d ? 'warn' : 'ok'); };
+const commit = (fn, rerender = true) => { snapshot(); fn(); save(); if (rerender) render(); refreshPanels(); };
+$('#undo').onclick = () => { if (!hist.length) return; fut.push(JSON.stringify(draft)); draft = JSON.parse(hist.pop()); save(); render(); refreshPanels(); btnHist(); };
+$('#redo').onclick = () => { if (!fut.length) return; hist.push(JSON.stringify(draft)); draft = JSON.parse(fut.pop()); save(); render(); refreshPanels(); btnHist(); };
+addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); (e.shiftKey ? $('#redo') : $('#undo')).click(); } });
+
+/* ---------- preview ---------- */
+const asset = (u) => uploads[u] || null;
+const pages = () => [['home', 'Accueil'], ...draft.products.map((p) => [p.id, p.name + (p.hidden ? ' (masqué)' : '')]), ['404', 'Page 404']];
+const fillPages = () => { $('#page').innerHTML = pages().map(([id, n]) => `<option value="${esc(id)}"${id === pageId ? ' selected' : ''}>${esc(n)}</option>`).join(''); };
+function render(keep = true) {
+  if (!pages().some(([id]) => id === pageId)) pageId = 'home';
+  if (keep) { try { scrollKeep = view.contentWindow ? view.contentWindow.scrollY : 0; } catch (_) {} } else scrollKeep = 0;
+  view.srcdoc = renderPage(draft, pageId, { edit: true, root: '', baseHref: SITE_ROOT, asset });
+  fillPages();
+}
+view.addEventListener('load', () => {
+  const d = view.contentDocument, w = view.contentWindow; if (!d || !d.body) return;
+  w.scrollTo(0, scrollKeep);
+  const st = d.createElement('style');
+  st.textContent = `[data-p]{cursor:text}[data-kind=image],[data-kind=link],[data-kind=prodbtn],[data-kind=url],[data-kind=icon]{cursor:pointer}
+  [data-p]:hover{outline:1px dashed rgba(79,139,255,.9);outline-offset:3px}
+  .ed-pick{outline:2px solid #4F8BFF!important;outline-offset:3px;background:rgba(79,139,255,.1)}
+  [contenteditable]{outline:2px solid #2EE6C1!important;outline-offset:3px;cursor:text}
+  .ed-sec{position:relative}.ed-sec:hover{box-shadow:inset 0 0 0 1px rgba(79,139,255,.35)}
+  .ed-sec.is-hidden{opacity:.35}.is-hidden{opacity:.45}
+  .ed-bar{position:absolute;top:8px;right:8px;z-index:60;display:none;gap:4px;align-items:center;background:#0b1222;border:1px solid #4F8BFF;border-radius:9px;padding:4px;font:600 12px Geist,sans-serif;color:#dfe6ff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .ed-sec:hover>.ed-bar,.ed-sec.ed-on>.ed-bar{display:flex}
+  .ed-bar span{padding:0 8px;white-space:nowrap}
+  .ed-bar button{all:unset;cursor:pointer;min-width:26px;height:26px;display:grid;place-items:center;border-radius:6px;padding:0 6px}
+  .ed-bar button:hover{background:#1b2a4d}
+  .rv{opacity:1!important;transform:none!important}
+  .nav{position:absolute!important}`;
+  d.head.appendChild(st);
+  // section toolbars
+  for (const s of $$('.ed-sec', d)) {
+    const sp = s.dataset.sec, i = +sp.split('.').pop(), arr = get(parentOf(sp).path), sec = arr[i];
+    const bar = d.createElement('div'); bar.className = 'ed-bar';
+    bar.innerHTML = `<span>${esc(SECTION_NAMES[sec.type] || sec.type)}</span><button data-a="up" title="Monter">↑</button><button data-a="down" title="Descendre">↓</button><button data-a="hide" title="${sec.hidden ? 'Afficher' : 'Masquer'}">${sec.hidden ? '◌' : '◉'}</button><button data-a="dup" title="Dupliquer">⧉</button><button data-a="del" title="Supprimer">🗑</button><button data-a="add" title="Ajouter une section après">＋</button><button data-a="edit" title="Réglages de la section">⚙</button>`;
+    bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); secAction(sp, b.dataset.a); });
+    s.prepend(bar);
+  }
+  if (selSec) { const s = d.querySelector(`[data-sec="${selSec}"]`); if (s) s.classList.add('ed-on'); }
+  d.addEventListener('click', onPreviewClick, true);
+  d.addEventListener('submit', (e) => e.preventDefault(), true);
+  // keep the preview language in step with the editor
+  const lb = d.querySelector(`.lang button[data-l="${lang}"]`); if (lb && lb.getAttribute('aria-pressed') !== 'true') lb.click();
+  for (const b of $$('.lang button', d)) b.addEventListener('click', () => setLang(b.dataset.l, false));
+  if (sel) markPicked(sel);
+});
+
+function onPreviewClick(e) {
+  const d = view.contentDocument;
+  if (e.target.closest('.ed-bar') || e.target.closest('.lang')) return;
+  const a = e.target.closest('a,summary,button'); if (a) e.preventDefault();
+  const el = e.target.closest('[data-p]'); if (!el) return;
+  e.stopPropagation();
+  const kind = el.dataset.kind || 'text';
+  if (kind === 'text' || kind === 'plain') { startInline(el); }
+  const pb = el.parentElement && el.parentElement.closest('[data-kind=prodbtn]');
+  if (pb && kind === 'text') pick(pb.dataset.p, 'prodbtn', pb); else pick(el.dataset.p, kind, el);
+  const sec = el.closest('.ed-sec'); selSec = sec ? sec.dataset.sec : null;
+  $$('.ed-on', d).forEach((x) => x.classList.remove('ed-on')); if (sec) sec.classList.add('ed-on');
+}
+function markPicked(path) {
+  const d = view.contentDocument; if (!d) return;
+  $$('.ed-pick', d).forEach((x) => x.classList.remove('ed-pick'));
+  $$(`[data-p="${CSS.escape(path)}"]`, d).forEach((x) => x.classList.add('ed-pick'));
+}
+// in-place typing: the clicked element becomes editable, every copy of the same text follows
+function startInline(el) {
+  const d = view.contentDocument;
+  $$('[contenteditable]', d).forEach((x) => { if (x !== el) x.removeAttribute('contenteditable'); });
+  if (el.isContentEditable) return;
+  el.setAttribute('contenteditable', 'plaintext-only');
+  el.focus();
+  let started = false;
+  const path = el.dataset.p, plain = el.dataset.kind === 'plain';
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); el.blur(); } if (e.key === 'Escape') el.blur(); });
+  el.oninput = () => {
+    if (!started) { snapshot(); started = true; }
+    const txt = el.textContent;
+    if (plain) set(path, txt); else { const v = get(path) || { en: '', fr: '' }; v[lang] = txt; set(path, v); el.dataset[lang] = txt; }
+    for (const x of $$(`[data-p="${CSS.escape(path)}"]`, d)) if (x !== el) { x.textContent = txt; if (!plain) x.dataset[lang] = txt; }
+    clearTimeout(typingTimer); typingTimer = setTimeout(save, 400);
+    syncFields(path);
   };
-  const state = () => { if (!cur) return; const mod = !!draft[cur.k]; const s = $('#state'); s.textContent = mod ? 'modifié' : 'original'; s.classList.toggle('mod', mod); };
-  const edit = () => {
-    if (!cur) return;
-    const fr = $('#fr').value, en = $('#en').value;
-    if (fr === cur.ofr && en === cur.oen) delete draft[cur.k]; else draft[cur.k] = { fr, en, src: cur.oen };
-    save(); push(); state(); renderList();
-  };
-  $('#fr').addEventListener('input', edit); $('#en').addEventListener('input', edit);
-  $('#revert').addEventListener('click', () => { if (!cur) return; delete draft[cur.k]; save(); push(); pick(cur); renderList(); });
+  el.onblur = () => { el.removeAttribute('contenteditable'); save(); if (plain && /^products\.\d+\.name$/.test(path)) fillPages(); };
+}
+function setLang(l, push = true) {
+  lang = l; try { localStorage.setItem('vbs-lang', l); } catch (_) {}
+  $$('header .seg button[data-l]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  if (push) { const b = view.contentDocument && view.contentDocument.querySelector(`.lang button[data-l="${l}"]`); if (b) b.click(); }
+}
+$$('header .seg button[data-l]').forEach((b) => (b.onclick = () => setLang(b.dataset.l)));
+$$('header .seg button[data-d]').forEach((b) => (b.onclick = () => { $$('header .seg button[data-d]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#stage').classList.toggle('mobile', b.dataset.d === 'mobile'); }));
+$('#page').onchange = () => { pageId = $('#page').value; sel = null; selSec = null; render(false); refreshPanels(); };
 
-  const renderList = () => {
-    const q = $('#q').value.trim().toLowerCase();
-    $('#items').innerHTML = '';
-    for (const it of list) {
-      const d = draft[it.k] || {}, fr = d.fr != null ? d.fr : it.ofr, en = d.en != null ? d.en : it.oen;
-      if (q && !(fr + ' ' + en).toLowerCase().includes(q)) continue;
-      const b = document.createElement('button'); b.className = 'item' + (draft[it.k] ? ' mod' : '');
-      b.textContent = fr; const s = document.createElement('small'); s.textContent = en; b.appendChild(s);
-      b.addEventListener('click', () => send({ type: 'reveal', k: it.k }));
-      $('#items').appendChild(b);
+/* ---------- section actions (toolbar in the preview and Sections tab) ---------- */
+function secAction(sp, a) {
+  const { path, key: i } = parentOf(sp), arr = get(path);
+  if (a === 'edit') { selSec = sp; tab('sec'); paneSections(); return; }
+  if (a === 'add') { selSec = sp; tab('sec'); paneSections(i + 1); return; }
+  if (a === 'del' && !confirm('Supprimer cette section ? (Annuler avec ↶)')) return;
+  commit(() => {
+    if (a === 'up' && i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; selSec = `${path}.${i - 1}`; }
+    if (a === 'down' && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; selSec = `${path}.${i + 1}`; }
+    if (a === 'hide') arr[i].hidden = !arr[i].hidden;
+    if (a === 'dup') { arr.splice(i + 1, 0, clone(arr[i])); selSec = `${path}.${i + 1}`; }
+    if (a === 'del') { arr.splice(i, 1); selSec = null; }
+  });
+}
+const pagePath = () => (pageId === 'home' ? 'home' : `products.${draft.products.findIndex((p) => p.id === pageId)}.page`);
+
+/* ---------- generic form for any value of site.json ---------- */
+const NAMES = { instagram: 'Lien Instagram', instagram_label: 'Texte Instagram', facebook: 'Lien Facebook', github: 'Lien GitHub', vbs_url: 'Lien du site Video Bridge Solutions', vbs_label: 'Texte du site Video Bridge Solutions', copyright: 'Copyright', en: 'EN', fr: 'FR', label: 'Texte', url: 'Lien', style: 'Style du bouton', icon: 'Icône', title: 'Titre', title1: 'Titre', title2: 'Titre (en couleur)', lead: 'Introduction', eyebrow: 'Sur-titre', text: 'Texte', items: 'Éléments', buttons: 'Boutons', image: 'Image', alt: 'Description de l’image', caption: 'Légende', captions: 'Légendes', tag: 'Étiquette', ticks: 'Points', rows: 'Lignes', shapes: 'Afficher les formes de dalles', plans: 'Formules', name: 'Nom', amount: 'Prix', small: 'Petit texte', ribbon: 'Bandeau', highlight: 'Mise en avant', button: 'Bouton', note: 'Note', note_link: 'Lien de la note', cards: 'Cartes', q: 'Question', a: 'Réponse', num: 'Numéro', pro: 'Badge Pro', anchor: 'Ancre (#lien)', hidden: 'Masqué', cover: 'Mur LED animé en fond', reel: 'Écran qui fait défiler les logiciels', value: 'Valeur', kick: 'Catégorie', punch: 'Accroche', desc: 'Description', pts: 'Points clés', stats: 'Chiffres clés', v: 'Chiffre', l: 'Libellé', plat: 'Plateformes', download: 'Lien de téléchargement (vide = bouton « Demander l’accès »)', access_url: 'Lien du bouton « Demander l’accès » (vide = lien par défaut du site)', buy: 'Boutons d’achat', status: 'Statut', mock: 'Aperçu animé', ac: 'Couleur 1', ac2: 'Couleur 2', id: 'Adresse de la page', product_actions: 'Boutons du logiciel (télécharger / acheter)', label_: '' };
+const SELECTS = {
+  style: [['pri', 'Blanc (principal)'], ['ghost', 'Contour'], ['red', 'Rouge (achat)'], ['link', 'Lien texte']],
+  status: [['available', 'Disponible'], ['beta', 'Bêta'], ['alpha', 'Alpha'], ['soon', 'Bientôt']],
+  mock: [['p2p', 'Pixel2Pixel (animé)'], ['powercue', 'PowerCue (animé)'], ['timer', 'VBS Timer (animé)'], ['timeline', 'VBS Timeline (animé)'], ['player', 'VBS Player (animé)'], ['image', 'Image fixe']],
+  licon: [['', 'Aucune'], ['dl', 'Téléchargement (avant)'], ['arr', 'Flèche (après)']],
+};
+const DEFAULTS = { note: () => ({ text: { en: '', fr: '' }, value: '' }), small: () => ({ en: '', fr: '' }), ribbon: () => ({ en: '', fr: '' }), caption: () => ({ en: '', fr: '' }), note_link: () => ({ label: { en: 'Link', fr: 'Lien' }, url: '#', style: 'link', icon: '' }), lead: () => ({ en: '', fr: '' }), nav: () => [] };
+const IMAGE_KEYS = new Set(['image', 'icon']);
+const summary = (v) => { if (v == null) return '—'; if (typeof v !== 'object') return String(v); if (isBi(v)) return v[lang] || v.en || '—'; for (const k of ['label', 'title', 'name', 'q', 'tag', 'v', 'text']) if (v[k]) return summary(v[k]); return '…'; };
+
+function field(path, key, opts = {}) {
+  const v = get(path), wrap = document.createElement('div'); wrap.className = 'f';
+  const lab = opts.label != null ? opts.label : NAMES[key] != null ? NAMES[key] : key;
+  const head = lab ? `<label>${esc(lab)}</label>` : '';
+  const parentIsLink = isLink(get(parentOf(path).path));
+  if (v === null || v === undefined) {
+    if (!DEFAULTS[key]) return null;
+    wrap.innerHTML = `${head}<button class="ib">＋ Ajouter</button>`;
+    wrap.querySelector('button').onclick = () => commit(() => set(path, DEFAULTS[key]()));
+    return wrap;
+  }
+  if (isBi(v)) {
+    wrap.innerHTML = `${head}<div class="bi"><div><span>FR</span><textarea rows="1" data-l="fr"></textarea></div><div><span>EN</span><textarea rows="1" data-l="en"></textarea></div></div>`;
+    for (const ta of $$('textarea', wrap)) {
+      ta.value = v[ta.dataset.l] != null ? v[ta.dataset.l] : ''; ta.dataset.path = path; autoGrow(ta);
+      ta.addEventListener('focus', () => snapshot(), { once: false });
+      ta.oninput = () => { const o = get(path); o[ta.dataset.l] = ta.value; autoGrow(ta); liveText(path); clearTimeout(typingTimer); typingTimer = setTimeout(save, 400); };
+      ta.onchange = () => save();
     }
+    if (opts.optional) addRemove(wrap, path);
+    return wrap;
+  }
+  if (typeof v === 'boolean') {
+    wrap.innerHTML = `<label class="chk" style="text-transform:none;letter-spacing:0;font:inherit;color:inherit"><input type="checkbox"${v ? ' checked' : ''}> ${esc(lab)}</label>`;
+    wrap.querySelector('input').onchange = (e) => commit(() => set(path, e.target.checked));
+    return wrap;
+  }
+  if (typeof v === 'string' || typeof v === 'number') {
+    let sel = null;
+    if (key === 'style') sel = SELECTS.style; else if (key === 'status') sel = SELECTS.status; else if (key === 'mock') sel = SELECTS.mock;
+    else if (key === 'icon' && parentIsLink) sel = SELECTS.licon;
+    else if (key === 'icon' && !/^products\.\d+\.icon$/.test(path)) sel = Object.keys(ICONS).map((k) => [k, k]);
+    if (sel) {
+      wrap.innerHTML = `${head}<select>${sel.map(([k, n]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+      wrap.querySelector('select').onchange = (e) => commit(() => set(path, e.target.value));
+      return wrap;
+    }
+    if (key === 'ac' || key === 'ac2') {
+      wrap.innerHTML = `${head}<div class="color"><input type="color" value="${esc(v)}"><input type="text" value="${esc(v)}"></div>`;
+      const [c, t] = $$('input', wrap);
+      c.oninput = () => { t.value = c.value; }; c.onchange = () => commit(() => set(path, c.value));
+      t.onchange = () => commit(() => set(path, t.value));
+      return wrap;
+    }
+    if (IMAGE_KEYS.has(key)) { wrap.innerHTML = head; wrap.appendChild(imagePicker(path)); return wrap; }
+    const long = String(v).length > 60;
+    wrap.innerHTML = `${head}${long ? '<textarea></textarea>' : `<input type="text">`}`;
+    const inp = wrap.querySelector('input,textarea'); inp.value = v; inp.dataset.path = path;
+    inp.onfocus = () => snapshot();
+    inp.oninput = () => { set(path, inp.value); liveText(path); clearTimeout(typingTimer); typingTimer = setTimeout(save, 400); };
+    inp.onchange = () => { save(); if (key === 'url' || key === 'download' || key === 'access_url' || key === 'id' || key === 'anchor') render(); if (key === 'id') { pageId = 'home'; render(); refreshPanels(); } };
+    if (key === 'id') wrap.insertAdjacentHTML('beforeend', '<p class="hint" style="margin:4px 0 0">getvbstools.com/<b>' + esc(v) + '</b>/ — lettres, chiffres et tirets.</p>');
+    return wrap;
+  }
+  if (Array.isArray(v)) {
+    wrap.innerHTML = head;
+    v.forEach((it, j) => wrap.appendChild(itemGroup(`${path}.${j}`, it, j, v.length)));
+    const add = document.createElement('button'); add.className = 'ib'; add.textContent = '＋ Ajouter';
+    add.onclick = () => commit(() => { const a = get(path); a.push(a.length ? clone(a[a.length - 1]) : (key === 'buttons' || key === 'buy' || key === 'nav' ? { label: { en: 'Button', fr: 'Bouton' }, url: '#', style: 'pri', icon: '' } : { en: '', fr: '' })); });
+    wrap.appendChild(add);
+    return wrap;
+  }
+  if (typeof v === 'object') {
+    wrap.innerHTML = head;
+    const box = document.createElement('div'); box.style.cssText = 'border-left:2px solid var(--line);padding-left:10px';
+    for (const k of Object.keys(v)) { if (k === 'type' || k === 'src') continue; const f = field(`${path}.${k}`, k, { optional: true }); if (f) box.appendChild(f); }
+    if (opts.optional && DEFAULTS[key]) addRemove(box, path);
+    wrap.appendChild(box);
+    return wrap;
+  }
+  return null;
+}
+function addRemove(el, path) { const b = document.createElement('button'); b.className = 'ib danger'; b.style.marginTop = '6px'; b.textContent = 'Retirer'; b.onclick = () => commit(() => set(path, null)); el.appendChild(b); }
+function itemGroup(path, it, j, n) {
+  const g = document.createElement('div'); g.className = 'group';
+  g.innerHTML = `<div class="gh"><b>${esc(summary(it))}</b><button class="ib" data-a="up" title="Monter"${j ? '' : ' disabled'}>↑</button><button class="ib" data-a="down" title="Descendre"${j < n - 1 ? '' : ' disabled'}>↓</button><button class="ib" data-a="dup" title="Dupliquer">⧉</button><button class="ib danger" data-a="del" title="Supprimer">✕</button></div><div class="gb"></div>`;
+  const body = g.querySelector('.gb');
+  const fill = () => { body.innerHTML = ''; if (it && typeof it === 'object' && !isBi(it)) { for (const k of Object.keys(it)) { if (k === 'type' || k === 'src') continue; const f = field(`${path}.${k}`, k, { optional: true }); if (f) body.appendChild(f); } } else { const f = field(path, '', { label: '' }); if (f) body.appendChild(f); } };
+  g.querySelector('.gh').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b) { e.stopPropagation(); const { path: ap, key: i } = parentOf(path); return commit(() => { const a = get(ap); if (b.dataset.a === 'up') [a[i - 1], a[i]] = [a[i], a[i - 1]]; if (b.dataset.a === 'down') [a[i + 1], a[i]] = [a[i], a[i + 1]]; if (b.dataset.a === 'dup') a.splice(i + 1, 0, clone(a[i])); if (b.dataset.a === 'del') a.splice(i, 1); }); }
+    g.classList.toggle('open'); if (g.classList.contains('open') && !body.childNodes.length) fill();
   };
-  $('#q').addEventListener('input', renderList);
+  return g;
+}
+const autoGrow = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.min(220, ta.scrollHeight + 2) + 'px'; };
+// a change in the panel shows at once in the preview
+function liveText(path) {
+  const d = view.contentDocument; if (!d) return;
+  const v = get(path);
+  for (const x of $$(`[data-p="${CSS.escape(path)}"]`, d)) {
+    if (isBi(v)) { x.dataset.en = v.en; x.dataset.fr = v.fr != null ? v.fr : v.en; x.textContent = (lang === 'fr' ? x.dataset.fr : v.en); }
+    else if (typeof v === 'string' && x.dataset.kind === 'plain') x.textContent = v;
+  }
+}
+// panel fields follow typing in the preview
+function syncFields(path) { for (const ta of $$(`#p-el [data-path="${CSS.escape(path)}"]`)) { const v = get(path); ta.value = isBi(v) ? (v[ta.dataset.l] || '') : v; } }
 
-  const tab = (t) => { document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t))); document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'p-' + t)); };
-  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => tab(b.dataset.t)));
-  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.l; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); send({ type: 'lang', l: lang }); }));
-  $('#page').addEventListener('change', load);
+/* ---------- images ---------- */
+function imagePicker(path) {
+  const v = get(path), box = document.createElement('div'); box.className = 'thumb';
+  box.innerHTML = `<img alt=""><div class="row" style="flex:1"><button class="ib">Remplacer…</button><input type="file" accept="image/*" hidden><span class="hint" style="font-size:11.5px;word-break:break-all"></span></div>`;
+  const im = box.querySelector('img'); im.src = uploads[v] || (/^(https?:|data:)/.test(v) ? v : SITE_ROOT + v);
+  box.querySelector('.hint').textContent = v;
+  const fi = box.querySelector('input'); box.querySelector('button').onclick = () => fi.click();
+  fi.onchange = async () => {
+    const f = fi.files[0]; if (!f) return;
+    const icon = /\.icon$/.test(path);
+    const data = await shrink(f, icon ? 512 : 2200, icon || /png|svg/i.test(f.type) ? 'image/png' : 'image/jpeg');
+    const ext = data.startsWith('data:image/png') ? 'png' : 'jpg';
+    const name = 'assets/uploads/' + Date.now().toString(36) + '-' + f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '.' + ext;
+    uploads[name] = data;
+    commit(() => set(path, name));
+    toast('Image prête — elle sera envoyée à la publication');
+  };
+  return box;
+}
+function shrink(file, max, type) {
+  return new Promise((ok, ko) => {
+    const r = new FileReader(); r.onerror = ko;
+    r.onload = () => { const im = new Image(); im.onerror = ko; im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL(type, 0.86)); }; im.src = r.result; };
+    r.readAsDataURL(file);
+  });
+}
 
-  $('#dl').addEventListener('click', () => {
-    const out = {}; Object.keys(draft).sort().forEach((k) => { out[k] = draft[k]; });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' }));
-    a.download = 'textes.json'; a.click(); URL.revokeObjectURL(a.href);
-    toast('textes.json téléchargé — déposez-le dans content/ sur GitHub');
+/* ---------- side panels ---------- */
+function pick(path, kind, el) {
+  sel = path; markPicked(path); tab('el');
+  const p = $('#p-el'); p.innerHTML = '';
+  // a text inside a button: edit the button
+  let target = path;
+  if (/\.label$/.test(path) && isLink(get(parentOf(path).path))) target = parentOf(path).path;
+  const val = get(target), key = String(parentOf(target).key);
+  const where = target.startsWith('labels.') ? 'Texte commun à tout le site' : target.startsWith('settings.') ? 'Réglage commun à tout le site' : /^products\.\d+\./.test(target) && !/\.page\./.test(target) ? `Logiciel ${draft.products[+target.split('.')[1]].name} — partout sur le site` : 'Cette section';
+  p.insertAdjacentHTML('beforeend', `<h4>${esc(isLink(val) ? 'Bouton / lien' : kind === 'image' ? 'Image' : kind === 'url' ? (NAMES[key] || 'Lien') : NAMES[key] || 'Texte')} <small>· ${esc(where)}</small></h4>`);
+  if (kind === 'prodbtn') {
+    const i = +target.split('.')[1], q = draft.products[i];
+    p.innerHTML = `<h4>Bouton principal <small>· ${esc(q.name)}</small></h4><p class="hint">Avec un lien de téléchargement, le bouton affiche « Télécharger ». Sans lien, il affiche « Demander l’accès » et mène au lien choisi ci-dessous.</p>`;
+    for (const k of ['download', 'access_url']) { const f = field(`products.${i}.${k}`, k); if (f) p.appendChild(f); }
+    p.insertAdjacentHTML('beforeend', '<div class="sep"></div><div class="lab">Texte du bouton (commun à tous les logiciels)</div>');
+    const lk = q.download ? (q.status === 'beta' ? 'download_beta' : 'download') : 'ask_access';
+    const f = field('labels.' + lk, lk, { label: q.download ? (q.status === 'beta' ? 'Télécharger la bêta' : 'Télécharger') : 'Demander l’accès' }); if (f) p.appendChild(f);
+    if (!q.download) { const g = field('settings.access_url', 'access_url', { label: 'Lien par défaut (tous les logiciels sans lien propre)' }); if (g) p.appendChild(g); }
+    return;
+  }
+  if (isLink(val)) { for (const k of ['label', 'url', 'style', 'icon']) { const f = field(`${target}.${k}`, k); if (f) p.appendChild(f); } }
+  else { const f = field(target, key, { label: kind === 'text' ? 'Texte' : kind === 'url' ? 'Lien' : undefined }); if (f) p.appendChild(f); }
+  if ((kind === 'text' || kind === 'plain') && !isLink(val)) p.insertAdjacentHTML('beforeend', `<p class="hint">Astuce : vous pouvez aussi écrire directement dans l’aperçu. Langue en cours : <b>${lang.toUpperCase()}</b>.</p>`);
+  // inside a list: move / duplicate / delete the item
+  const m = target.match(/^(.*)\.(\d+)(?:\.[a-z_0-9]+)*$/);
+  const listPath = (() => { const k = target.split('.'); for (let n = k.length - 1; n > 0; n--) if (/^\d+$/.test(k[n]) && Array.isArray(get(k.slice(0, n).join('.'))) && k[n - 1] !== 'sections' && k[n - 1] !== 'products') return [k.slice(0, n).join('.'), +k[n]]; return null; })();
+  if (listPath) {
+    const [lp, i] = listPath, arr = get(lp);
+    p.insertAdjacentHTML('beforeend', `<div class="sep"></div><div class="lab">Élément ${i + 1} / ${arr.length} de « ${esc(NAMES[lp.split('.').pop()] || lp.split('.').pop())} »</div>`);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<button class="ib" data-a="up"${i ? '' : ' disabled'}>↑ Monter</button><button class="ib" data-a="down"${i < arr.length - 1 ? '' : ' disabled'}>↓ Descendre</button><button class="ib" data-a="dup">⧉ Dupliquer</button><button class="ib danger" data-a="del">✕ Supprimer</button>`;
+    row.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; commit(() => { const a = get(lp); if (b.dataset.a === 'up') [a[i - 1], a[i]] = [a[i], a[i - 1]]; if (b.dataset.a === 'down') [a[i + 1], a[i]] = [a[i], a[i + 1]]; if (b.dataset.a === 'dup') a.splice(i + 1, 0, clone(a[i])); if (b.dataset.a === 'del') { a.splice(i, 1); sel = null; } }); if (sel) pick(sel, kind); };
+    p.appendChild(row);
+  }
+  const prodM = target.match(/^products\.(\d+)\./);
+  if (prodM && !/\.page\./.test(target)) { const b = document.createElement('button'); b.className = 'ib'; b.style.marginTop = '12px'; b.textContent = 'Tous les réglages de ce logiciel →'; b.onclick = () => { selProd = +prodM[1]; tab('prod'); paneProducts(); }; p.appendChild(b); }
+  if (selSec || el) { const b = document.createElement('button'); b.className = 'ib'; b.style.cssText = 'margin:12px 0 0 6px'; b.textContent = 'Réglages de la section →'; b.onclick = () => { tab('sec'); paneSections(); }; if ((el && el.closest('.ed-sec')) || selSec) p.appendChild(b); }
+}
+function paneSections(addAt) {
+  const p = $('#p-sec'); p.innerHTML = '';
+  if (pageId === '404') { p.innerHTML = '<p class="hint">La page 404 se modifie depuis l’onglet <b>Site</b> (textes communs) ou en cliquant sur ses textes.</p>'; return; }
+  const pp = pagePath(), secs = get(pp + '.sections');
+  p.insertAdjacentHTML('beforeend', `<h4>Sections de la page <small>· ${esc(pageId === 'home' ? 'Accueil' : draft.products.find((x) => x.id === pageId).name)}</small></h4>`);
+  secs.forEach((s, i) => {
+    const sp = `${pp}.sections.${i}`, g = document.createElement('div'); g.className = 'group' + (selSec === sp ? ' open' : '');
+    g.innerHTML = `<div class="gh"><b>${s.hidden ? '◌ ' : ''}${esc(SECTION_NAMES[s.type] || s.type)}</b><button class="ib" data-a="up" title="Monter"${i ? '' : ' disabled'}>↑</button><button class="ib" data-a="down" title="Descendre"${i < secs.length - 1 ? '' : ' disabled'}>↓</button><button class="ib" data-a="hide" title="${s.hidden ? 'Afficher' : 'Masquer'}">${s.hidden ? '◌' : '◉'}</button><button class="ib" data-a="dup" title="Dupliquer">⧉</button><button class="ib danger" data-a="del" title="Supprimer">✕</button></div><div class="gb"></div>`;
+    const body = g.querySelector('.gb');
+    const fill = () => { body.innerHTML = ''; const keys = Object.keys(s).filter((k) => k !== 'type'); if (!keys.length) body.innerHTML = '<p class="hint">Cette section se remplit toute seule avec les logiciels (onglet Logiciels).</p>'; for (const k of keys) { const f = field(`${sp}.${k}`, k, { optional: true }); if (f) body.appendChild(f); } if (s.type === 'product_hero' || s.type === 'cues' || s.type === 'rider') body.insertAdjacentHTML('beforeend', '<p class="hint">Le contenu vient de la fiche du logiciel (onglet Logiciels).</p>'); };
+    if (selSec === sp) fill();
+    g.querySelector('.gh').onclick = (e) => {
+      const b = e.target.closest('button'); if (b) { e.stopPropagation(); return secAction(sp, b.dataset.a); }
+      g.classList.toggle('open'); if (g.classList.contains('open')) { fill(); selSec = sp; const d = view.contentDocument; const el = d && d.querySelector(`[data-sec="${sp}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    };
+    p.appendChild(g);
   });
-  $('#import').addEventListener('click', () => $('#file').click());
-  $('#file').addEventListener('change', async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    try { draft = JSON.parse(await f.text()); save(); push(); renderList(); toast('Fichier importé'); } catch (_) { toast('Ce fichier n’est pas un textes.json valide'); }
-    e.target.value = '';
+  // add a section
+  const isHome = pageId === 'home';
+  const at = addAt != null ? addAt : secs.length;
+  p.insertAdjacentHTML('beforeend', `<div class="sep"></div><div class="lab">Ajouter une section ${addAt != null ? `(position ${at + 1})` : 'en bas de page'}</div>`);
+  const menu = document.createElement('div'); menu.className = 'addmenu';
+  for (const [k, def] of Object.entries(SECTION_TYPES)) {
+    if ((def.product && isHome) || (def.home && !isHome)) continue;
+    const b = document.createElement('button'); b.textContent = def.name;
+    b.onclick = () => { commit(() => get(pp + '.sections').splice(at, 0, def.make())); selSec = `${pp}.sections.${at}`; paneSections(); setTimeout(() => { const d = view.contentDocument; const el = d && d.querySelector(`[data-sec="${selSec}"]`); if (el) el.scrollIntoView({ block: 'start' }); }, 400); toast('Section ajoutée'); };
+    menu.appendChild(b);
+  }
+  p.appendChild(menu);
+  if (addAt != null) menu.scrollIntoView({ block: 'center' });
+}
+function paneProducts() {
+  const p = $('#p-prod'); p.innerHTML = '<h4>Logiciels <small>· ordre d’affichage sur le site</small></h4>';
+  const list = document.createElement('div'); list.className = 'plist';
+  draft.products.forEach((q, i) => {
+    const it = document.createElement('div'); it.className = 'it' + (i === selProd ? ' sel' : '') + (q.hidden ? ' off' : '');
+    it.innerHTML = `<img src="${esc(uploads[q.icon] || SITE_ROOT + q.icon)}" alt=""><b>${esc(q.name)}${q.hidden ? ' <small class="hint">(masqué)</small>' : ''}</b><button class="ib" data-a="up"${i ? '' : ' disabled'}>↑</button><button class="ib" data-a="down"${i < draft.products.length - 1 ? '' : ' disabled'}>↓</button><button class="ib" data-a="hide" title="${q.hidden ? 'Afficher' : 'Masquer'}">${q.hidden ? '◌' : '◉'}</button>`;
+    it.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b) { e.stopPropagation(); commit(() => { const a = draft.products; if (b.dataset.a === 'up') { [a[i - 1], a[i]] = [a[i], a[i - 1]]; selProd = i - 1; } if (b.dataset.a === 'down') { [a[i + 1], a[i]] = [a[i], a[i + 1]]; selProd = i + 1; } if (b.dataset.a === 'hide') a[i].hidden = !a[i].hidden; }); return; }
+      selProd = i; paneProducts();
+    };
+    list.appendChild(it);
   });
-  $('#reset').addEventListener('click', () => {
-    if (!modified().length) return toast('Aucune modification à annuler');
-    draft = JSON.parse(JSON.stringify(published)); save(); push(); renderList(); if (cur) pick(cur); toast('Modifications annulées');
-  });
+  p.appendChild(list);
+  const row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = '<button class="ib" data-a="add">＋ Nouveau logiciel</button><button class="ib" data-a="dup">⧉ Dupliquer</button><button class="ib danger" data-a="del">✕ Supprimer</button><button class="ib" data-a="open">Ouvrir sa page</button>';
+  row.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; const a = draft.products;
+    if (b.dataset.a === 'open') { pageId = a[selProd].id; render(false); refreshPanels(); return; }
+    if (b.dataset.a === 'del' && !confirm(`Supprimer ${a[selProd].name} et sa page ? (Annuler avec ↶)`)) return;
+    commit(() => {
+      if (b.dataset.a === 'add') { const n = newProduct(); let id = n.id, k = 2; while (a.some((x) => x.id === id)) id = n.id + '-' + k++; n.id = id; a.push(n); selProd = a.length - 1; toast('Nouveau logiciel ajouté (masqué tant que vous ne l’affichez pas)', 4000); }
+      if (b.dataset.a === 'dup') { const c = clone(a[selProd]); let id = c.id + '-copie', k = 2; while (a.some((x) => x.id === id)) id = c.id + '-copie-' + k++; c.id = id; c.name += ' (copie)'; c.hidden = true; a.splice(selProd + 1, 0, c); selProd++; }
+      if (b.dataset.a === 'del') { a.splice(selProd, 1); selProd = Math.max(0, selProd - 1); }
+    });
+  };
+  p.appendChild(row);
+  const q = draft.products[selProd]; if (!q) return;
+  p.insertAdjacentHTML('beforeend', `<div class="sep"></div><h4>${esc(q.name)}</h4>`);
+  const order = ['name', 'id', 'hidden', 'status', 'icon', 'mock', 'image', 'ac', 'ac2', 'kick', 'tag', 'punch', 'desc', 'pts', 'stats', 'plat', 'download', 'access_url', 'buy'];
+  for (const k of order) { if (k === 'image' && q.mock !== 'image') continue; const f = field(`products.${selProd}.${k}`, k); if (f) p.appendChild(f); }
+  p.insertAdjacentHTML('beforeend', '<div class="sep"></div><div class="lab">Page du logiciel</div>');
+  for (const k of ['title', 'desc']) { const f = field(`products.${selProd}.page.${k}`, k, { label: k === 'title' ? 'Titre de l’onglet (Google)' : 'Description (Google)' }); if (f) p.appendChild(f); }
+}
+function paneSite() {
+  const p = $('#p-site'); p.innerHTML = '';
+  if (pageId !== '404') {
+    const pp = pagePath();
+    p.insertAdjacentHTML('beforeend', `<h4>Cette page <small>· ${esc(pageId === 'home' ? 'Accueil' : draft.products.find((x) => x.id === pageId).name)}</small></h4>`);
+    for (const k of ['title', 'desc', 'nav']) { const f = field(`${pp}.${k}`, k, { label: { title: 'Titre de l’onglet (Google)', desc: 'Description (Google)', nav: 'Liens du menu (sinon : Logiciels / À propos / Contact)' }[k] }); if (f) p.appendChild(f); }
+    p.insertAdjacentHTML('beforeend', '<div class="sep"></div>');
+  }
+  p.insertAdjacentHTML('beforeend', '<h4>Liens et réglages <small>· tout le site</small></h4>');
+  const SN = { access_url: 'Lien par défaut des boutons « Demander l’accès »', domain: 'Domaine', instagram: 'Instagram (lien)', instagram_label: 'Instagram (texte)', facebook: 'Facebook (lien)', github: 'GitHub (lien)', vbs_url: 'Site Video Bridge Solutions (lien)', vbs_label: 'Site Video Bridge Solutions (texte)', copyright: 'Copyright' };
+  for (const k of Object.keys(draft.settings)) { const f = field(`settings.${k}`, k, { label: SN[k] || k }); if (f) p.appendChild(f); }
+  p.insertAdjacentHTML('beforeend', '<div class="sep"></div><h4>Textes communs <small>· boutons, statuts, menu, pied de page</small></h4>');
+  const LN = { download: 'Bouton Télécharger', download_beta: 'Bouton Télécharger (bêta)', ask_access: 'Bouton sans téléchargement', discover: 'Bouton Découvrir', learn_more: 'Lien En savoir plus', status_available: 'Statut Disponible', status_beta: 'Statut Bêta', status_soon: 'Statut Bientôt', nav_software: 'Menu : Logiciels', nav_about: 'Menu : À propos', nav_contact: 'Menu : Contact', footer_tagline: 'Pied de page : phrase', footer_software: 'Pied de page : titre Logiciels', footer_follow: 'Pied de page : titre Suivre', footer_vbs_line: 'Pied de page : ligne VBS', rider_platform: 'Fiche technique : Plateforme', rider_status: 'Fiche technique : Statut', notfound_title: 'Page 404 : titre', notfound_text: 'Page 404 : texte', notfound_back: 'Page 404 : bouton' };
+  for (const k of Object.keys(draft.labels)) { const f = field(`labels.${k}`, k, { label: LN[k] || k }); if (f) p.appendChild(f); }
+}
+function refreshPanels() {
+  const t = $('.tabs button[aria-selected=true]').dataset.t;
+  if (t === 'sec') paneSections(); if (t === 'prod') paneProducts(); if (t === 'site') paneSite();
+  if (t === 'el' && sel) { if (get(sel) !== undefined) pick(sel, 'text'); }
+}
+function tab(t) { $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t))); $$('.pane').forEach((x) => x.classList.toggle('on', x.id === 'p-' + t)); if (t === 'sec') paneSections(); if (t === 'prod') paneProducts(); if (t === 'site') paneSite(); }
+$$('.tabs button').forEach((b) => (b.onclick = () => tab(b.dataset.t)));
+
+/* ---------- GitHub: connection and publishing ---------- */
+const repo = () => (localStorage.getItem(LS.repo) || 'VideoBridgeSolutions/getvbstools');
+const token = () => localStorage.getItem(LS.tok) || '';
+const gh = async (path, init = {}) => {
+  const r = await fetch('https://api.github.com/repos/' + repo() + path, { ...init, headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(init.headers || {}) } });
+  if (!r.ok) { let m = r.status + ''; try { m += ' ' + (await r.json()).message; } catch (_) {} throw new Error(m); }
+  return r.status === 204 ? null : r.json();
+};
+const b64 = (str) => { const bytes = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
+$('#gh').onclick = () => { $('#tok').value = token() ? '••••••••••••' : ''; $('#repo').value = repo(); $('#ghdlg').showModal(); };
+$('#ghcancel').onclick = () => $('#ghdlg').close();
+$('#ghout').onclick = () => { localStorage.removeItem(LS.tok); $('#ghdlg').close(); ghBadge(); toast('Déconnecté de GitHub'); };
+$('#ghsave').onclick = async () => {
+  const t = $('#tok').value.trim(); if (t && !t.startsWith('•')) localStorage.setItem(LS.tok, t);
+  localStorage.setItem(LS.repo, $('#repo').value.trim() || 'VideoBridgeSolutions/getvbstools');
+  try { await gh(''); toast('Connecté à GitHub ✓'); $('#ghdlg').close(); } catch (e) { toast('Connexion refusée par GitHub : ' + e.message, 5000); }
+  ghBadge();
+};
+const ghBadge = () => { $('#gh').textContent = token() ? 'GitHub ✓' : 'GitHub'; };
+$('#publish').onclick = async () => {
+  if (!dirty()) return toast('Rien à publier : le site est déjà à jour.');
+  if (!token()) { $('#gh').click(); return; }
+  const bad = draft.products.map((p) => p.id).filter((id, i, a) => !/^[a-z0-9-]+$/.test(id) || a.indexOf(id) !== i);
+  if (bad.length) return toast('Adresse de page invalide ou en double : ' + bad.join(', '), 5000);
+  $('#publish').disabled = true;
+  try {
+    status('Envoi des images…');
+    for (const [path, data] of Object.entries(uploads)) {
+      if (!JSON.stringify(draft).includes(path)) { delete uploads[path]; continue; }
+      await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: 'Image depuis l’éditeur : ' + path, content: data.split(',')[1] }) });
+      delete uploads[path]; save();
+    }
+    status('Publication…');
+    const cur = await gh('/contents/content/site.json?ref=main');
+    const remote = new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+    if (JSON.stringify(JSON.parse(remote)) !== pubText && !confirm('Le site a été modifié ailleurs depuis l’ouverture de l’éditeur. Publier quand même votre version ?')) throw new Error('annulé');
+    const text = JSON.stringify(draft, null, 1) + '\n';
+    const res = await gh('/contents/content/site.json', { method: 'PUT', body: JSON.stringify({ message: 'Mise à jour du site depuis l’éditeur', content: b64(text), sha: cur.sha, branch: 'main' }) });
+    published = clone(draft); pubText = JSON.stringify(published); save();
+    status('Mise en ligne…', 'warn'); toast('Publié — le site se met à jour (1 à 2 minutes)', 4000);
+    watchDeploy(res.commit.sha);
+  } catch (e) { status('Échec de la publication', 'err'); if (e.message !== 'annulé') toast('Publication impossible : ' + e.message, 6000); }
+  $('#publish').disabled = false;
+};
+async function watchDeploy(sha) {
+  for (let n = 0; n < 60; n++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    try {
+      const r = await gh('/actions/runs?per_page=5');
+      const run = (r.workflow_runs || []).find((x) => x.head_sha === sha);
+      if (!run) continue;
+      if (run.status === 'completed') { if (run.conclusion === 'success') { status('En ligne ✓', 'ok'); toast('Le site est en ligne avec vos modifications.'); } else { status('Erreur de mise en ligne', 'err'); toast('La mise en ligne a échoué — voir l’onglet Actions du dépôt GitHub.', 6000); } return; }
+    } catch (_) { return status(); }
+  }
+}
+$('#discard').onclick = () => { if (!dirty()) return toast('Aucune modification à annuler.'); if (!confirm('Revenir à la version en ligne ? Vos modifications non publiées seront perdues.')) return; snapshot(); draft = clone(published); uploads = {}; save(); render(); refreshPanels(); };
+
+/* ---------- start ---------- */
+(async () => {
+  try { published = await (await fetch('../content/site.json', { cache: 'no-cache' })).json(); } catch (e) { status('Impossible de lire content/site.json', 'err'); return; }
+  pubText = JSON.stringify(published);
+  let d = null, base = null;
+  try { d = JSON.parse(localStorage.getItem(LS.draft) || 'null'); base = localStorage.getItem(LS.base); uploads = JSON.parse(localStorage.getItem(LS.uploads) || '{}'); } catch (_) {}
+  draft = d && base === pubText ? d : clone(published);
+  if (d && base !== pubText && JSON.stringify(d) !== pubText) { if (confirm('Un brouillon existe, mais le site a changé depuis. Reprendre le brouillon ? (Annuler = partir de la version en ligne)')) draft = d; }
+  if (d && base !== pubText && draft !== d) uploads = {};
+  setLang(lang, false); ghBadge(); btnHist(); status(); render();
 })();
 </script>
 </body>
