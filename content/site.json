@@ -270,16 +270,16 @@
    "ac2": "#2EE6C1",
    "hidden": false,
    "kick": {
-    "en": "LED pixel maps",
-    "fr": "Pixel maps LED"
+    "en": "PROFESSIONAL Pixelmaps EDITOR",
+    "fr": "EDITEUR DE Pixelmaps PROFESSIONNEL"
    },
    "tag": {
     "en": "LED pixel maps, wiring, power and 3D",
     "fr": "Pixel maps LED, câblage, alimentation et 3D"
    },
    "punch": {
-    "en": "From the LED wall to the media server, pixel to pixel.",
-    "fr": "Du mur LED au serveur média, pixel par pixel."
+    "en": "From the mediaserver to the LED wall, pixel to pixel.",
+    "fr": "Du media serveur au mur LED, pixel par pixel."
    },
    "desc": {
     "en": "Pixel maps, data wiring and power plans, a 3D stage with projectors and media server links, in one app built by people who run shows.",
